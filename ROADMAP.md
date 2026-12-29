@@ -4,6 +4,20 @@ La version 0.1.0 couvre toutes les grilles de l’atlas. La prochaine revue péd
 
 Version 0.1.0 covers every grid in the atlas. The next teaching review will examine syllable clarity, readability at the chosen tempo and a beginner’s experience with the tutorial. Requests for additional traditions should cite a source.
 
+## Prochains travaux — Cahiers et pratique des 80 motifs
+
+- [ ] **Capsules historiques dans les deux cahiers PDF.** Sous chaque motif du cahier de rythmes et du cahier de konnakol, placer la capsule de l’atlas Web, suivie de sa référence complète en APA-UQAM et du lien vers la source. Vérifier les 80 entrées dans chaque cahier, notamment les versions 02 et 03 qui partagent une grille mais ont chacune leur histoire.
+- [ ] **Fichiers de pratique avec métronome.** Pour chaque motif, à 60 et à 120 BPM, ajouter aux téléchargements trois versions de percussion avec clic à la noire (MIDI, WAV et MP4) et deux versions de konnakol avec clic (WAV et MP4). Identifier le tempo et la présence du métronome dans les noms et les boutons. Vérifier la continuité du clic à la reprise des boucles, particulièrement pour les cycles comptant un nombre impair de croches.
+- [ ] **Volume du clic et mixage du film.** Augmenter le volume du métronome dans les versions de konnakol. Dans le film complet, faire entendre le clic à la noire pendant les démonstrations de percussion et de konnakol. Tester le mixage sur haut-parleurs et au casque aux deux tempos. On doit pouvoir suivre le clic tout en distinguant les frappes et chaque syllabe.
+- [ ] **Gestes de la main et des doigts.** Étudier les gestes de comptage du *tāla* qui peuvent accompagner la récitation. Documenter le cycle et la tradition de chaque exemple, et identifier tout exercice de comptage adapté pour l’atlas. Valider d’abord un exemple montrant la main du point de vue de la personne qui pratique, le doigt actif et le moment du geste. Prévoir ensuite une légende dans les partitions LilyPond, les cahiers, les affiches et les guides, ainsi qu’une vue synchronisée dans la fiche Web, le mode affiche, les animations MP4 et le film complet. Associer aux téléchargements purement sonores le schéma de gestes correspondant.
+
+## Upcoming work — Workbooks and practice materials for all 80 patterns
+
+- [ ] **History in both PDF workbooks.** Under each pattern in the rhythm and konnakol workbooks, print the web atlas capsule, its full UQAM-APA reference and its source link. Check all 80 entries in each book, including the separate histories of versions 02 and 03.
+- [ ] **Practice downloads with a metronome.** For each pattern at 60 and 120 BPM, add percussion MIDI, WAV and MP4 files with a quarter-note click, plus konnakol WAV and MP4 files with the click. Label the tempo and click in filenames and download controls. Check click continuity across loop boundaries, especially for cycles with an odd number of eighth notes.
+- [ ] **Click level and film mix.** Raise the click level in the konnakol versions. Include a quarter-note click in both percussion and konnakol demonstrations throughout the film. Test both tempos on speakers and headphones for an audible pulse, distinct attacks and clear syllables.
+- [ ] **Hand and finger gestures.** Investigate *tāla* counting gestures that can accompany recitation. Document the cycle and tradition of each example and label any counting exercise adapted for the atlas. Validate a learner’s-eye example showing the hand, active finger and timing. Plan a legend for LilyPond scores, workbooks, posters and guides, and synchronized gestures in the web cards, web poster, MP4 animations and full film. Link audio-only downloads to their matching gesture diagram.
+
 ## Projet prévu — De l’affiche à la vidéo
 
 Produire une visite guidée de l’atlas en une seule vidéo chapitrée. Partir d’une vue d’ensemble de l’affiche papier ou du mode affiche du site, puis parcourir les 80 versions dans l’ordre du catalogue. La narration en français québécois suivra la démarche des résumés d’exposition de Steve Prud’Homme. Elle guidera le regard vers un détail, en expliquera le sens musical, puis laissera entendre le rythme.
