@@ -1,5 +1,9 @@
 # Historique / Changelog
 
+## 2026-12-29 · Correction de prononciation / Pronunciation fix
+
+Nouvelle prise tamoule de la syllabe ka. À 120 BPM, seule la durée de la voyelle est réduite. / New Tamil ka sample. At 120 BPM only the sustained vowel is shortened.
+
 ## 0.2.0 — 2026-12-29
 
 Atlas Web hors ligne et sur GitHub Pages, aperçus et téléchargements. Deux tempos (60 et 120 BPM) et nouvelle voix tamoule de synthèse.

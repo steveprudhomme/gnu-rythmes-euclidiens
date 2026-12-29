@@ -7,12 +7,13 @@ import wave
 import numpy as np
 
 # Use the model's phoneme inventory directly to avoid letter-name readings.
-PHONES = {"ta-accent": "tˈaː", "ta": "ta", "ka": "ka", "ki": "ki", "di": "di", "mi": "mi"}
+PHONES = {"ta-accent": "tˈaː", "ta": "ta", "ka": "kˈaː", "ki": "ki", "di": "di", "mi": "mi"}
 
 def main():
     import onnxruntime as ort
     parser = argparse.ArgumentParser()
     parser.add_argument("model", type=Path, help="ta_IN-google-medium.onnx, next to its .json")
+    parser.add_argument("--syllable", choices=PHONES, action="append", help="Regenerate only this syllable (repeatable)")
     args = parser.parse_args()
     config = json.loads(Path(str(args.model)+".json").read_text(encoding="utf8"))
     assert config["language"]["code"] == "ta_IN"
@@ -20,7 +21,8 @@ def main():
     session = ort.InferenceSession(str(args.model), providers=["CPUExecutionProvider"])
     dest = Path(__file__).resolve().parents[1] / "sources" / "voix"
     rate = config["audio"]["sample_rate"]
-    for name, phones in PHONES.items():
+    for name in args.syllable or PHONES:
+        phones = PHONES[name]
         sequence = ids["^"] + ids["_"]
         for phone in phones:
             sequence += ids[phone] + ids["_"]

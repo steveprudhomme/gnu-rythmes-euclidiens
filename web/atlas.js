@@ -56,11 +56,15 @@ function resource([label,file,type]){
     download:"motif-"+String(current.id).padStart(2,"0")+"-"+(shared?"":bpm+"bpm-")+file,
     context:displayRow.name+(shared?"":" · "+bpm+" BPM")};
 }
+function assetURL(r) {
+  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=ka2";
+  return r.path;
+}
 function tile(r){
   const card=el("div");card.className="file";
   const open=el("button");open.innerHTML=icon(r.type);open.setAttribute("aria-label","Ouvrir l’aperçu · "+r.label);
   const label=el("span",r.label);label.append(el("small",r.path.split(".").pop().toUpperCase()));open.append(label);
-  open.onclick=()=>preview(r);const a=el("a");a.href=r.path;a.download=r.download||r.path.split("/").pop();
+  open.onclick=()=>preview(r);const a=el("a");a.href=assetURL(r);a.download=r.download||r.path.split("/").pop();
   a.title="Télécharger "+r.label;a.setAttribute("aria-label",a.title);a.innerHTML=icon("download");card.append(open,a);return card;
 }
 function stopMidi(){if(synth){synth.close().catch(()=>{});synth=null;}}
@@ -79,10 +83,10 @@ function midiPlayer(data){
 function clearViewer(){stopMidi();$("viewer").querySelectorAll("audio,video").forEach(m=>m.pause());$("viewer").replaceChildren();}
 function preview(r,play=false){
   clearViewer();$("preview-title").textContent=r.label;$("preview-context").textContent=r.context||"Documents de l’atlas";
-  const save=$("save");save.href=r.path;save.download=r.download||r.path.split("/").pop();let media;
-  if(r.type==="audio"||r.type==="video"){media=el(r.type);media.controls=true;media.preload="metadata";media.src=r.path;}
-  else if(r.type==="image"){media=el("img");media.alt=r.label+" · "+(r.context||"Atlas");media.src=r.path;}
-  else if(r.type==="pdf"){media=el("iframe");media.title=r.label;media.src=r.path;}
+  const save=$("save");save.href=assetURL(r);save.download=r.download||r.path.split("/").pop();let media;
+  if(r.type==="audio"||r.type==="video"){media=el(r.type);media.controls=true;media.preload="metadata";media.src=assetURL(r);}
+  else if(r.type==="image"){media=el("img");media.alt=r.label+" · "+(r.context||"Atlas");media.src=assetURL(r);}
+  else if(r.type==="pdf"){media=el("iframe");media.title=r.label;media.src=assetURL(r);}
   else if(r.type==="midi")media=midiPlayer(r.midi);
   else media=el("pre",r.text);
   $("viewer").append(media);$("preview").showModal();if(play && media.play)media.play().catch(()=>{});
