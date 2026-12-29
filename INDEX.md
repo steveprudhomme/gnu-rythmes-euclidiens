@@ -6,7 +6,6 @@
 | [01](rythmes/01-E2-3/) | Coros de clave | Cuba | `101` |
 | [01](rythmes/01-E2-3/) | Cueca | Amérique du Sud | `101` |
 | [01](rythmes/01-E2-3/) | Swing tumbao | Cuba | `101` |
-| [01](rythmes/01-E2-3/) | Cellule de tambour afro-cubaine | Cuba | `101` |
 | [02](rythmes/02-E3-4/) | Calypso | Trinité | `1011` |
 | [02](rythmes/02-E3-4/) | Chorée trochoïde | Grèce antique | `1011` |
 | [02](rythmes/02-E3-4/) | Cumbia | Colombie | `1011` |

@@ -24,6 +24,7 @@ const geographicRegions = {
   "Haute Sangha, tradition aka": {text:"Haute-Sangha · République centrafricaine, tradition aka", flags:[["cf","République centrafricaine"]]}
 };
 const geographicEntries = {
+  "Bembé": {text:"Afrique de l’Ouest et tradition afro-cubaine · famille de cloches à sept frappes, point de départ variable", flags:[["cu","Cuba"]]},
   "Canadian Barn Dance": {text:"Écosse · Canada dans le nom de la danse", flags:[["gb-sct","Écosse"],["ca","Canada"]]},
   "Cloche luba": {text:"Congo · République démocratique du Congo", flags:[["cd","République démocratique du Congo"]]},
   "Motif aka à onze frappes": {text:"Afrique centrale · aire culturelle aka : Centrafrique et République du Congo", flags:[["cf","République centrafricaine"],["cg","République du Congo"]]},

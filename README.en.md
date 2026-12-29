@@ -1,6 +1,6 @@
 # GNU Rythmes Euclidiens
 
-Listen to, read and play the atlas’s 80 practice cards. The index connects 147 entries to scores, diagrams and practice tracks. The generator is free software under [GPL-3.0-or-later](LICENSE).
+Listen to, read and play the atlas’s 80 practice cards. The index connects 146 entries to scores, diagrams and practice tracks. The generator is free software under [GPL-3.0-or-later](LICENSE).
 
 [Open the interactive atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [Français](README.md) · [Find a rhythm](INDEX.md) · [English handbook (PDF)](docs/manual/en/manuel.pdf)
 

@@ -1,6 +1,6 @@
 # GNU Rythmes Euclidiens
 
-Écoute, lis et joue les 75 motifs euclidiens et les cinq fiches de podorythmie québécoise. L’index relie 147 entrées à leurs partitions, graphiques et pistes de pratique. Le générateur est libre et gratuit sous [GPL-3.0-or-later](LICENSE).
+Écoute, lis et joue les 75 motifs euclidiens et les cinq fiches de podorythmie québécoise. L’index relie 146 entrées à leurs partitions, graphiques et pistes de pratique. Le générateur est libre et gratuit sous [GPL-3.0-or-later](LICENSE).
 
 [Ouvrir l’atlas interactif](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
 

@@ -49,7 +49,7 @@ with sync_playwright() as p:
     page.locator("#close").click()
     page.locator("#mode-affiche").click()
     assert page.locator(".poster-card").count()==80
-    assert page.locator(".poster-names>div").count()==147
+    assert page.locator(".poster-names>div").count()==146
     assert page.locator("#bibliography-list .citation").count()==16
     assert page.locator(".poster-card .region img").first.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
