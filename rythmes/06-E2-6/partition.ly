@@ -1,5 +1,5 @@
 \version "2.26.0"
-\header { title = "06   E(2, 6)" tagline = ##f }
+\header { title = "09   E(2, 6)" tagline = ##f }
 \paper { indent = 0 ragged-right = ##f line-width = 180\mm }
 \score {
   \new RhythmicStaff { \omit Staff.Clef \time 6/8 \autoBeamOff c'4. c'4. \bar "|." }

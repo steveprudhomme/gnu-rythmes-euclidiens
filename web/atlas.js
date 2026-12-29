@@ -19,7 +19,7 @@ function art(grid,hero=false) {
 }
 const motifs=ATLAS.motifs;
 const params=new URLSearchParams(location.search);
-let current=motifs.find(m=>m.id===Number(params.get("motif")))||motifs[0];
+let current=motifs.find(m=>m.id===Number(params.get("fiche")))||motifs.find(m=>m.legacy===Number(params.get("motif")))||motifs[0];
 let bpm=params.get("bpm")==="120"?120:60;
 let posterMode=params.get("vue")==="affiche";
 let displayRow=current.rows[0];
@@ -34,7 +34,7 @@ function footwork(p){
   return block;
 }
 function selectionURL(){
-  const url=new URL(location.href);url.searchParams.set("motif",current.id);url.searchParams.set("bpm",bpm);
+  const url=new URL(location.href);url.searchParams.delete("motif");url.searchParams.set("fiche",current.id);url.searchParams.set("bpm",bpm);
   if($("search").value) url.searchParams.set("q",$("search").value); else url.searchParams.delete("q");
   if(posterMode) url.searchParams.set("vue","affiche"); else url.searchParams.delete("vue");
   if (location.protocol!=="file:") history.replaceState(null,"",url);
@@ -68,6 +68,7 @@ function resource([label,file,type],m=current,name=displayRow.name){
     context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
+  if(location.protocol !== "file:" && r.path.startsWith("rythmes/") && /\.(?:mp4|svg|png|ly|mid)$/.test(r.path)) return r.path+"?v=numeros2";
   if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=mi145";
   return r.path;
 }
@@ -180,7 +181,7 @@ function drawPoster(filtered){
     title.append(el("small","Motif "+String(m.id).padStart(2,"0")),el("h3",m.rows[0].name));
     head.append(chart,title);card.append(head);
     const partition=el("img");partition.className="poster-score";partition.loading="lazy";partition.alt="Partition du motif "+m.id+" · frappes aux pas "+hits(m).join(", ");
-    partition.src=m.tempo[120].path+"/partition.png";card.append(partition);
+    partition.src=assetURL({path:m.tempo[120].path+"/partition.png"});card.append(partition);
     if(m.podo)card.append(footwork(m.podo));
     card.append(el("p",m.chant));
     const places=el("div");places.className="poster-names";

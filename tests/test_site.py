@@ -18,7 +18,12 @@ with sync_playwright() as p:
     page.wait_for_selector(".entry")
     assert page.locator(".entry").count()==80
     order = page.locator(".entry small").all_text_contents()
-    assert order[:12]==["01","02","76","77","78","03","04","05","06","79","80","07"]
+    assert order==[f"{n:02}" for n in range(1,81)]
+    for query,number in [("motif=76","03"),("fiche=3","03"),("motif=3","06"),("motif=56","61")]:
+        page.goto(base+"?"+query+"&bpm=120")
+        assert page.locator("#ordinal").inner_text()=="Motif "+number
+        assert page.locator('input[value="120"]').is_checked()
+    page.goto(base)
     for tempo in ["60","120"]:
         page.locator('label:has(input[value="'+tempo+'"])').click()
         for i in range(9):
@@ -38,7 +43,7 @@ with sync_playwright() as p:
     assert page.locator(".entry").count()==1
     page.locator("#search").fill("34")
     page.locator(".entry").last.click()
-    assert "75" in page.locator("#ordinal").inner_text()
+    assert "80" in page.locator("#ordinal").inner_text()
     page.locator("#search").fill("")
     page.locator(".entry").first.click()
     page.locator('label:has(input[value="60"])').click()

@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
-from generer import DOC, DUR, RATE, TEMPOS, CELLS, catalogue, folder, spacing
+from generer import DOC, DUR, RATE, TEMPOS, CELLS, catalogue, display_order, folder, spacing
 
 def variable(stream):
     value = 0
@@ -120,6 +120,12 @@ if __name__=="__main__":
     reference=next(DOC.glob("*.ly")).read_text(encoding="utf8")
     scores=re.findall(r"\\time (\d+)/8 (.*?) \\bar",reference)
     scores.extend(None for _,rows in groups if "podo" in rows[0])
+    for number,legacy,(grid,rows) in display_order(groups):
+        directory=folder(legacy,grid)
+        title=ET.parse(directory/"graphique.svg").getroot().findtext("{http://www.w3.org/2000/svg}title")
+        assert title.startswith(f"{number:02} "),directory
+        for path in (directory,directory/"60-bpm"):
+            assert f'title = "{title}"' in (path/"partition.ly").read_text(encoding="utf8"),path
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs=[pool.submit(check,i,g,rows,s,args.ffprobe,bpm) for i,((g,rows),s) in enumerate(zip(groups,scores,strict=True),1) for bpm in TEMPOS]
         for job in jobs:

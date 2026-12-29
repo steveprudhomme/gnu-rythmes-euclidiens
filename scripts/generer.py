@@ -216,13 +216,13 @@ def video(out,grid,title,words,name,work,bpm,podo=None):
         "-c:v","copy","-c:a","aac","-b:a","80k","-t",str(len(grid)*120//bpm),"-movflags","+faststart",str(out/(name+"-4x.mp4")))
 
 def render(item):
-    number,(grid,rows)=item
-    out=folder(number,grid)
+    number,legacy,(grid,rows)=item
+    out=folder(legacy,grid)
     out.mkdir(parents=True,exist_ok=True)
     title=f"{number:02}   E({grid.count('1')}, {len(grid)})"
     podo=rows[0].get("podo")
     if podo:
-        title="{}   {}   {}".format(number,podo["nom"],podo["mesure"])
+        title="{:02}   {}   {}".format(number,podo["nom"],podo["mesure"])
     words=" ".join(CELLS[x] for x in spacing(grid)).split()
     image,svg=scene(grid,title)
     image.save(out/"graphique.png")
@@ -242,25 +242,32 @@ def display_order(groups):
     def key(item):
         _, (grid, _) = item
         return len(grid), grid.count("1")
-    return sorted(enumerate(groups, 1), key=key)
+    ordered = sorted(enumerate(groups, 1), key=key)
+    return [(number,legacy,group) for number,(legacy,group) in enumerate(ordered,1)]
 
 def index(groups):
-    lines=["# Index des rythmes / Rhythm index","","| Motif | Nom / Name | Tradition | Grille / Grid |","|---|---|---|---|"]
-    for i,(grid,rows) in display_order(groups):
-        out=folder(i,grid)
+    lines=["# Index des rythmes / Rhythm index","","| Motif | Ancien nº / Former no. | Nom / Name | Tradition | Grille / Grid |","|---|---|---|---|---|"]
+    for i,legacy,(grid,rows) in display_order(groups):
+        out=folder(legacy,grid)
         for row in rows:
-            lines.append(f"| [{i:02}]({out.relative_to(ROOT).as_posix()}/) | {row['Nom']} | {row['Tradition ou région documentée']} | `{grid}` |")
+            lines.append(f"| [{i:02}]({out.relative_to(ROOT).as_posix()}/) | {legacy:02} | {row['Nom']} | {row['Tradition ou région documentée']} | `{grid}` |")
     (ROOT/"INDEX.md").write_text("\n".join(lines)+"\n",encoding="utf8")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--motif",type=int,action="append",help="Number in the workbook (repeatable)")
+    parser.add_argument("--fiche",type=int,action="append",help="Current catalogue number (repeatable)")
     parser.add_argument("--jobs",type=int,default=3)
     args=parser.parse_args()
     groups=catalogue()
-    if args.motif and not set(args.motif)<=set(range(1,len(groups)+1)):
+    current_numbers = set(args.fiche or [])
+    former_numbers = set(args.motif or [])
+    if not (current_numbers | former_numbers) <= set(range(1,len(groups)+1)):
         parser.error("Motif absent du catalogue")
     index(groups)
+    selected = display_order(groups)
+    if current_numbers or former_numbers:
+        selected = [item for item in selected if item[0] in current_numbers or item[1] in former_numbers]
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        list(pool.map(render,[x for x in enumerate(groups,1) if not args.motif or x[0] in args.motif]))
+        list(pool.map(render,selected))
 

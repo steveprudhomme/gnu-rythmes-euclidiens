@@ -6,8 +6,8 @@ from verifier import midi_hits
 
 def manifest():
     motifs = []
-    for number,(grid,rows) in display_order(catalogue()):
-        directory = folder(number,grid)
+    for number,legacy,(grid,rows) in display_order(catalogue()):
+        directory = folder(legacy,grid)
         readings = [{"name": r["Nom"], "other": r["Autres noms ou graphies"],
                      "region": r["Tradition ou région documentée"], "source": r["Source"],
                      "reference": r["Référence bibliographique"]} for r in rows]
@@ -21,7 +21,7 @@ def manifest():
                          "duration": end*60/(division*bpm)}
             for filename in ("partition.png","rythme.wav","konnakol.wav","rythme-4x.mp4","konnakol-4x.mp4"):
                 assert (path/filename).is_file()
-        motifs.append({"id": number,"grid": grid,"rows":readings,**({"podo":rows[0]["podo"]} if "podo" in rows[0] else {}),"tempo":tempo,
+        motifs.append({"id": number,"legacy":legacy,"grid": grid,"rows":readings,**({"podo":rows[0]["podo"]} if "podo" in rows[0] else {}),"tempo":tempo,
                        "chant":" / ".join(CELLS[n] for n in spacing(grid))})
     docs=[]
     names={"Affiche-rythmes-euclidiens-24x36.pdf":"Affiche des rythmes",

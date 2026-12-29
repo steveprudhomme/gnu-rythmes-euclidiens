@@ -6,6 +6,8 @@ Listen to, read and play the atlas’s 80 practice cards. The index connects 146
 
 The [poster view](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) shows all 80 practice cards, scores and practice files on one page. Pick a tempo and open a player. The **Lecture en boucle** checkbox controls WAV and MP4 looping. Selected videos illustrate performance gestures. Author–date citations link to the UQAM-APA bibliography.
 
+Cards are numbered 01–80 in catalogue order. The [index](INDEX.md) pairs each current number with the number used in the original posters and workbooks. For example, the ti-galop is now 03 (formerly 76). Historical links and download paths remain valid.
+
 ## Play your first rhythm
 
 1. Open the [percussion video for pattern 01](rythmes/01-E2-3/rythme-4x.mp4).
@@ -24,7 +26,7 @@ Playback requires a media player. To build, install Python 3.11 or later, LilyPo
 
 ```sh
 python -m pip install -r requirements.txt
-python scripts/generer.py --motif 1
+python scripts/generer.py --fiche 1
 python scripts/generer.py
 python scripts/site.py
 ```

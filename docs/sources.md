@@ -18,7 +18,7 @@ Drapeaux / Flags: [flag-icons 7.3.2](https://github.com/lipis/flag-icons), [lice
 
 ## Podorythmie québécoise
 
-Les fiches 76 à 80 prolongent le catalogue imprimé. Le Répertoire du patrimoine culturel du Québec décrit le pas de reel, les accompagnements en 6/8 et le pas de valse. Les fiches indiquent les placements proposés pour l’exercice. Le graphique donne les attaques, la partition précise le pied et la piste de percussion distingue les gestes par leur timbre. Le konnakol sert à compter les subdivisions. [Répertoire du patrimoine culturel du Québec](https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma)
+Les fiches 03 à 05, 10 et 11 prolongent le catalogue imprimé. Le Répertoire du patrimoine culturel du Québec décrit le pas de reel, les accompagnements en 6/8 et le pas de valse. Les fiches indiquent les placements proposés pour l’exercice. Le graphique donne les attaques, la partition précise le pied et la piste de percussion distingue les gestes par leur timbre. Le konnakol sert à compter les subdivisions. [Répertoire du patrimoine culturel du Québec](https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma)
 
 The five Québec exercises distinguish the documented step families from suggested practice patterns. Each subdivision is an eighth note. The metronome counts quarter notes at both tempos, including in 6/8.
 
@@ -26,4 +26,4 @@ Le fleurdelisé et le drapeau historique de la Yougoslavie proviennent de Wikime
 
 ## Cellules afro-cubaines
 
-Au motif 01, Toussaint identifie la cellule E(2,3) de conga dans le swing tumbao en 6/8. Les motifs 17 et 19 illustrent le tresillo et le cinquillo. Le motif 44 représente une rotation de la famille de cloches à sept frappes sur douze subdivisions associée au bembé. Le premier temps et les variantes d’une exécution doivent être précisés pour la comparer à la grille. [Toussaint (2005)](https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf) · [Bembé et espacement des frappes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10600317/) · [Exemple afro-cubain pour batterie, cloche de bembé](https://rhythmnotes.net/wp-content/uploads/2020/11/7-Afro-Cuban-Rhythms-for-Drum-set-Video-Lesson-PDF.pdf)
+Au motif 01, Toussaint identifie la cellule E(2,3) de conga dans le swing tumbao en 6/8. Les motifs 22 et 24 illustrent le tresillo et le cinquillo. Le motif 49 représente une rotation de la famille de cloches à sept frappes sur douze subdivisions associée au bembé. Le premier temps et les variantes d’une exécution doivent être précisés pour la comparer à la grille. [Toussaint (2005)](https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf) · [Bembé et espacement des frappes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10600317/) · [Exemple afro-cubain pour batterie, cloche de bembé](https://rhythmnotes.net/wp-content/uploads/2020/11/7-Afro-Cuban-Rhythms-for-Drum-set-Video-Lesson-PDF.pdf)
