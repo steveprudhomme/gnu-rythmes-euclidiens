@@ -14,10 +14,10 @@ const countryFlags = {
 };
 // Only isolated basic teaching exercises have an embedded chapter.
 const videos = [
-  {id:"B2isKnp6GEQ",name:"Malfouf",label:"Malfouf à la darbouka",note:"Repère les trois frappes du rythme de base dans le geste du percussionniste.",start:75,end:154,ref:"Flores, A. (2022, 6 octobre). *Best way to play Malfuf* [Vidéo]. YouTube."},
+  {id:"B2isKnp6GEQ",name:"Malfouf",label:"Malfouf à la darbouka",note:"Repère les trois frappes du rythme de base dans le geste du percussionniste.",start:75,end:154,ref:"Flores, A. (2022, 6 octobre). *Mejor forma de tocar Malfuf* [Vidéo]. YouTube."},
   {id:"F7G5r8Jcfnc",name:"Maqsum",label:"Maqsum à la darbouka",note:"Compare les sons graves et aigus de la formule de base avec les attaques de la grille.",start:10,end:77,ref:"Uzunov, A. (2020, 20 juin). *Darbuka lesson rhythm Maksum Maqsoum for beginners | Doumbek Derbake Tabla* [Vidéo]. YouTube."},
   {id:"6jQ5-eS4W1s",name:"Samba",label:"Samba à la caixa",note:"Observe le geste alterné des baguettes. Cet exemple présente la tradition de samba associée à la fiche.",start:240,end:404,ref:"Quade Couto, C. (2021, 25 juin). *Video lesson #4 Caixa – Basic rhythms – ASP (Authentic Samba Percussion)* [Vidéo]. YouTube."},
   {id:"hL6_0j2t9mo",name:"Râčenica",label:"Râčenica à l’accordéon",note:"Écoute comment Milen Slavov articule la danse bulgare à sept pas.",ref:"SLAVMAN. (2016, 29 janvier). *Bulgarian Ruchenitsa | Milen Slavov* [Vidéo]. YouTube."},
   {id:"5RTdMsqxAHc",name:"Kalamatianos",label:"Kalamatianos en cercle",note:"Observe le transfert du poids entre les pas de la danse grecque.",ref:"Cindy & Adrian. (2021, 17 octobre). *Kalamatianos – Circle dance with Cindy & Adrian* [Vidéo]. YouTube."},
-  {id:"NOZe1JE6lvU",name:"Kopanitsa",label:"Kopanitsa de Bistritsa",note:"Observe les danseurs dans cette interprétation bulgare en 11/8 accompagnée par l’orchestre Zornitsa.",ref:"BalkanFolk. (2019, 11 juin). *Bistishka kopanitsa* [Vidéo]. YouTube."}
+  {id:"NOZe1JE6lvU",name:"Kopanitsa",label:"Kopanitsa de Bistritsa",note:"Observe les danseurs dans cette interprétation bulgare en 11/8 accompagnée par l’orchestre Zornitsa.",ref:"BalkanFolk. (2019, 11 juin). *Бистришка копаница (Bistrishka kopanitsa)* [Vidéo]. YouTube."}
 ];
