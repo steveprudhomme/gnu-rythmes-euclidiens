@@ -31,7 +31,7 @@ function selectionURL(){
 }
 function list(){
   const search=normalize($("search").value.trim());
-  const filtered=motifs.filter(m=>normalize([String(m.id).padStart(2,"0"),m.grid,...m.rows.flatMap(r=>[r.name,r.other,r.region])].join(" ")).includes(search));
+  const filtered=motifs.filter(m=>normalize([String(m.id).padStart(2,"0"),"E("+hits(m).length+", "+m.grid.length+")",m.grid,...m.rows.flatMap(r=>[r.name,r.other,r.region])].join(" ")).includes(search));
   $("count").textContent=filtered.length;$("matches").textContent=filtered.length+" motifs trouvés";$("list").replaceChildren();
   for(const m of filtered){
     const row=(search && m.rows.find(r=>normalize([r.name,r.other,r.region].join(" ")).includes(search)))||m.rows[0];
