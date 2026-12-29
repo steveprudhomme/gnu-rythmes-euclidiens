@@ -90,7 +90,7 @@ def check(i,grid,rows,original,probe,bpm):
                 assert levels[::2].min()>2200 and abs(levels[1::2]).max()<1400,out
                 words = " ".join(CELLS[n] for n in durations).split()*cycles
                 for word,slot in zip(words,samples,strict=True):
-                    if word=="ki":
+                    if word in ("ki","mi"):
                         assert not slot[round(0.1*RATE):].any(),out
                 if cycles==2:
                     a,b=np.split(samples.astype(float),2)

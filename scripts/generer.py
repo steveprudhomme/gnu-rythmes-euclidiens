@@ -83,7 +83,7 @@ def voice(word, bpm):
         duration = wav.getnframes()/wav.getframerate()
     step = 30/bpm
     target = min(duration, step*(0.92 if word=="TA" else 0.80))
-    if word == "ki":
+    if word in ("ki","mi"):
         target = min(target, 0.095)  # A short vowel after the unaltered consonant.
     # Time compression preserves the natural pitch of the Tamil voice.
     tempo = duration/target
@@ -92,11 +92,18 @@ def voice(word, bpm):
     if word != "TA":
         # Keep each consonant at its original speed. Shorten the sustained
         # vowel at the fast tempo and soften its ending below.
-        command = ["ffmpeg","-loglevel","error","-i",str(path),"-t",str(target),
+        # The bundled mi has a 140 ms nasal lead-in. Retain its final
+        # 25 ms so the vowel is heard promptly without losing the initial m.
+        seek = ["-ss","0.115"] if word == "mi" else []
+        command = ["ffmpeg","-loglevel","error","-i",str(path),*seek,"-t",str(target),
                    "-ar",str(RATE),"-f","s16le","pipe:1"]
     samples = np.frombuffer(subprocess.check_output(command),dtype="<i2").astype(float)
     samples = samples[:round(step*RATE)-64]
     fade = min(len(samples)//2,round(RATE*0.022) if word!="TA" else 120)
+    if word == "mi":
+        attack = round(RATE*0.003)
+        samples[:attack] *= np.linspace(0,1,attack)
+        fade = round(RATE*0.012)
     samples[-fade:] *= np.linspace(1,0,fade)
     return samples * (16400/max(abs(samples)))
 

@@ -60,7 +60,7 @@ function resource([label,file,type],m=current,name=displayRow.name){
     context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
-  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=ki-metronome";
+  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=mi-staccato";
   return r.path;
 }
 function tile(r){
