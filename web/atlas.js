@@ -179,11 +179,9 @@ function drawPoster(filtered){
     }
     card.append(listen);
     const detail=el("details");detail.append(el("summary","Fichiers et sources"));
-    detail.ontoggle=()=>{
-      if(!detail.open||detail.children.length>1)return;
-      const group=el("div");group.className="poster-files";group.append(...defs.map(d=>tile(resource(d,m,m.rows[0].name))));
-      detail.append(group,...m.rows.map(origin));
-    };
+    const group=el("div");group.className="poster-files";
+    group.append(...defs.map(d=>tile(resource(d,m,m.rows[0].name))));
+    detail.append(group,...m.rows.map(origin));
     card.append(detail);
     const example=el("div");showVideos(example,m);card.append(example);
     return card;
