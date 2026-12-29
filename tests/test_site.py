@@ -1,9 +1,14 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
 root=Path(__file__).resolve().parents[1]
-base=sys.argv[1] if len(sys.argv)>1 else (root/"index.html").as_uri()
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+base=sys.argv[1] if len(sys.argv)>1 else f"http://127.0.0.1:{server.server_port}/"
 with sync_playwright() as p:
     browser=p.chromium.launch(channel="chrome",headless=True,args=["--disable-gpu","--no-sandbox"])
     page=browser.new_page(viewport={"width":1380,"height":940},accept_downloads=True)
