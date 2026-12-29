@@ -11,6 +11,9 @@
 | [02](rythmes/02-E3-4/) | Cumbia | Colombie | `1011` |
 | [02](rythmes/02-E3-4/) | Khalif-e-saghil | Perse médiévale | `1011` |
 | [02](rythmes/02-E3-4/) | Rumba — pas de danse | Cuba | `1011` |
+| [76](rythmes/76-E3-4/) | Ti-galop de reel | Québec | `1011` |
+| [77](rythmes/77-E3-4/) | Tic-et-tac | Québec | `1110` |
+| [78](rythmes/78-E4-4/) | Double galop | Québec | `1111` |
 | [03](rythmes/03-E2-5/) | Khafif-e-ramal | Perse médiévale | `10100` |
 | [03](rythmes/03-E2-5/) | Makedonka | Macédoine | `10100` |
 | [03](rythmes/03-E2-5/) | Pajduško Horo | Bulgarie | `10100` |
@@ -20,6 +23,8 @@
 | [04](rythmes/04-E3-5/) | Khafif-e-ramal | Perse médiévale | `10110` |
 | [05](rythmes/05-E4-5/) | Zagorisio | Grèce | `11110` |
 | [06](rythmes/06-E2-6/) | Brâl pe Șase | Roumanie | `100100` |
+| [79](rythmes/79-E4-6/) | Pas ternaire en 6/8 | Québec | `101101` |
+| [80](rythmes/80-E4-6/) | Pas de valse en 3/4 | Québec | `101011` |
 | [07](rythmes/07-E5-6/) | Al Medēmi | Oman | `111110` |
 | [07](rythmes/07-E5-6/) | York-Samai | Tradition arabe | `111110` |
 | [08](rythmes/08-E2-7/) | Kostursko Oro | Macédoine grecque | `1001000` |
@@ -143,8 +148,3 @@
 | [73](rythmes/73-E13-24/) | Bobangi | Haute Sangha, tradition aka | `101010110101010101101010` |
 | [74](rythmes/74-E13-24/) | Motif aka à treize frappes | Haute Sangha | `101010101101010101010110` |
 | [75](rythmes/75-E15-34/) | Motif bulgare en trente-quatre pas | Bulgarie | `1010100101010100101010100101010100` |
-| [76](rythmes/76-E3-4/) | Ti-galop de reel | Québec | `1011` |
-| [77](rythmes/77-E3-4/) | Tic-et-tac | Québec | `1110` |
-| [78](rythmes/78-E4-4/) | Double galop | Québec | `1111` |
-| [79](rythmes/79-E4-6/) | Pas ternaire en 6/8 | Québec | `101101` |
-| [80](rythmes/80-E4-6/) | Pas de valse en 3/4 | Québec | `101011` |

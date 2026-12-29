@@ -1,12 +1,12 @@
 """Build the offline atlas manifest from the actual downloadable files."""
 import json
 from pathlib import Path
-from generer import ROOT, DOC, TEMPOS, CELLS, catalogue, folder, spacing
+from generer import ROOT, DOC, TEMPOS, CELLS, catalogue, display_order, folder, spacing
 from verifier import midi_hits
 
 def manifest():
     motifs = []
-    for number,(grid,rows) in enumerate(catalogue(),1):
+    for number,(grid,rows) in display_order(catalogue()):
         directory = folder(number,grid)
         readings = [{"name": r["Nom"], "other": r["Autres noms ou graphies"],
                      "region": r["Tradition ou région documentée"], "source": r["Source"],

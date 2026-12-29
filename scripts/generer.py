@@ -237,9 +237,16 @@ def render(item):
                 video(dest,grid,title,words,name,tmp,bpm,podo)
     print(out.name,flush=True)
 
+def display_order(groups):
+    """Sort by cycle length and onset count, preserving permanent motif IDs."""
+    def key(item):
+        _, (grid, _) = item
+        return len(grid), grid.count("1")
+    return sorted(enumerate(groups, 1), key=key)
+
 def index(groups):
     lines=["# Index des rythmes / Rhythm index","","| Motif | Nom / Name | Tradition | Grille / Grid |","|---|---|---|---|"]
-    for i,(grid,rows) in enumerate(groups,1):
+    for i,(grid,rows) in display_order(groups):
         out=folder(i,grid)
         for row in rows:
             lines.append(f"| [{i:02}]({out.relative_to(ROOT).as_posix()}/) | {row['Nom']} | {row['Tradition ou région documentée']} | `{grid}` |")

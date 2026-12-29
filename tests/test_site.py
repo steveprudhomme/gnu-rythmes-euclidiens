@@ -17,6 +17,8 @@ with sync_playwright() as p:
     page.goto(base)
     page.wait_for_selector(".entry")
     assert page.locator(".entry").count()==80
+    order = page.locator(".entry small").all_text_contents()
+    assert order[:12]==["01","02","76","77","78","03","04","05","06","79","80","07"]
     for tempo in ["60","120"]:
         page.locator('label:has(input[value="'+tempo+'"])').click()
         for i in range(9):
@@ -49,6 +51,7 @@ with sync_playwright() as p:
     page.locator("#close").click()
     page.locator("#mode-affiche").click()
     assert page.locator(".poster-card").count()==80
+    assert page.locator(".poster-head small").all_text_contents()==["Motif "+n for n in order]
     assert page.locator(".poster-names>div").count()==146
     assert page.locator("#bibliography-list .citation").count()==16
     assert page.locator(".poster-card .region img").first.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")

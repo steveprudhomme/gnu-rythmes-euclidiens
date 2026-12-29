@@ -106,7 +106,7 @@ function preview(r,play=false){
 }
 function render(){
   const m=current,positions=hits(m);list();
-  $("ordinal").textContent="Motif "+String(m.id).padStart(2,"0")+" / "+motifs.length;$("name").textContent=displayRow.name;
+  $("ordinal").textContent="Motif "+String(m.id).padStart(2,"0");$("name").textContent=displayRow.name;
   $("aliases").replaceChildren(...m.rows.filter((row,i,all)=>all.findIndex(other=>geographicInfo(other).text===geographicInfo(row).text)===i).map(regionLabel));
   $("diagram").innerHTML=art(m.grid);$("ratio").textContent=positions.length+" frappes sur "+m.grid.length+" pas";
   $("steps").replaceChildren(...[...m.grid].map(b=>{const i=el("i");if(b==="1")i.className="on";return i;}));
