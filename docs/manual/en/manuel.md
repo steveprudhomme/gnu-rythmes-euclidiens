@@ -14,11 +14,13 @@ Find its name in INDEX.md. Follow its number to open the folder. Several names m
 
 Open graphique.png. Start at point 1 at the top. Move clockwise. Clap at each filled dot.
 
-Import rythme.mid into a drum track. Select General MIDI percussion channel 10. To layer the WAV, set the tempo to 120 quarter notes per minute and align both files at the start.
+Import rythme.mid into a drum track. Select General MIDI percussion channel 10. To layer the WAV, set the tempo to the selected 60 or 120 BPM and align both files at the start.
+
+In the web atlas, find a name, choose 60 or 120 BPM and open a preview. The arrow downloads the file. The Tamil voice accents TA at the start of the group.
 
 ## Read the notation and files
 
-E(k, n) means k hits in n steps. Each step lasts one eighth note, or 0.25 seconds. Workbook numbers distinguish grids with the same dimensions.
+E(k, n) means k hits in n steps. Each step lasts one eighth note, lasting 0.5 seconds at 60 BPM or 0.25 seconds at 120 BPM. Workbook numbers distinguish grids with the same dimensions.
 
 In partition.ly each note lasts from one hit to the next. The PNG shows the engraved LilyPond score. The MIDI plays wood-block hits.
 
@@ -40,4 +42,4 @@ If your player cuts off the start on repeat, use the MP4. Its four cycles alread
 
 If the MIDI plays a piano, assign a General MIDI drum kit to the track. Compare its attacks with rythme.wav.
 
-To rebuild pattern 01, install the tools listed in the README. Run python scripts/generer.py --motif 1 from the root. Check for nine files in 01-E2-3.
+To rebuild pattern 01, install the tools listed in the README. Run python scripts/generer.py --motif 1 from the root. Check the files in 01-E2-3 and its 60-bpm subfolder.

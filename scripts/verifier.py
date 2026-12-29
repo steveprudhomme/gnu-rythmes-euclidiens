@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
-from generer import DOC, DUR, RATE, STEP, catalogue, folder, spacing
+from generer import DOC, DUR, RATE, TEMPOS, catalogue, folder, spacing
 
 def variable(stream):
     value = 0
@@ -21,7 +21,7 @@ def variable(stream):
         if byte < 128:
             return value
 
-def midi_hits(path):
+def midi_hits(path,bpm):
     source = BytesIO(path.read_bytes())
     header,size,kind,ntracks,division = struct.unpack(">4sIHHH",source.read(14))
     assert (header,size,kind)==(b"MThd",6,1)
@@ -52,11 +52,14 @@ def midi_hits(path):
                 assert status==0x99
                 starts.append(tick)
         end=max(end,tick)
-    assert tempos==[500000]
+    assert tempos==[60_000_000//bpm]
     return starts,end,division
 
-def check(i,grid,rows,original,probe):
+def check(i,grid,rows,original,probe,bpm):
     out=folder(i,grid)
+    shared=out
+    out=out if bpm==120 else out/"60-bpm"
+    step=RATE*30//bpm
     durations=spacing(grid)
     expected=" ".join("c'"+DUR[x] for x in durations)
     assert original==(str(len(grid)),expected),out
@@ -65,24 +68,24 @@ def check(i,grid,rows,original,probe):
     for row in rows:
         assert int(row["Pas"])==len(grid) and int(row["Frappes"])==len(positions)
         assert [int(v)-1 for v in row["Pas à activer (base 1)"].split(",")]==positions
-    hits,end,division=midi_hits(out/"rythme.mid")
+    hits,end,division=midi_hits(out/"rythme.mid",bpm)
     assert hits==[x*division//2 for x in positions] and end==len(grid)*division//2,out
     for name in ("partition.png","graphique.png"):
-        with Image.open(out/name) as image:
+        with Image.open(shared/name) as image:
             image.verify()
-    assert grid in ET.parse(out/"graphique.svg").getroot().findtext("{http://www.w3.org/2000/svg}desc")
+    assert grid in ET.parse(shared/"graphique.svg").getroot().findtext("{http://www.w3.org/2000/svg}desc")
     for name in ("rythme","konnakol"):
         with wave.open(str(out/(name+".wav"))) as w:
-            assert (w.getframerate(),w.getsampwidth(),w.getnchannels(),w.getnframes())==(RATE,2,1,STEP*len(grid))
-            samples=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").reshape(-1,STEP)
+            assert (w.getframerate(),w.getsampwidth(),w.getnchannels(),w.getnframes())==(RATE,2,1,step*len(grid))
+            samples=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").reshape(-1,step)
             sounding=samples.any(axis=1).tolist()
             assert sounding==([True]*len(grid) if name=="konnakol" else [b=="1" for b in grid])
         result=subprocess.check_output([probe,"-v","error","-show_streams","-of","json",str(out/(name+"-4x.mp4"))])
         streams=json.loads(result)["streams"]
         assert [s["codec_name"] for s in streams]==["h264","aac"]
-        assert all(abs(float(s["duration"])-len(grid))<=0.025 for s in streams),out
-        assert int(streams[0]["nb_frames"])==24*len(grid)
-    assert len(list(out.glob("*")))==9,out
+        assert all(abs(float(s["duration"])-len(grid)*120/bpm)<=0.025 for s in streams),out
+        assert int(streams[0]["nb_frames"])==24*len(grid)*120//bpm
+    assert f"tempo 4 = {bpm}" in (out/"partition.ly").read_text(encoding="utf8")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
@@ -92,7 +95,7 @@ if __name__=="__main__":
     reference=next(DOC.glob("*.ly")).read_text(encoding="utf8")
     scores=re.findall(r"\\time (\d+)/8 (.*?) \\bar",reference)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs=[pool.submit(check,i,g,rows,s,args.ffprobe) for i,((g,rows),s) in enumerate(zip(groups,scores,strict=True),1)]
+        jobs=[pool.submit(check,i,g,rows,s,args.ffprobe,bpm) for i,((g,rows),s) in enumerate(zip(groups,scores,strict=True),1) for bpm in TEMPOS]
         for job in jobs:
             job.result()
-    print(f"{sum(len(rows) for _,rows in groups)} entries, {len(groups)} grids, {9*len(groups)} files OK")
+    print(f"{sum(len(rows) for _,rows in groups)} entries, {len(groups)} grids, both tempos OK")

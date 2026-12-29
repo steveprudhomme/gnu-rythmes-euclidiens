@@ -3,5 +3,6 @@
 <topic id="pratique" xml:lang="en"><title>Practise a catalogue rhythm</title><body>
 <p>Find its name in INDEX.md. Follow its number to open the folder. Several names may share one grid.</p>
 <p>Open graphique.png. Start at point 1 at the top. Move clockwise. Clap at each filled dot.</p>
-<p>Import rythme.mid into a drum track. Select General MIDI percussion channel 10. To layer the WAV, set the tempo to 120 quarter notes per minute and align both files at the start.</p>
+<p>Import rythme.mid into a drum track. Select General MIDI percussion channel 10. To layer the WAV, set the tempo to the selected 60 or 120 BPM and align both files at the start.</p>
+<p>In the web atlas, find a name, choose 60 or 120 BPM and open a preview. The arrow downloads the file. The Tamil voice accents TA at the start of the group.</p>
 </body></topic>

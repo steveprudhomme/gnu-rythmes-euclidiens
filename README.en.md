@@ -2,7 +2,7 @@
 
 Listen to, read and play the atlas’s 75 patterns. The index connects 141 entries to scores, diagrams and practice tracks. The generator is free software under [GPL-3.0-or-later](LICENSE).
 
-[Français](README.md) · [Find a rhythm](INDEX.md) · [English handbook (PDF)](docs/manual/en/manuel.pdf)
+[Open the interactive atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [Français](README.md) · [Find a rhythm](INDEX.md) · [English handbook (PDF)](docs/manual/en/manuel.pdf)
 
 ## Play your first rhythm
 
@@ -14,7 +14,7 @@ Listen to, read and play the atlas’s 75 patterns. The index connects 141 entri
 
 ## Explore the resources
 
-The [CSV catalogue](documents/Catalogue-rythmes-euclidiens.csv) lists variants and sources. The [workbooks, 24 × 36 inch posters and 300 dpi atlas](documents/) accompany the exercises. Each numbered folder contains nine files. Names sharing one grid link to the same folder.
+The [CSV catalogue](documents/Catalogue-rythmes-euclidiens.csv) lists variants and sources. The [workbooks, 24 × 36 inch posters and 300 dpi atlas](documents/) accompany the exercises. The website offers nine formats for each pattern at 60 and 120 BPM. Names sharing one grid link to the same folder.
 
 ## Rebuild the files
 
@@ -24,10 +24,11 @@ Playback requires a media player. To build, install Python 3.11 or later, LilyPo
 python -m pip install -r requirements.txt
 python scripts/generer.py --motif 1
 python scripts/generer.py
+python scripts/site.py
 ```
 
-The first render writes nine files in `rythmes/01-E2-3`. The final command rebuilds the whole atlas. For checks, add ffprobe to PATH and run `python scripts/verifier.py`. For the handbooks, install pdfLaTeX with Latin Modern and run `python scripts/manuel.py`.
+The first render writes both versions in `rythmes/01-E2-3`. The final command rebuilds the whole atlas. For checks, add ffprobe to PATH and run `python scripts/verifier.py`. For the handbooks, install pdfLaTeX with Latin Modern and run `python scripts/manuel.py`.
 
 ## Contribute
 
-Version 0.1.0 uses a fixed tempo of 120 quarter notes per minute and synthetic speech. The original workbooks are in French. See the [practice handbook](docs/manual/en/manuel.md), [editorial guidelines](docs/redaction.md), [sources](docs/sources.md), [contributing guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), [changelog](CHANGELOG.md) and [issue tracker](https://github.com/steveprudhomme/gnu-rythmes-euclidiens/issues).
+Version 0.2.0 offers 60 and 120 quarter notes per minute and a synthetic South Indian Tamil voice. Open index.html for offline use. Select a format to preview it or its arrow to download it. The original workbooks are in French. See the [practice handbook](docs/manual/en/manuel.md), [editorial guidelines](docs/redaction.md), [sources](docs/sources.md), [contributing guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), [changelog](CHANGELOG.md) and [issue tracker](https://github.com/steveprudhomme/gnu-rythmes-euclidiens/issues).

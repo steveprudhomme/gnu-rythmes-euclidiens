@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "documents"
 RATE = 24000
-STEP = RATE // 4
+TEMPOS = (120, 60)
 CELLS = {1: "TA", 2: "TA ka", 3: "TA ki ta", 4: "TA ka di mi"}
 DUR = {1: "8", 2: "4", 3: "4.", 4: "2"}
 INK, PAPER, TEAL, ACTIVE = "#152e3c", "#fbf8ef", "#087568", "#b54222"
@@ -53,7 +53,7 @@ def run(*args, cwd=None):
     if result.returncode:
         raise RuntimeError(result.stderr.decode("utf8", "replace"))
 
-def score(out, grid, title):
+def score(out, grid, title, bpm):
     groups = spacing(grid)
     notes = " ".join("c'" + DUR[n] for n in groups)
     drums = " ".join("wbh" + DUR[n] for n in groups)
@@ -66,7 +66,7 @@ def score(out, grid, title):
 }}
 \\score {{
   \\new DrumStaff \\drummode {{ \\time {len(grid)}/8 {drums} }}
-  \\midi {{ \\tempo 4 = 120 }}
+  \\midi {{ \\tempo 4 = {bpm} }}
 }}
 '''
     (out/"partition.ly").write_text(music, encoding="utf8")
@@ -77,28 +77,36 @@ def score(out, grid, title):
         (out/"rythme.mid").write_bytes(next(Path(work).glob("partition.mid*")).read_bytes())
 
 @lru_cache(None)
-def voice(word):
-    with wave.open(str(ROOT/"sources"/"voix"/(word.lower()+".wav"))) as w:
-        signal = np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").astype(float)
-        rate = w.getframerate()
-    indices = np.flatnonzero(abs(signal)>35)
-    signal = signal[max(0,indices[0]-40):indices[-1]+1]
-    length = min(STEP-180, round(len(signal)*RATE/rate))
-    return np.interp(np.linspace(0,len(signal)-1,length),np.arange(len(signal)),signal) * (21000/max(abs(signal)))
+def voice(word, bpm):
+    path = ROOT/"sources"/"voix"/(("ta-accent" if word=="TA" else word)+".wav")
+    with wave.open(str(path)) as wav:
+        duration = wav.getnframes()/wav.getframerate()
+    step = 30/bpm
+    target = min(duration, step*(0.92 if word=="TA" else 0.80))
+    # Time compression preserves the natural pitch of the Tamil voice.
+    tempo = duration/target
+    command = ["ffmpeg","-loglevel","error","-i",str(path),"-af",f"atempo={tempo}",
+               "-ar",str(RATE),"-f","s16le","pipe:1"]
+    samples = np.frombuffer(subprocess.check_output(command),dtype="<i2").astype(float)
+    samples = samples[:round(step*RATE)-64]
+    fade = min(len(samples)//2,120)
+    samples[-fade:] *= np.linspace(1,0,fade)
+    return samples * (16400/max(abs(samples)))
 
-def tracks(out, grid, words):
-    t = np.arange(STEP)/RATE
+def tracks(out, grid, words, bpm):
+    step = RATE*30//bpm
+    t = np.arange(step)/RATE
     click = 23500*np.exp(-35*t)*(np.sin(2*np.pi*770*t)+0.28*np.sin(2*np.pi*1920*t))/1.28
     for name in ("rythme","konnakol"):
-        data = np.zeros(len(grid)*STEP)
+        data = np.zeros(len(grid)*step)
         for i,(bit,word) in enumerate(zip(grid,words,strict=True)):
             if name=="konnakol":
-                sound = voice(word)*(1 if bit=="1" else 0.60)
+                sound = voice(word,bpm)*(1 if bit=="1" else 0.72)
             elif bit=="1":
                 sound = click
             else:
                 continue
-            data[i*STEP:i*STEP+len(sound)] = sound
+            data[i*step:i*step+len(sound)] = sound
         with wave.open(str(out/(name+".wav")),"wb") as wav:
             wav.setparams((1,2,RATE,0,"NONE","none"))
             wav.writeframes(data.astype("<i2").tobytes())
@@ -137,15 +145,15 @@ def scene(grid,title,step=None,word=None):
     label(320,448,"Point plein = frappe     /     Point vide = silence",18)
     return im,"".join(svg)+"</svg>\n"
 
-def video(out,grid,title,words,name,work):
+def video(out,grid,title,words,name,work,bpm):
     for i in range(len(grid)):
         image,_ = scene(grid,title,i,words[i] if name=="konnakol" else None)
         image.save(work/f"pas-{i:02}.png")
-    run("ffmpeg","-loglevel","error","-y","-framerate","4","-i",str(work/"pas-%02d.png"),
+    run("ffmpeg","-loglevel","error","-y","-framerate",str(bpm//30),"-i",str(work/"pas-%02d.png"),
         "-c:v","libx264","-threads","2","-preset","veryfast","-pix_fmt","yuv420p","-r","24",str(work/"cycle.mp4"))
     run("ffmpeg","-loglevel","error","-y","-stream_loop","3","-i",str(work/"cycle.mp4"),
         "-stream_loop","3","-i",str(out/(name+".wav")),"-map","0:v","-map","1:a",
-        "-c:v","copy","-c:a","aac","-b:a","80k","-t",str(len(grid)),"-movflags","+faststart",str(out/(name+"-4x.mp4")))
+        "-c:v","copy","-c:a","aac","-b:a","80k","-t",str(len(grid)*120//bpm),"-movflags","+faststart",str(out/(name+"-4x.mp4")))
 
 def render(item):
     number,(grid,rows)=item
@@ -153,14 +161,17 @@ def render(item):
     out.mkdir(parents=True,exist_ok=True)
     title=f"{number:02}   E({grid.count('1')}, {len(grid)})"
     words=" ".join(CELLS[x] for x in spacing(grid)).split()
-    score(out,grid,title)
-    tracks(out,grid,words)
     image,svg=scene(grid,title)
     image.save(out/"graphique.png")
     (out/"graphique.svg").write_text(svg,encoding="utf8")
-    with scratch() as tmp:
-        for name in ("rythme","konnakol"):
-            video(out,grid,title,words,name,Path(tmp))
+    for bpm in TEMPOS:
+        dest = out if bpm==120 else out/"60-bpm"
+        dest.mkdir(exist_ok=True)
+        score(dest,grid,title,bpm)
+        tracks(dest,grid,words,bpm)
+        with scratch() as tmp:
+            for name in ("rythme","konnakol"):
+                video(dest,grid,title,words,name,tmp,bpm)
     print(out.name,flush=True)
 
 def index(groups):

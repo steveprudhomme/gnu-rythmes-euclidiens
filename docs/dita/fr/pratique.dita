@@ -3,5 +3,6 @@
 <topic id="pratique" xml:lang="fr-CA"><title>Pratiquer un motif du catalogue</title><body>
 <p>Cherche son nom dans INDEX.md. Suis le numéro pour ouvrir son dossier. Une même grille peut porter plusieurs noms.</p>
 <p>Ouvre graphique.png. Pars du point 1 en haut. Avance dans le sens des aiguilles d’une montre. Frappe sur chaque point plein.</p>
-<p>Importe rythme.mid dans une piste de batterie. Choisis le canal de percussion General MIDI 10. Pour superposer le WAV, règle la noire à 120 et aligne le début des deux fichiers.</p>
+<p>Importe rythme.mid dans une piste de batterie. Choisis le canal de percussion General MIDI 10. Pour superposer le WAV, règle la noire au tempo choisi, 60 ou 120 et aligne le début des deux fichiers.</p>
+<p>Dans l’atlas Web, cherche un nom, choisis 60 ou 120 BPM et ouvre un aperçu. La flèche télécharge le fichier. La voix tamoule accentue TA au début du groupe.</p>
 </body></topic>

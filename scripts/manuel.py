@@ -14,7 +14,7 @@ for lang in ("fr","en"):
     tex = [r"\documentclass[11pt,letterpaper]{article}",r"\usepackage[T1]{fontenc}",
            r"\usepackage[margin=25mm]{geometry}",r"\usepackage{lmodern}",
            r"\usepackage[hidelinks]{hyperref}",r"\begin{document}",
-           r"\section*{"+title+"}",r"\textit{GNU Rythmes Euclidiens \quad 0.1.0}"]
+           r"\section*{"+title+"}",r"\textit{GNU Rythmes Euclidiens \quad 0.2.0}"]
     man = ['.TH GNU-RYTHMES-EUCLIDIENS 7', '.SH NAME', title]
     for link in book.findall("topicref"):
         topic = ET.parse(src/link.get("href")).getroot()

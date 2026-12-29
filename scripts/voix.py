@@ -1,37 +1,42 @@
-"""Create the five bundled practice syllables using eSpeak NG (French)."""
+"""Render the Tamil syllable bank from the Piper ta_IN-google-medium model."""
 import argparse
-import ctypes as ct
+import json
 from pathlib import Path
 import wave
 
+import numpy as np
+
+# Use the model's phoneme inventory directly to avoid letter-name readings.
+PHONES = {"ta-accent": "tˈaː", "ta": "ta", "ka": "ka", "ki": "ki", "di": "di", "mi": "mi"}
+
 def main():
+    import onnxruntime as ort
     parser = argparse.ArgumentParser()
-    parser.add_argument("library", help="eSpeak NG shared library")
-    parser.add_argument("data_parent", help="Directory containing espeak-ng-data")
+    parser.add_argument("model", type=Path, help="ta_IN-google-medium.onnx, next to its .json")
     args = parser.parse_args()
-    engine = ct.CDLL(args.library)
-    rate = engine.espeak_Initialize(2, 0, args.data_parent.encode(), 0)
-    if rate <= 0 or engine.espeak_SetVoiceByName(b"fr") != 0:
-        raise RuntimeError("French voice unavailable")
-    chunks = []
-    callback_type = ct.CFUNCTYPE(ct.c_int, ct.c_void_p, ct.c_int, ct.c_void_p)
-    @callback_type
-    def collect(pointer, count, events):
-        if pointer and count:
-            chunks.append(ct.string_at(pointer, 2 * count))
-        return 0
-    engine.espeak_SetSynthCallback(collect)
+    config = json.loads(Path(str(args.model)+".json").read_text(encoding="utf8"))
+    assert config["language"]["code"] == "ta_IN"
+    ids = config["phoneme_id_map"]
+    session = ort.InferenceSession(str(args.model), providers=["CPUExecutionProvider"])
     dest = Path(__file__).resolve().parents[1] / "sources" / "voix"
-    dest.mkdir(parents=True, exist_ok=True)
-    for word in ("ta", "ka", "ki", "di", "mi"):
-        chunks.clear()
-        phrase = f"[[{word}]]".encode()
-        if engine.espeak_Synth(phrase, len(phrase)+1, 0, 1, 0, 0x101, None, None):
-            raise RuntimeError(word)
-        with wave.open(str(dest / (word + ".wav")), "wb") as output:
-            output.setparams((1, 2, rate, 0, "NONE", "none"))
-            output.writeframes(b"".join(chunks))
-    engine.espeak_Terminate()
+    rate = config["audio"]["sample_rate"]
+    for name, phones in PHONES.items():
+        sequence = ids["^"] + ids["_"]
+        for phone in phones:
+            sequence += ids[phone] + ids["_"]
+        sequence += ids["$"]
+        data = {"input": np.array([sequence], dtype=np.int64),
+                "input_lengths": np.array([len(sequence)],dtype=np.int64),
+                "scales": np.array([0.45,1.05,0.30],dtype=np.float32),
+                "sid": np.array([0],dtype=np.int64)}
+        sound = session.run(None,data)[0].ravel()
+        nonquiet = np.flatnonzero(abs(sound) > max(abs(sound))*0.009)
+        sound = sound[max(0,nonquiet[0]-100):nonquiet[-1]+150]
+        pcm = (sound * (26000 / max(abs(sound)))).astype("<i2")
+        with wave.open(str(dest/(name+".wav")), "wb") as wav:
+            wav.setparams((1,2,rate,0,"NONE","none"))
+            wav.writeframes(pcm.tobytes())
+        print(name, round(len(pcm)/rate,3))
 
 if __name__ == "__main__":
     main()

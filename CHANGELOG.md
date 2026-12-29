@@ -1,5 +1,11 @@
 # Historique / Changelog
 
+## 0.2.0 — 2026-12-29
+
+Atlas Web hors ligne et sur GitHub Pages, aperçus et téléchargements. Deux tempos (60 et 120 BPM) et nouvelle voix tamoule de synthèse.
+
+Offline and online web atlas with previews and downloads, two tempos (60 and 120 BPM) and new Tamil speech synthesis.
+
 ## 0.1.0 — 2026-12-29
 
 Première édition. Le catalogue relie 141 entrées à 75 dossiers. Chaque dossier contient une partition LilyPond, son PNG, un MIDI, deux WAV, deux graphiques et deux animations de quatre cycles.

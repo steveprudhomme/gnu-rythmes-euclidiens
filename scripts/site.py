@@ -1,0 +1,45 @@
+"""Build the offline atlas manifest from the actual downloadable files."""
+import json
+from pathlib import Path
+from generer import ROOT, DOC, TEMPOS, CELLS, catalogue, folder, spacing
+from verifier import midi_hits
+
+def manifest():
+    motifs = []
+    for number,(grid,rows) in enumerate(catalogue(),1):
+        directory = folder(number,grid)
+        readings = [{"name": r["Nom"], "other": r["Autres noms ou graphies"],
+                     "region": r["Tradition ou région documentée"], "source": r["Source"],
+                     "reference": r["Référence bibliographique"]} for r in rows]
+        tempo = {}
+        for bpm in TEMPOS:
+            path = directory if bpm==120 else directory/"60-bpm"
+            starts,end,division = midi_hits(path/"rythme.mid",bpm)
+            tempo[bpm] = {"path": path.relative_to(ROOT).as_posix(),
+                         "ly": (path/"partition.ly").read_text(encoding="utf8"),
+                         "hits": [tick*60/(division*bpm) for tick in starts],
+                         "duration": end*60/(division*bpm)}
+            for filename in ("partition.png","rythme.wav","konnakol.wav","rythme-4x.mp4","konnakol-4x.mp4"):
+                assert (path/filename).is_file()
+        motifs.append({"id": number,"grid": grid,"rows":readings,"tempo":tempo,
+                       "chant":" / ".join(CELLS[n] for n in spacing(grid))})
+    docs=[]
+    names={"Affiche-rythmes-euclidiens-24x36.pdf":"Affiche des rythmes",
+           "Affiche-konnakol-24x36.pdf":"Affiche konnakol",
+           "Atlas-rythmique-24x36-300ppp.png":"Atlas à 300 ppp",
+           "Cahier-rythmes-euclidiens.pdf":"Cahier des rythmes",
+           "Cahier-konnakol.pdf":"Cahier konnakol",
+           "Catalogue-rythmes-euclidiens.csv":"Tableau du catalogue",
+           "Rythmes-euclidiens.ly":"Partitions de l’atlas"}
+    for path in sorted(DOC.iterdir()):
+        docs.append({"path":path.relative_to(ROOT).as_posix(),"label":names[path.name]})
+    for lang,name in (("fr","Manuel français"),("en","English handbook")):
+        docs.append({"path":f"docs/manual/{lang}/manuel.pdf","label":name})
+    for doc in docs:
+        if Path(doc["path"]).suffix in (".ly",".csv"):
+            doc["text"]=(ROOT/doc["path"]).read_text(encoding="utf-8-sig")
+    return {"motifs":motifs,"docs":docs}
+
+if __name__=="__main__":
+    data=json.dumps(manifest(),ensure_ascii=False,separators=(",",":"))
+    (ROOT/"web"/"catalogue.js").write_text("const ATLAS = "+data+";\n",encoding="utf8")

@@ -2,7 +2,7 @@
 
 Écoute, lis et joue les 75 motifs de l’atlas. L’index relie 141 entrées à leurs partitions, graphiques et pistes de pratique. Le générateur est libre et gratuit sous [GPL-3.0-or-later](LICENSE).
 
-[English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
+[Ouvrir l’atlas interactif](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
 
 ## Joue ton premier rythme
 
@@ -14,7 +14,7 @@
 
 ## Explore les ressources
 
-Le [tableau CSV](documents/Catalogue-rythmes-euclidiens.csv) précise les variantes et les sources. Les [cahiers, affiches 24 × 36 pouces et atlas à 300 ppp](documents/) accompagnent les exercices. Chaque dossier numéroté contient neuf fichiers. Les noms qui partagent la même grille renvoient au même dossier.
+Le [tableau CSV](documents/Catalogue-rythmes-euclidiens.csv) précise les variantes et les sources. Les [cahiers, affiches 24 × 36 pouces et atlas à 300 ppp](documents/) accompagnent les exercices. Le site propose neuf formats pour chaque motif, à 60 et à 120 BPM. Les noms qui partagent la même grille renvoient au même dossier.
 
 ## Reconstruis les fichiers
 
@@ -24,10 +24,11 @@ La lecture demande seulement un lecteur multimédia. Pour produire les fichiers,
 python -m pip install -r requirements.txt
 python scripts/generer.py --motif 1
 python scripts/generer.py
+python scripts/site.py
 ```
 
-Le premier rendu écrit neuf fichiers dans `rythmes/01-E2-3`. La dernière commande reconstruit tout l’atlas. Pour les contrôles, ajoute ffprobe au PATH et lance `python scripts/verifier.py`. Pour les manuels, installe pdfLaTeX avec Latin Modern et lance `python scripts/manuel.py`.
+Le premier rendu écrit les deux versions dans `rythmes/01-E2-3`. La dernière commande reconstruit tout l’atlas. Pour les contrôles, ajoute ffprobe au PATH et lance `python scripts/verifier.py`. Pour les manuels, installe pdfLaTeX avec Latin Modern et lance `python scripts/manuel.py`.
 
 ## Contribue au projet
 
-Version 0.1.0. Le tempo est fixé à 120 à la noire. La voix est synthétique. Les documents historiques sont en français. Consulte le [manuel de pratique](docs/manual/fr/manuel.md), la [charte de rédaction](docs/redaction.md), les [sources](docs/sources.md), les [consignes de contribution](CONTRIBUTING.md), le [code de conduite](CODE_OF_CONDUCT.md), les [notes de version](CHANGELOG.md) et le [suivi des demandes](https://github.com/steveprudhomme/gnu-rythmes-euclidiens/issues).
+Version 0.2.0. Choisis 60 ou 120 à la noire. La récitation utilise une voix de synthèse tamoule du sud de l’Inde. Ouvre index.html pour consulter le site hors ligne. Clique sur un format pour son aperçu, ou sur sa flèche pour le télécharger. Les documents historiques sont en français. Consulte le [manuel de pratique](docs/manual/fr/manuel.md), la [charte de rédaction](docs/redaction.md), les [sources](docs/sources.md), les [consignes de contribution](CONTRIBUTING.md), le [code de conduite](CODE_OF_CONDUCT.md), les [notes de version](CHANGELOG.md) et le [suivi des demandes](https://github.com/steveprudhomme/gnu-rythmes-euclidiens/issues).
