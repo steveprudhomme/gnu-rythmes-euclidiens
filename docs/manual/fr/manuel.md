@@ -24,7 +24,7 @@ E(k, n) indique k frappes sur n pas. Un pas vaut une croche de 0,5 seconde à 60
 
 Dans partition.ly, chaque note va de sa frappe à la suivante. Le PNG montre la partition gravée par LilyPond. Le fichier MIDI joue les attaques au wood-block.
 
-Les deux WAV couvrent un cycle en PCM mono à 24 kHz. Chaque MP4 comprend quatre cycles. Le SVG reste net quand on agrandit le graphique.
+Le WAV de percussion couvre un cycle. Sous le konnakol, le métronome bat à la noire. Pour un nombre impair de croches, le WAV vocal enchaîne deux cycles afin que le clic reste régulier à la reprise. Les WAV sont en PCM mono à 24 kHz. Chaque MP4 comprend quatre cycles. Le SVG reste net quand on agrandit le graphique.
 
 Un groupe d’un pas se dit TA. Deux pas donnent TA ka, trois donnent TA ki ta et quatre donnent TA ka di mi. La majuscule marque la frappe.
 

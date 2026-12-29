@@ -83,6 +83,8 @@ def voice(word, bpm):
         duration = wav.getnframes()/wav.getframerate()
     step = 30/bpm
     target = min(duration, step*(0.92 if word=="TA" else 0.80))
+    if word == "ki":
+        target = min(target, 0.095)  # A short vowel after the unaltered consonant.
     # Time compression preserves the natural pitch of the Tamil voice.
     tempo = duration/target
     command = ["ffmpeg","-loglevel","error","-i",str(path),"-af",f"atempo={tempo}",
@@ -98,6 +100,17 @@ def voice(word, bpm):
     samples[-fade:] *= np.linspace(1,0,fade)
     return samples * (16400/max(abs(samples)))
 
+def add_quarter_clicks(cycle, step, odd_length):
+    # Two odd-length cycles bring the quarter-note pulse back to its phase.
+    mix = np.tile(cycle, 2) if odd_length else cycle
+    t = np.arange(round(RATE*0.035))/RATE
+    envelope = np.minimum(1, t/0.0015)*np.exp(-155*t)
+    tick = 5300*envelope*(np.sin(2*np.pi*1680*t)+0.35*np.sin(2*np.pi*2750*t))/1.35
+    tick[-48:] *= np.linspace(1,0,48)
+    for start in range(0, len(mix), 2*step):
+        mix[start:start+len(tick)] += tick
+    return mix
+
 def tracks(out, grid, words, bpm):
     step = RATE*30//bpm
     t = np.arange(step)/RATE
@@ -112,6 +125,8 @@ def tracks(out, grid, words, bpm):
             else:
                 continue
             data[i*step:i*step+len(sound)] = sound
+        if name == "konnakol":
+            data = add_quarter_clicks(data,step,len(grid)%2)
         with wave.open(str(out/(name+".wav")),"wb") as wav:
             wav.setparams((1,2,RATE,0,"NONE","none"))
             wav.writeframes(data.astype("<i2").tobytes())

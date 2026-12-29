@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
-from generer import DOC, DUR, RATE, TEMPOS, catalogue, folder, spacing
+from generer import DOC, DUR, RATE, TEMPOS, CELLS, catalogue, folder, spacing
 
 def variable(stream):
     value = 0
@@ -75,11 +75,28 @@ def check(i,grid,rows,original,probe,bpm):
             image.verify()
     assert grid in ET.parse(shared/"graphique.svg").getroot().findtext("{http://www.w3.org/2000/svg}desc")
     for name in ("rythme","konnakol"):
+        cycles = 2 if name=="konnakol" and len(grid)%2 else 1
         with wave.open(str(out/(name+".wav"))) as w:
-            assert (w.getframerate(),w.getsampwidth(),w.getnchannels(),w.getnframes())==(RATE,2,1,step*len(grid))
+            assert (w.getframerate(),w.getsampwidth(),w.getnchannels(),w.getnframes())==(RATE,2,1,step*len(grid)*cycles)
             samples=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").reshape(-1,step)
             sounding=samples.any(axis=1).tolist()
-            assert sounding==([True]*len(grid) if name=="konnakol" else [b=="1" for b in grid])
+            assert sounding==([True]*len(samples) if name=="konnakol" else [b=="1" for b in grid])
+            if name=="konnakol":
+                # Detect the tick in the delivered mix, including slots with a syllable.
+                t = np.arange(round(.035*RATE))/RATE
+                tick = np.exp(-155*t)*np.minimum(1,t/.0015)*(
+                    np.sin(2*np.pi*1680*t)+.35*np.sin(2*np.pi*2750*t))
+                levels = samples[:,:len(t)]@tick/(tick@tick)
+                assert levels[::2].min()>2200 and abs(levels[1::2]).max()<1400,out
+                words = " ".join(CELLS[n] for n in durations).split()*cycles
+                for word,slot in zip(words,samples,strict=True):
+                    if word=="ki":
+                        assert not slot[round(0.1*RATE):].any(),out
+                if cycles==2:
+                    a,b=np.split(samples.astype(float),2)
+                    difference=a-b
+                    assert np.all(np.abs(difference[:,:round(.035*RATE)]).max(axis=1)>2000),out
+                    assert not difference[:,round(.035*RATE):].any(),out
         result=subprocess.check_output([probe,"-v","error","-show_streams","-of","json",str(out/(name+"-4x.mp4"))])
         streams=json.loads(result)["streams"]
         assert [s["codec_name"] for s in streams]==["h264","aac"]

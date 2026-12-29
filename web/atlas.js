@@ -49,8 +49,8 @@ function list(){
 const defs=[
   ["Source LilyPond","partition.ly","text"],["Fichier MIDI","rythme.mid","midi"],["Partition","partition.png","image"],
   ["Graphique vectoriel","graphique.svg","image"],["Graphique matriciel","graphique.png","image"],
-  ["Percussion","rythme.wav","audio"],["Konnakol","konnakol.wav","audio"],
-  ["Animation · percussion","rythme-4x.mp4","video"],["Animation · konnakol","konnakol-4x.mp4","video"]
+  ["Percussion","rythme.wav","audio"],["Konnakol + métronome","konnakol.wav","audio"],
+  ["Animation · percussion","rythme-4x.mp4","video"],["Animation · konnakol + métronome","konnakol-4x.mp4","video"]
 ];
 function resource([label,file,type],m=current,name=displayRow.name){
   const timed=m.tempo[bpm], shared=file.startsWith("graphique");
@@ -60,7 +60,7 @@ function resource([label,file,type],m=current,name=displayRow.name){
     context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
-  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=voix3";
+  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=ki-metronome";
   return r.path;
 }
 function tile(r){
