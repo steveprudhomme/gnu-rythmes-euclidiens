@@ -7,7 +7,7 @@ import wave
 import numpy as np
 
 # Use the model's phoneme inventory directly to avoid letter-name readings.
-PHONES = {"ta-accent": "tˈaː", "ta": "ta", "ka": "kˈaː", "ki": "ki", "di": "di", "mi": "mi"}
+PHONES = {"ta-accent": "tˈaː", "ta": "tˈaː", "ka": "kˈaː", "ki": "kˈiː", "di": "dˈiː", "mi": "mˈiː"}
 
 def main():
     import onnxruntime as ort

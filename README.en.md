@@ -4,6 +4,8 @@ Listen to, read and play the atlas’s 75 patterns. The index connects 141 entri
 
 [Open the interactive atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [Français](README.md) · [Find a rhythm](INDEX.md) · [English handbook (PDF)](docs/manual/en/manuel.pdf)
 
+The [poster view](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) shows all 75 patterns, scores and practice files on one page. Pick a tempo and open a player. The **Lecture en boucle** checkbox controls WAV and MP4 looping. Selected videos illustrate performance gestures. Author–date citations link to the UQAM-APA bibliography.
+
 ## Play your first rhythm
 
 1. Open the [percussion video for pattern 01](rythmes/01-E2-3/rythme-4x.mp4).

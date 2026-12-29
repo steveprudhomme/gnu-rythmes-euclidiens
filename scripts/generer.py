@@ -87,14 +87,14 @@ def voice(word, bpm):
     tempo = duration/target
     command = ["ffmpeg","-loglevel","error","-i",str(path),"-af",f"atempo={tempo}",
                "-ar",str(RATE),"-f","s16le","pipe:1"]
-    if word == "ka":
-        # Keep the velar release at its original speed. Shorten the sustained
+    if word != "TA":
+        # Keep each consonant at its original speed. Shorten the sustained
         # vowel at the fast tempo and soften its ending below.
         command = ["ffmpeg","-loglevel","error","-i",str(path),"-t",str(target),
                    "-ar",str(RATE),"-f","s16le","pipe:1"]
     samples = np.frombuffer(subprocess.check_output(command),dtype="<i2").astype(float)
     samples = samples[:round(step*RATE)-64]
-    fade = min(len(samples)//2,round(RATE*0.022) if word=="ka" else 120)
+    fade = min(len(samples)//2,round(RATE*0.022) if word!="TA" else 120)
     samples[-fade:] *= np.linspace(1,0,fade)
     return samples * (16400/max(abs(samples)))
 
@@ -106,7 +106,7 @@ def tracks(out, grid, words, bpm):
         data = np.zeros(len(grid)*step)
         for i,(bit,word) in enumerate(zip(grid,words,strict=True)):
             if name=="konnakol":
-                sound = voice(word,bpm)*(1 if bit=="1" else 0.72)
+                sound = voice(word,bpm)*(1 if bit=="1" else 0.80)
             elif bit=="1":
                 sound = click
             else:

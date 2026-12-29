@@ -21,12 +21,14 @@ const motifs=ATLAS.motifs;
 const params=new URLSearchParams(location.search);
 let current=motifs.find(m=>m.id===Number(params.get("motif")))||motifs[0];
 let bpm=params.get("bpm")==="120"?120:60;
+let posterMode=params.get("vue")==="affiche";
 let displayRow=current.rows[0];
 let synth=null;
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase();
 const hits=m=>[...m.grid].flatMap((b,i)=>b==="1"?[i+1]:[]);
 function selectionURL(){
   const url=new URL(location.href);url.searchParams.set("motif",current.id);url.searchParams.set("bpm",bpm);
+  if(posterMode) url.searchParams.set("vue","affiche"); else url.searchParams.delete("vue");
   if (location.protocol!=="file:") history.replaceState(null,"",url);
 }
 function list(){
@@ -36,11 +38,12 @@ function list(){
   for(const m of filtered){
     const row=(search && m.rows.find(r=>normalize([r.name,r.other,r.region].join(" ")).includes(search)))||m.rows[0];
     const button=el("button");button.className="entry";button.setAttribute("aria-current",String(m===current));
-    const body=el("span");body.append(el("strong",row.name),el("em",row.region+" · E("+hits(m).length+", "+m.grid.length+")"));
+    const body=el("span");const place=el("em");place.append(regionLabel(row.region)," · E("+hits(m).length+", "+m.grid.length+")");body.append(el("strong",row.name),place);
     button.append(el("small",String(m.id).padStart(2,"0")),body);
     button.onclick=()=>{current=m;displayRow=row;render();selectionURL();if(matchMedia("(max-width:690px)").matches)$("motif").focus();};
     $("list").append(button);
   }
+  if(posterMode) drawPoster(filtered);
   if(!filtered.length){const p=el("p","Aucun motif trouvé.");p.className="empty";$("list").append(p);}
 }
 const defs=[
@@ -49,15 +52,15 @@ const defs=[
   ["Percussion","rythme.wav","audio"],["Konnakol","konnakol.wav","audio"],
   ["Animation · percussion","rythme-4x.mp4","video"],["Animation · konnakol","konnakol-4x.mp4","video"]
 ];
-function resource([label,file,type]){
-  const timed=current.tempo[bpm], shared=file.startsWith("graphique");
-  const path=(shared?current.tempo[120].path:timed.path)+"/"+file;
+function resource([label,file,type],m=current,name=displayRow.name){
+  const timed=m.tempo[bpm], shared=file.startsWith("graphique");
+  const path=(shared?m.tempo[120].path:timed.path)+"/"+file;
   return {label,path,type,text:file.endsWith(".ly")?timed.ly:undefined, midi:type==="midi"?timed:undefined,
-    download:"motif-"+String(current.id).padStart(2,"0")+"-"+(shared?"":bpm+"bpm-")+file,
-    context:displayRow.name+(shared?"":" · "+bpm+" BPM")};
+    download:"motif-"+String(m.id).padStart(2,"0")+"-"+(shared?"":bpm+"bpm-")+file,
+    context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
-  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=ka2";
+  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=voix3";
   return r.path;
 }
 function tile(r){
@@ -82,9 +85,11 @@ function midiPlayer(data){
 }
 function clearViewer(){stopMidi();$("viewer").querySelectorAll("audio,video").forEach(m=>m.pause());$("viewer").replaceChildren();}
 function preview(r,play=false){
+  $("loop-wrap").hidden=!(r.type==="audio"||r.type==="video");
+  $("save").hidden=false;
   clearViewer();$("preview-title").textContent=r.label;$("preview-context").textContent=r.context||"Documents de l’atlas";
   const save=$("save");save.href=assetURL(r);save.download=r.download||r.path.split("/").pop();let media;
-  if(r.type==="audio"||r.type==="video"){media=el(r.type);media.controls=true;media.preload="metadata";media.src=assetURL(r);}
+  if(r.type==="audio"||r.type==="video"){media=el(r.type);media.controls=true;media.loop=$("loop").checked;media.preload="metadata";media.src=assetURL(r);}
   else if(r.type==="image"){media=el("img");media.alt=r.label+" · "+(r.context||"Atlas");media.src=assetURL(r);}
   else if(r.type==="pdf"){media=el("iframe");media.title=r.label;media.src=assetURL(r);}
   else if(r.type==="midi")media=midiPlayer(r.midi);
@@ -94,12 +99,13 @@ function preview(r,play=false){
 function render(){
   const m=current,positions=hits(m);list();
   $("ordinal").textContent="Motif "+String(m.id).padStart(2,"0")+" / "+motifs.length;$("name").textContent=displayRow.name;
-  $("aliases").textContent=[...new Set(m.rows.map(r=>r.region))].join(" · ");
+  $("aliases").replaceChildren(...[...new Set(m.rows.map(r=>r.region))].map(regionLabel));
   $("diagram").innerHTML=art(m.grid);$("ratio").textContent=positions.length+" frappes sur "+m.grid.length+" pas";
   $("steps").replaceChildren(...[...m.grid].map(b=>{const i=el("i");if(b==="1")i.className="on";return i;}));
   $("hit-label").textContent="Pas à frapper · "+positions.join(", ");$("chant").textContent=m.chant;
   $("files").replaceChildren(...defs.map(d=>tile(resource(d))));
-  $("references").replaceChildren(...m.rows.map(r=>{const p=el("p",r.name+" · "+r.region+" — ");const a=el("a",r.reference);a.href=r.source;p.append(a);return p;}));
+  $("references").replaceChildren(...m.rows.map(origin));
+  showVideos($("video-detail"),m);
   $("origins").open=false;
 }
 $("listen").innerHTML=icon("play")+"Percussion";$("speak").innerHTML=icon("play")+"Konnakol";
@@ -109,3 +115,95 @@ $("preview").onclick=e=>{if(e.target===$("preview")){const b=e.target.getBoundin
 $("search").oninput=list;document.querySelectorAll('[name="tempo"]').forEach(r=>{r.checked=+r.value===bpm;r.onchange=()=>{bpm=+r.value;render();selectionURL();};});
 $("docs").replaceChildren(...ATLAS.docs.map(d=>tile({...d,type:d.path.endsWith(".pdf")?"pdf":d.path.endsWith(".png")?"image":"text"})));
 $("hero-art").innerHTML=art(motifs.find(m=>m.grid.length===16 && hits(m).length===7).grid,true);render();
+function regionLabel(region){
+  const wrap=el("span");wrap.className="region";
+  const code=countryFlags[region];
+  if(code){const flag=el("img");flag.src="web/flags/"+code+".svg";flag.alt="";flag.width=20;flag.height=15;wrap.append(flag);}
+  wrap.append(region);return wrap;
+}
+function origin(row){
+  const index=references.findIndex(([key])=>row.source.includes(key));
+  const ref=references[index];
+  const p=el("p");p.append(el("strong",row.name)," · ",regionLabel(row.region));
+  if(ref){const link=el("a","("+ref[1]+", "+ref[4]+")");link.href="#ref-"+index;p.append(" ",link);}
+  return p;
+}
+function bibEntry(citation,url){
+  const p=el("p");p.className="citation";
+  citation.split("*").forEach((part,i)=>p.append(i%2?el("i",part):document.createTextNode(part)));
+  const link=el("a",url);link.href=url;p.append(" ",link);return p;
+}
+function videoURL(v){return "https://www.youtube.com/watch?v="+v.id;}
+function chapterTime(seconds){return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}
+function showVideos(container,m){
+  const relevant=videos.filter(v=>m.rows.some(r=>r.name===v.name));
+  container.replaceChildren();container.hidden=!relevant.length;
+  if(!relevant.length)return;
+  container.append(el("h3","Le rythme en pratique"));
+  for(const v of relevant){
+    const box=el("div");box.className="example";
+    box.append(el("strong",v.label),el("p",v.note));
+    if(v.end){
+      const button=el("button","Voir le geste · "+chapterTime(v.start)+"–"+chapterTime(v.end));button.className="btn";
+      button.onclick=()=>{
+        clearViewer();
+        $("preview-title").textContent=v.label;$("preview-context").textContent="Démonstration sur YouTube";
+        $("loop-wrap").hidden=true;$("save").hidden=true;
+        const player=el("iframe");player.title=v.label;player.allowFullscreen=true;
+        player.referrerPolicy="strict-origin-when-cross-origin";
+        player.src="https://www.youtube-nocookie.com/embed/"+v.id+"?start="+v.start+"&end="+v.end+"&rel=0";
+        const fallback=el("a","Ouvrir le chapitre sur YouTube ↗");fallback.href=videoURL(v)+"&t="+v.start+"s";fallback.target="_blank";fallback.rel="noopener";
+        $("viewer").append(player,fallback);$("preview").showModal();
+      };
+      box.append(button);
+    }else{const a=el("a","Voir l’interprétation sur YouTube ↗");a.href=videoURL(v);a.target="_blank";a.rel="noopener";box.append(a);}
+    const cite=el("a","Référence vidéo");cite.className="video-ref";cite.href="#video-"+v.id;box.append(cite);
+    container.append(box);
+  }
+}
+function drawPoster(filtered){
+  const cards=filtered.map(m=>{
+    const card=el("article");card.className="poster-card";const head=el("div");head.className="poster-head";
+    const chart=el("div");chart.innerHTML=art(m.grid);const title=el("div");
+    title.append(el("small","Motif "+String(m.id).padStart(2,"0")),el("h3",m.rows[0].name));
+    head.append(chart,title);card.append(head);
+    const partition=el("img");partition.className="poster-score";partition.loading="lazy";partition.alt="Partition du motif "+m.id+" · frappes aux pas "+hits(m).join(", ");
+    partition.src=m.tempo[120].path+"/partition.png";card.append(partition);
+    card.append(el("p",m.chant));
+    const places=el("div");places.className="poster-names";
+    for(const row of m.rows){const line=el("div");line.append(el("b",row.name)," · ",regionLabel(row.region));places.append(line);}
+    card.append(places);
+    const listen=el("div");listen.className="plays";
+    for(const [idx,title] of [[5,"Percussion"],[6,"Konnakol"]]){
+      const b=el("button",title);b.onclick=()=>preview(resource(defs[idx],m,m.rows[0].name),true);listen.append(b);
+    }
+    card.append(listen);
+    const detail=el("details");detail.append(el("summary","Fichiers et sources"));
+    detail.ontoggle=()=>{
+      if(!detail.open||detail.children.length>1)return;
+      const group=el("div");group.className="poster-files";group.append(...defs.map(d=>tile(resource(d,m,m.rows[0].name))));
+      detail.append(group,...m.rows.map(origin));
+    };
+    card.append(detail);
+    const example=el("div");showVideos(example,m);card.append(example);
+    return card;
+  });
+  $("poster-grid").replaceChildren(...cards);
+  if(!cards.length)$("poster-grid").append(el("p","Aucun motif trouvé."));
+}
+function switchView(next,update=true){
+  posterMode=next;
+  $("detail-view").hidden=next;$("poster").hidden=!next;
+  $("mode-affiche").setAttribute("aria-pressed",String(next));$("mode-fiche").setAttribute("aria-pressed",String(!next));
+  document.querySelector(".skip").href=next?"#poster":"#motif";
+  list();if(update)selectionURL();
+}
+$("mode-affiche").onclick=()=>switchView(true);
+$("mode-fiche").onclick=()=>switchView(false);
+$("loop").onchange=()=>{const player=$("viewer").querySelector("audio,video");if(player)player.loop=$("loop").checked;};
+const bibItems=references.map((r,i)=>({text:r[2],url:r[3],id:"ref-"+i})).concat(
+  videos.map(v=>({text:v.ref,url:videoURL(v),id:"video-"+v.id})));
+bibItems.sort((a,b)=>a.text.localeCompare(b.text,"fr"));
+$("bibliography-list").replaceChildren(...bibItems.map(v=>{const p=bibEntry(v.text,v.url);p.id=v.id;return p;}));
+switchView(posterMode,false);
+

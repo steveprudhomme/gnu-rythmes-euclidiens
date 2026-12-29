@@ -47,6 +47,32 @@ with sync_playwright() as p:
     page.locator("#speak").click()
     assert page.locator("dialog").is_visible()
     page.locator("#close").click()
+    page.locator("#mode-affiche").click()
+    assert page.locator(".poster-card").count()==75
+    assert page.locator(".poster-names>div").count()==141
+    assert page.locator("#bibliography-list .citation").count()==13
+    assert page.locator(".poster-card .region img").first.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator("#search").fill("malfouf")
+    card=page.locator(".poster-card")
+    assert card.count()==1
+    card.locator("summary").click()
+    assert card.locator(".file").count()==9
+    card.locator(".plays button").last.click()
+    assert page.locator("#viewer audio").evaluate("(a)=>a.loop")
+    page.locator("#loop").uncheck()
+    assert not page.locator("#viewer audio").evaluate("(a)=>a.loop")
+    page.locator("#loop").check()
+    page.locator("#close").click()
+    card.locator(".file").last.locator("button").click()
+    assert page.locator("#viewer video").evaluate("(v)=>v.loop")
+    page.locator("#close").click()
+    page.route("https://www.youtube-nocookie.com/**",lambda route:route.fulfill(status=200,body=""))
+    card.locator(".example button").click()
+    assert "start=75&end=154" in page.locator("#viewer iframe").get_attribute("src")
+    page.locator("#close").click()
+    page.locator("#mode-fiche").click()
+    assert page.locator("#detail-view").is_visible()
     assert not errors,errors
     print("75 motifs; 18 previews; 2 downloads; search, mobile and modals OK")
     browser.close()

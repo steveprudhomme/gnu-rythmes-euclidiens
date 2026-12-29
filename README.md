@@ -4,6 +4,8 @@
 
 [Ouvrir l’atlas interactif](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
 
+La [vue affiche](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) réunit les 75 motifs, leurs partitions et les fichiers de pratique. Choisis une vitesse et ouvre un lecteur. La case **Lecture en boucle** commande la répétition des WAV et MP4. Les démonstrations filmées précisent le geste à observer. Les citations auteur-date renvoient à la bibliographie UQAM-APA.
+
 ## Joue ton premier rythme
 
 1. Ouvre la [vidéo du motif 01 avec percussion](rythmes/01-E2-3/rythme-4x.mp4).
