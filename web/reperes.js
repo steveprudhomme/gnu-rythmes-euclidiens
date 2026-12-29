@@ -17,7 +17,12 @@ const countryFlags = {
 };
 // Country symbols can denote a modern map reference, a historical state,
 // or the name of a dance. Keep that role visible beside the flags.
+const balkanFlags=[["bg","Bulgarie"],["mk","Macédoine du Nord"],["rs","Serbie"]];
 const geographicRegions = {
+  "Balkans": {text:"Balkans · exemples de pays de la région", flags:balkanFlags},
+  "Balkans et Anatolie": {text:"Balkans et Anatolie · repères régionaux", flags:[...balkanFlags,["tr","Turquie"]]},
+  "Tradition arabe": {text:"Tradition arabe · emblème panarabe historique", flags:[["revolte-arabe","Drapeau de la révolte arabe"]]},
+  "Nubie": {text:"Nubie · sud de l’Égypte et nord du Soudan", flags:[["eg","Égypte"],["sd","Soudan"]]},
   "Macédoine": {text:"Macédoine · repère actuel : Macédoine du Nord", flags:[["mk","Macédoine du Nord"]]},
   "Ex-Yougoslavie": {text:"Ex-Yougoslavie · drapeau de 1946–1992", flags:[["yu-socialiste","Yougoslavie socialiste (1946–1992)"]]},
   "Haute Sangha": {text:"Haute-Sangha · République centrafricaine", flags:[["cf","République centrafricaine"]]},

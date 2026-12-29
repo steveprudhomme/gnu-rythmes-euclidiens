@@ -21,7 +21,7 @@ with sync_playwright() as p:
     assert order==[f"{n:02}" for n in range(1,81)]
     for query,number in [("motif=76","03"),("fiche=3","03"),("motif=3","06"),("motif=56","61")]:
         page.goto(base+"?"+query+"&bpm=120")
-        assert page.locator("#ordinal").inner_text()=="Motif "+number
+        assert page.locator("#ordinal").text_content()=="Motif "+number, (query,page.locator("#ordinal").text_content())
         assert page.locator('input[value="120"]').is_checked()
     page.goto(base)
     for tempo in ["60","120"]:
@@ -58,11 +58,11 @@ with sync_playwright() as p:
     assert page.locator(".poster-card").count()==80
     assert page.locator(".poster-head small").all_text_contents()==["Motif "+n for n in order]
     assert page.locator(".poster-names>div").count()==146
-    assert page.locator("#bibliography-list .citation").count()==16
+    assert all(page.locator(".poster-card").evaluate_all("(cards)=>cards.map(c=>c.querySelectorAll('.citation').length>0)"))
     assert page.locator(".poster-card .region img").first.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     for query,flag in [("Macédoine du Nord","mk"),("Canada","ca"),("Ex-Yougoslavie","yu-socialiste"),
-                       ("Cloche luba","cd"),("Afrique centrale","cg"),("Haute-Sangha","cf")]:
+                       ("Nubie","sd"),("Balkans","bg"),("Tradition arabe","revolte-arabe"),("Cloche luba","cd"),("Afrique centrale","cg"),("Haute-Sangha","cf")]:
         page.locator("#search").fill(query)
         image=page.locator(f".poster-names img[src='web/flags/{flag}.svg']").first
         assert image.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
@@ -75,7 +75,11 @@ with sync_playwright() as p:
     page.locator("#search").fill("malfouf")
     card=page.locator(".poster-card")
     assert card.count()==1
-    card.locator("summary").click()
+    card.locator("summary",has_text="Noms, traditions et références").click()
+    assert card.locator(".citation").filter(has_text="MaqamWorld").count()==1
+    assert card.locator(".citation").filter(has_text="Mejor forma").count()==1
+    assert card.locator(".citation").filter(has_text="Gangadhar").count()==0
+    card.locator("summary",has_text="Fichiers").click()
     assert card.locator(".file").count()==9
     card.locator(".plays button").last.click()
     assert page.locator("#viewer audio").evaluate("(a)=>a.loop")

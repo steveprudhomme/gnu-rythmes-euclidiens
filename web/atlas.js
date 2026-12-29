@@ -114,7 +114,7 @@ function render(){
   $("hit-label").textContent="Pas à frapper · "+positions.join(", ");$("chant").textContent=m.chant;
   $("footwork").replaceChildren(...(m.podo?[footwork(m.podo)]:[]));
   $("files").replaceChildren(...defs.map(d=>tile(resource(d))));
-  $("references").replaceChildren(...m.rows.map(origin));
+  fillReferences($("references"),m,"fiche");
   showVideos($("video-detail"),m);
   $("origins").open=false;
 }
@@ -134,12 +134,28 @@ function regionLabel(row){
   }
   wrap.append(text);return wrap;
 }
-function origin(row){
-  const index=references.findIndex(([key])=>row.source.includes(key));
-  const ref=references[index];
-  const p=el("p");p.append(el("strong",row.name)," · ",regionLabel(row));
-  if(ref){const link=el("a","("+ref[1]+", "+ref[4]+")");link.href="#ref-"+index;p.append(" ",link);}
-  return p;
+function fillReferences(container,m,view){
+  container.replaceChildren();
+  const cited=new Map();
+  function addSource(citation,url){
+    if(!cited.has(url))cited.set(url,{citation,url,id:view+"-"+m.id+"-source-"+(cited.size+1)});
+    return cited.get(url);
+  }
+  for(const row of m.rows){
+    const ref=references.find(([key])=>row.source.includes(key));
+    const line=el("p");line.append(el("strong",row.name)," · ",regionLabel(row));
+    const source=addSource(ref?ref[2]:row.reference,ref?ref[3]:row.source);
+    const link=el("a",ref?ref[1]+" ("+ref[4]+")":row.reference);
+    link.href="#"+source.id;line.append(" · ",link);
+    for(const v of videos.filter(v=>v.name===row.name)){
+      const video=addSource(v.ref,videoURL(v));const link=el("a","Source vidéo");
+      link.href="#"+video.id;line.append(" · ",link);
+    }
+    container.append(line);
+  }
+  for(const source of [...cited.values()].sort((a,b)=>a.citation.localeCompare(b.citation,"fr"))){
+    const p=bibEntry(source.citation,source.url);p.id=source.id;container.append(p);
+  }
 }
 function bibEntry(citation,url){
   const p=el("p");p.className="citation";
@@ -170,7 +186,7 @@ function showVideos(container,m){
       };
       box.append(button);
     }else{const a=el("a","Voir l’interprétation sur YouTube ↗");a.href=videoURL(v);a.target="_blank";a.rel="noopener";box.append(a);}
-    const cite=el("a","Référence vidéo");cite.className="video-ref";cite.href="#video-"+v.id;box.append(cite);
+
     container.append(box);
   }
 }
@@ -192,11 +208,13 @@ function drawPoster(filtered){
       const b=el("button",title);b.onclick=()=>preview(resource(defs[idx],m,m.rows[0].name),true);listen.append(b);
     }
     card.append(listen);
-    const detail=el("details");detail.append(el("summary","Fichiers et sources"));
+    const detail=el("details");detail.append(el("summary","Fichiers"));
     const group=el("div");group.className="poster-files";
     group.append(...defs.map(d=>tile(resource(d,m,m.rows[0].name))));
-    detail.append(group,...m.rows.map(origin));
-    card.append(detail);
+    detail.append(group);
+    const sources=el("details");sources.append(el("summary","Noms, traditions et références"));
+    const refs=el("div");fillReferences(refs,m,"affiche");sources.append(refs);
+    card.append(detail,sources);
     const example=el("div");showVideos(example,m);card.append(example);
     return card;
   });
@@ -213,9 +231,8 @@ function switchView(next,update=true){
 $("mode-affiche").onclick=()=>switchView(true);
 $("mode-fiche").onclick=()=>switchView(false);
 $("loop").onchange=()=>{const player=$("viewer").querySelector("audio,video");if(player)player.loop=$("loop").checked;};
-const bibItems=references.map((r,i)=>({text:r[2],url:r[3],id:"ref-"+i})).concat(
-  videos.map(v=>({text:v.ref,url:videoURL(v),id:"video-"+v.id})));
-bibItems.sort((a,b)=>a.text.localeCompare(b.text,"fr"));
-$("bibliography-list").replaceChildren(...bibItems.map(v=>{const p=bibEntry(v.text,v.url);p.id=v.id;return p;}));
 switchView(posterMode,false);
+if(!posterMode && ["#origins","#bibliographie"].includes(location.hash)){
+  $("origins").open=true;$("origins").scrollIntoView();
+}
 

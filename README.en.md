@@ -4,7 +4,7 @@ Listen to, read and play the atlas’s 80 practice cards. The index connects 146
 
 [Open the interactive atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [Français](README.md) · [Find a rhythm](INDEX.md) · [English handbook (PDF)](docs/manual/en/manuel.pdf)
 
-The [poster view](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) shows all 80 practice cards, scores and practice files on one page. Pick a tempo and open a player. The **Lecture en boucle** checkbox controls WAV and MP4 looping. Selected videos illustrate performance gestures. Author–date citations link to the UQAM-APA bibliography.
+The [poster view](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) shows all 80 practice cards, scores and practice files on one page. Pick a tempo and open a player. The **Lecture en boucle** checkbox controls WAV and MP4 looping. Selected videos illustrate performance gestures. Each card lists the sources for its names, traditions and videos under **Noms, traditions et références** in UQAM-APA style.
 
 Cards are numbered 01–80 in catalogue order. The [index](INDEX.md) pairs each current number with the number used in the original posters and workbooks. For example, the ti-galop is now 03 (formerly 76). Historical links and download paths remain valid.
 

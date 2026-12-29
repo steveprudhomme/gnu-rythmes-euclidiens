@@ -4,7 +4,7 @@
 
 [Ouvrir l’atlas interactif](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
 
-La [vue affiche](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) réunit les 80 fiches, leurs partitions et les fichiers de pratique. Choisis une vitesse et ouvre un lecteur. La case **Lecture en boucle** commande la répétition des WAV et MP4. Les démonstrations filmées précisent le geste à observer. Les citations auteur-date renvoient à la bibliographie UQAM-APA.
+La [vue affiche](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) réunit les 80 fiches, leurs partitions et les fichiers de pratique. Choisis une vitesse et ouvre un lecteur. La case **Lecture en boucle** commande la répétition des WAV et MP4. Les démonstrations filmées précisent le geste à observer. Chaque fiche réunit les sources de ses appellations et de ses vidéos sous **Noms, traditions et références**, au format APA-UQAM.
 
 Les fiches suivent le classement du catalogue, de 01 à 80. L’[index](INDEX.md) donne le numéro actuel et celui des premières affiches et des cahiers imprimés. Par exemple, le ti-galop porte le nº 03 (ancien nº 76). Les liens historiques et les chemins de téléchargement restent valides.
 

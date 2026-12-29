@@ -14,7 +14,7 @@ Reconstruction facultative de la voix / Optional voice-bank rebuild: installer N
 
 Drapeaux / Flags: [flag-icons 7.3.2](https://github.com/lipis/flag-icons), [licence MIT](../web/flags/LICENSE). Les régions historiques et transnationales conservent leur nom. / Historical and transnational regions retain their names.
 
-[Guide bibliographique UQAM-APA](https://style-apa.uqam.ca/) · [Bibliographie de l’atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/#bibliographie)
+[Guide bibliographique UQAM-APA](https://style-apa.uqam.ca/) · [Bibliographie de l’atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/#motif)
 
 ## Podorythmie québécoise
 
@@ -27,3 +27,5 @@ Le fleurdelisé et le drapeau historique de la Yougoslavie proviennent de Wikime
 ## Cellules afro-cubaines
 
 Au motif 01, Toussaint identifie la cellule E(2,3) de conga dans le swing tumbao en 6/8. Les motifs 22 et 24 illustrent le tresillo et le cinquillo. Le motif 49 représente une rotation de la famille de cloches à sept frappes sur douze subdivisions associée au bembé. Le premier temps et les variantes d’une exécution doivent être précisés pour la comparer à la grille. [Toussaint (2005)](https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf) · [Bembé et espacement des frappes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10600317/) · [Exemple afro-cubain pour batterie, cloche de bembé](https://rhythmnotes.net/wp-content/uploads/2020/11/7-Afro-Cuban-Rhythms-for-Drum-set-Video-Lesson-PDF.pdf)
+
+Les drapeaux bulgare, macédonien et serbe situent quelques pays des Balkans. La fiche mentionnant aussi l’Anatolie ajoute la Turquie. Les drapeaux égyptien et soudanais situent la Nubie de part et d’autre de la frontière. Pour la tradition arabe, l’atlas utilise le drapeau historique de la révolte arabe comme emblème panarabe. [Balkans, Encyclopædia Britannica](https://www.britannica.com/place/Balkans) · [Nubie, Université de Chicago](https://isac.uchicago.edu/history-of-ancient-nubia) · [Histoire du drapeau de la révolte arabe](https://en.wikipedia.org/wiki/Flag_of_the_Arab_Revolt)
