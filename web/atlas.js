@@ -68,6 +68,7 @@ function resource([label,file,type],m=current,name=displayRow.name){
     context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
+  if(location.protocol !== "file:" && /^documents\/.*\.(csv|ly)$/.test(r.path))return r.path+"?v=exports80";
   if(location.protocol !== "file:" && /^documents\/(Affiche-|Cahier-|Atlas-)/.test(r.path))return r.path+"?v=imprimes80";
   if(location.protocol !== "file:" && r.path.startsWith("rythmes/") && /\.(?:mp4|svg|png|ly|mid)$/.test(r.path)) return r.path+"?v=numeros2";
   if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=mi145";

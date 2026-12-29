@@ -1,5 +1,6 @@
 """Check each named grid against the score, PCM, MIDI and video timing."""
 import argparse
+import csv
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 import json
@@ -55,7 +56,7 @@ def midi_hits(path,bpm):
     assert tempos==[60_000_000//bpm]
     return starts,end,division
 
-def check(i,grid,rows,original,probe,bpm):
+def check(i,grid,rows,probe,bpm):
     out=folder(i,grid)
     shared=out
     out=out if bpm==120 else out/"60-bpm"
@@ -63,8 +64,8 @@ def check(i,grid,rows,original,probe,bpm):
     durations=spacing(grid)
     expected=" ".join("c'"+DUR[x] for x in durations)
     music=(out/"partition.ly").read_text(encoding="utf8")
-    if original:
-        assert original==(str(len(grid)),expected) and expected in music,out
+    if "podo" not in rows[0]:
+        assert expected in music,out
     else:
         podo=rows[0]["podo"]
         assert "\\time "+podo["mesure"] in music,out
@@ -118,16 +119,23 @@ if __name__=="__main__":
     args=parser.parse_args()
     groups=catalogue()
     reference=next(DOC.glob("*.ly")).read_text(encoding="utf8")
-    scores=re.findall(r"\\time (\d+)/8 (.*?) \\bar",reference)
-    scores.extend(None for _,rows in groups if "podo" in rows[0])
-    for number,legacy,(grid,rows) in display_order(groups):
+    ordered=display_order(groups)
+    books=reference.split(r"\book {")[1:]
+    with (DOC/"Catalogue-rythmes-euclidiens.csv").open(encoding="utf-8-sig",newline="") as f:
+        public_rows=list(csv.DictReader(f,delimiter=";"))
+    assert [(r["Motif"],r["Ancien numéro"],r["Nom"],r["Grille (1 = frappe)"]) for r in public_rows]==[
+        (f"{n:02}",f"{legacy:02}",row["Nom"],grid) for n,legacy,(grid,rows) in ordered for row in rows]
+    for (number,legacy,(grid,rows)),book in zip(ordered,books,strict=True):
         directory=folder(legacy,grid)
+        assert book.lstrip().startswith(f'\\bookOutputSuffix "{number:02}"')
+        printed=(directory/"partition.ly").read_text(encoding="utf8").split(r"\score {")[1].strip()
+        assert printed in book,directory
         title=ET.parse(directory/"graphique.svg").getroot().findtext("{http://www.w3.org/2000/svg}title")
         assert title.startswith(f"{number:02} "),directory
         for path in (directory,directory/"60-bpm"):
             assert f'title = "{title}"' in (path/"partition.ly").read_text(encoding="utf8"),path
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs=[pool.submit(check,i,g,rows,s,args.ffprobe,bpm) for i,((g,rows),s) in enumerate(zip(groups,scores,strict=True),1) for bpm in TEMPOS]
+        jobs=[pool.submit(check,i,g,rows,args.ffprobe,bpm) for i,(g,rows) in enumerate(groups,1) for bpm in TEMPOS]
         for job in jobs:
             job.result()
     print(f"{sum(len(rows) for _,rows in groups)} entries, {len(groups)} grids, both tempos OK")

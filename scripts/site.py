@@ -1,5 +1,6 @@
 """Build the offline atlas manifest from the actual downloadable files."""
 import json
+from exports import export_catalogue
 from pathlib import Path
 from generer import ROOT, DOC, TEMPOS, CELLS, catalogue, display_order, folder, spacing
 from verifier import midi_hits
@@ -41,5 +42,6 @@ def manifest():
     return {"motifs":motifs,"docs":docs}
 
 if __name__=="__main__":
+    export_catalogue()
     data=json.dumps(manifest(),ensure_ascii=False,separators=(",",":"))
     (ROOT/"web"/"catalogue.js").write_text("const ATLAS = "+data+";\n",encoding="utf8")

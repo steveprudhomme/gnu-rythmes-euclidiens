@@ -35,7 +35,7 @@ def scratch():
         shutil.rmtree(path)
 
 def catalogue():
-    with next(DOC.glob("*.csv")).open(encoding="utf-8-sig", newline="") as source:
+    with (ROOT/"sources"/"repertoire-euclidien.csv").open(encoding="utf-8-sig", newline="") as source:
         rows = list(csv.DictReader(source, delimiter=";"))
     groups = defaultdict(list)
     for row in rows:
