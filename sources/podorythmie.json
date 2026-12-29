@@ -1,0 +1,87 @@
+[
+  {
+    "nom": "Ti-galop de reel",
+    "autres": "Tapement simple, p’tit galop, petit galop",
+    "mesure": "2/4",
+    "pas": [
+      "D",
+      "–",
+      "Dp",
+      "G"
+    ],
+    "accents": [
+      1
+    ],
+    "notice": "Le pied droit marque le départ, laisse passer une croche, puis revient sur la pointe. Le gauche ferme le groupe. Selon le musicien, ce dernier coup se joue du pied entier, de la pointe ou du talon.",
+    "source": "patrimoine"
+  },
+  {
+    "nom": "Tic-et-tac",
+    "autres": "Reel, atelier de Bon Débarras",
+    "mesure": "2/4",
+    "pas": [
+      "Dp",
+      "G",
+      "Dt",
+      "–"
+    ],
+    "accents": [
+      3
+    ],
+    "notice": "Lecture de Bon Débarras : pointe droite sur « tic », pied gauche sur « et », talon droit sur « tac ». C’est une autre façon d’entrer dans le cycle du reel.",
+    "source": "bon"
+  },
+  {
+    "nom": "Double galop",
+    "autres": "Tapement en double, reel",
+    "mesure": "2/4",
+    "pas": [
+      "D",
+      "G",
+      "Dp",
+      "G"
+    ],
+    "accents": [
+      1
+    ],
+    "notice": "Exercice à quatre frappes régulières. L’alternance proposée sert à pratiquer le double. Compare-la au jeu de Pascal Gemme dans la capsule, à 6 min 38 s.",
+    "source": "patrimoine"
+  },
+  {
+    "nom": "Pas ternaire en 6/8",
+    "autres": "Gigue, jig, podorythmie ternaire",
+    "mesure": "6/8",
+    "pas": [
+      "D",
+      "–",
+      "G",
+      "D",
+      "–",
+      "G"
+    ],
+    "accents": [
+      1,
+      4
+    ],
+    "notice": "Exercice proposé : compte « un-deux-trois, quatre-cinq-six ». Marque 1 et 4 avec le droit et ajoute le gauche sur 3 et 6. La source décrit plusieurs façons d’accompagner le 6/8. Le clic de l’atlas reste à la noire ; les appuis du pied marquent les deux groupes de trois.",
+    "source": "patrimoine"
+  },
+  {
+    "nom": "Pas de valse en 3/4",
+    "autres": "Valse, podorythmie de valse",
+    "mesure": "3/4",
+    "pas": [
+      "D",
+      "–",
+      "D",
+      "–",
+      "D",
+      "G"
+    ],
+    "accents": [
+      1
+    ],
+    "notice": "Le droit marque les trois temps de la valse. Le gauche répond après la troisième frappe. Dans cet exercice, la réponse tombe sur la dernière croche, avant le retour au premier temps.",
+    "source": "patrimoine"
+  }
+]

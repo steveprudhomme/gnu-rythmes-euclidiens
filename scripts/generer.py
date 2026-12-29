@@ -1,6 +1,7 @@
 """Render the atlas from its named catalogue. Run from any directory."""
 import argparse
 import csv
+import json
 import math
 from contextlib import contextmanager
 import subprocess
@@ -39,7 +40,19 @@ def catalogue():
     groups = defaultdict(list)
     for row in rows:
         groups[row["Grille (1 = frappe)"]].append(row)
-    return list(groups.items())
+    result = list(groups.items())
+    specs = json.loads((ROOT/"sources"/"podorythmie.json").read_text(encoding="utf-8-sig"))
+    for spec in specs:
+        grid = "".join("1" if foot in ("D","G","Dp","Dt") else "0" for foot in spec["pas"])
+        positions = [str(i) for i, bit in enumerate(grid,1) if bit=="1"]
+        workshop = spec["source"]=="bon"
+        row = {"Nom":spec["nom"], "Autres noms ou graphies":"Podorythmie québécoise, "+spec["autres"],
+               "Tradition ou région documentée":"Québec", "Pas":len(grid), "Frappes":len(positions),
+               "Pas à activer (base 1)":", ".join(positions), "podo":spec,
+               "Source":("https://www.ondapart.com/wp-content/uploads/2023/01/Bon_Debarras-JVCV-Cahier_pedagogique-VF-2.pdf" if workshop else "https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma"),
+               "Référence bibliographique":"Bon Débarras, p. 7" if workshop else "Répertoire du patrimoine culturel du Québec"}
+        result.append((grid,[row]))
+    return result
 
 def spacing(grid):
     hits = [i for i, value in enumerate(grid) if value == "1"]
@@ -53,19 +66,30 @@ def run(*args, cwd=None):
     if result.returncode:
         raise RuntimeError(result.stderr.decode("utf8", "replace"))
 
-def score(out, grid, title, bpm):
+def score(out, grid, title, bpm, podo=None):
     groups = spacing(grid)
     notes = " ".join("c'" + DUR[n] for n in groups)
     drums = " ".join("wbh" + DUR[n] for n in groups)
+    meter = f"{len(grid)}/8"
+    if podo:
+        meter = podo["mesure"]
+        strokes = [(i,foot) for i,foot in enumerate(podo["pas"],1) if grid[i-1]=="1"]
+        notes, drums = [], []
+        for (i,foot),duration in zip(strokes,groups,strict=True):
+            accent = "->" if i in podo["accents"] else ""
+            notes.append(f'''c'{DUR[duration]}{accent}^"{foot}"''')
+            timbre = {"D":"bd","G":"wbl","Dp":"wbh","Dt":"tomfl"}[foot]
+            drums.append(timbre+DUR[duration]+accent)
+        notes, drums = " ".join(notes), " ".join(drums)
     music = f'''\\version "2.26.0"
 \\header {{ title = "{title}" tagline = ##f }}
 \\paper {{ indent = 0 ragged-right = ##f line-width = 180\\mm }}
 \\score {{
-  \\new RhythmicStaff {{ \\omit Staff.Clef \\time {len(grid)}/8 \\autoBeamOff {notes} \\bar "|." }}
+  \\new RhythmicStaff {{ \\omit Staff.Clef \\time {meter} \\autoBeamOff {notes} \\bar "|." }}
   \\layout {{ }}
 }}
 \\score {{
-  \\new DrumStaff \\drummode {{ \\time {len(grid)}/8 {drums} }}
+  \\new DrumStaff \\drummode {{ \\time {meter} {drums} }}
   \\midi {{ \\tempo 4 = {bpm} }}
 }}
 '''
@@ -83,8 +107,10 @@ def voice(word, bpm):
         duration = wav.getnframes()/wav.getframerate()
     step = 30/bpm
     target = min(duration, step*(0.92 if word=="TA" else 0.80))
-    if word in ("ki","mi"):
+    if word == "ki":
         target = min(target, 0.095)  # A short vowel after the unaltered consonant.
+    elif word == "mi":
+        target = min(target, 0.145)  # Leave the nasal onset in place and sustain the i.
     # Time compression preserves the natural pitch of the Tamil voice.
     tempo = duration/target
     command = ["ffmpeg","-loglevel","error","-i",str(path),"-af",f"atempo={tempo}",
@@ -118,7 +144,7 @@ def add_quarter_clicks(cycle, step, odd_length):
         mix[start:start+len(tick)] += tick
     return mix
 
-def tracks(out, grid, words, bpm):
+def tracks(out, grid, words, bpm, podo=None):
     step = RATE*30//bpm
     t = np.arange(step)/RATE
     click = 23500*np.exp(-35*t)*(np.sin(2*np.pi*770*t)+0.28*np.sin(2*np.pi*1920*t))/1.28
@@ -129,6 +155,10 @@ def tracks(out, grid, words, bpm):
                 sound = voice(word,bpm)*(1 if bit=="1" else 0.80)
             elif bit=="1":
                 sound = click
+                if podo:
+                    pitch = {"D":105,"G":180,"Dp":490,"Dt":125}[podo["pas"][i]]
+                    level = 21500 if i+1 in podo["accents"] else 15000
+                    sound = level*np.exp(-45*t)*(np.sin(2*np.pi*pitch*t)+.4*np.sin(2*np.pi*3.7*pitch*t))/1.4
             else:
                 continue
             data[i*step:i*step+len(sound)] = sound
@@ -172,9 +202,12 @@ def scene(grid,title,step=None,word=None):
     label(320,448,"Point plein = frappe     /     Point vide = silence",18)
     return im,"".join(svg)+"</svg>\n"
 
-def video(out,grid,title,words,name,work,bpm):
+def video(out,grid,title,words,name,work,bpm,podo=None):
     for i in range(len(grid)):
-        image,_ = scene(grid,title,i,words[i] if name=="konnakol" else None)
+        label = words[i] if name=="konnakol" else None
+        if podo and name=="rythme":
+            label = {"D":"Pied droit","G":"Pied gauche","Dp":"Pointe droite","Dt":"Talon droit"}.get(podo["pas"][i],"Silence")
+        image,_ = scene(grid,title,i,label)
         image.save(work/f"pas-{i:02}.png")
     run("ffmpeg","-loglevel","error","-y","-framerate",str(bpm//30),"-i",str(work/"pas-%02d.png"),
         "-c:v","libx264","-threads","2","-preset","veryfast","-pix_fmt","yuv420p","-r","24",str(work/"cycle.mp4"))
@@ -187,6 +220,9 @@ def render(item):
     out=folder(number,grid)
     out.mkdir(parents=True,exist_ok=True)
     title=f"{number:02}   E({grid.count('1')}, {len(grid)})"
+    podo=rows[0].get("podo")
+    if podo:
+        title="{}   {}   {}".format(number,podo["nom"],podo["mesure"])
     words=" ".join(CELLS[x] for x in spacing(grid)).split()
     image,svg=scene(grid,title)
     image.save(out/"graphique.png")
@@ -194,11 +230,11 @@ def render(item):
     for bpm in TEMPOS:
         dest = out if bpm==120 else out/"60-bpm"
         dest.mkdir(exist_ok=True)
-        score(dest,grid,title,bpm)
-        tracks(dest,grid,words,bpm)
+        score(dest,grid,title,bpm,podo)
+        tracks(dest,grid,words,bpm,podo)
         with scratch() as tmp:
             for name in ("rythme","konnakol"):
-                video(dest,grid,title,words,name,tmp,bpm)
+                video(dest,grid,title,words,name,tmp,bpm,podo)
     print(out.name,flush=True)
 
 def index(groups):

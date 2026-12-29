@@ -15,3 +15,11 @@ Reconstruction facultative de la voix / Optional voice-bank rebuild: installer N
 Drapeaux / Flags: [flag-icons 7.3.2](https://github.com/lipis/flag-icons), [licence MIT](../web/flags/LICENSE). Les régions historiques et transnationales conservent leur nom. / Historical and transnational regions retain their names.
 
 [Guide bibliographique UQAM-APA](https://style-apa.uqam.ca/) · [Bibliographie de l’atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/#bibliographie)
+
+## Podorythmie québécoise
+
+Les fiches 76 à 80 prolongent le catalogue imprimé. Le Répertoire du patrimoine culturel du Québec décrit le pas de reel, les accompagnements en 6/8 et le pas de valse. Les fiches indiquent les placements proposés pour l’exercice. Le graphique donne les attaques, la partition précise le pied et la piste de percussion distingue les gestes par leur timbre. Le konnakol sert à compter les subdivisions. [Répertoire du patrimoine culturel du Québec](https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma)
+
+The five Québec exercises distinguish the documented step families from suggested practice patterns. Each subdivision is an eighth note. The metronome counts quarter notes at both tempos, including in 6/8.
+
+Le fleurdelisé et le drapeau historique de la Yougoslavie proviennent de Wikimedia Commons. La Haute-Sangha est une ancienne préfecture centrafricaine. Les drapeaux de Centrafrique et du Congo-Brazzaville situent l’aire culturelle aka. [Québec](https://commons.wikimedia.org/wiki/File:Flag_of_Quebec.svg) · [Yougoslavie](https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1946-1992).svg) · [Toponymie de la République centrafricaine](https://assets.publishing.service.gov.uk/media/654cff3dc0e068000e1b2d03/Central_African_Republic_Toponymic_Factfile.pdf) · [Muséum national d’Histoire naturelle, peuples aka](https://www.mnhn.fr/fr/actualites/tout-savoir-sur-les-pygmees-aka)

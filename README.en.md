@@ -1,10 +1,10 @@
 # GNU Rythmes Euclidiens
 
-Listen to, read and play the atlas’s 75 patterns. The index connects 141 entries to scores, diagrams and practice tracks. The generator is free software under [GPL-3.0-or-later](LICENSE).
+Listen to, read and play the atlas’s 80 practice cards. The index connects 147 entries to scores, diagrams and practice tracks. The generator is free software under [GPL-3.0-or-later](LICENSE).
 
 [Open the interactive atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [Français](README.md) · [Find a rhythm](INDEX.md) · [English handbook (PDF)](docs/manual/en/manuel.pdf)
 
-The [poster view](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) shows all 75 patterns, scores and practice files on one page. Pick a tempo and open a player. The **Lecture en boucle** checkbox controls WAV and MP4 looping. Selected videos illustrate performance gestures. Author–date citations link to the UQAM-APA bibliography.
+The [poster view](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) shows all 80 practice cards, scores and practice files on one page. Pick a tempo and open a player. The **Lecture en boucle** checkbox controls WAV and MP4 looping. Selected videos illustrate performance gestures. Author–date citations link to the UQAM-APA bibliography.
 
 ## Play your first rhythm
 

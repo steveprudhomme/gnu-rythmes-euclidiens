@@ -26,19 +26,27 @@ let displayRow=current.rows[0];
 let synth=null;
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase();
 const hits=m=>[...m.grid].flatMap((b,i)=>b==="1"?[i+1]:[]);
+$("search").value=params.get("q") || "";
+function footwork(p){
+  const block=el("div");
+  const labels={D:"pied droit",Dp:"pointe droite",Dt:"talon droit",G:"pied gauche"};
+  block.append(el("h4","Jeu des pieds · "+p.mesure),el("p",p.pas.map((g,i)=>(i+1)+". "+(labels[g]||"silence")+(p.accents.includes(i+1)?" (accent)":"")).join(" · ")),el("p",p.notice));
+  return block;
+}
 function selectionURL(){
   const url=new URL(location.href);url.searchParams.set("motif",current.id);url.searchParams.set("bpm",bpm);
+  if($("search").value) url.searchParams.set("q",$("search").value); else url.searchParams.delete("q");
   if(posterMode) url.searchParams.set("vue","affiche"); else url.searchParams.delete("vue");
   if (location.protocol!=="file:") history.replaceState(null,"",url);
 }
 function list(){
   const search=normalize($("search").value.trim());
-  const filtered=motifs.filter(m=>normalize([String(m.id).padStart(2,"0"),"E("+hits(m).length+", "+m.grid.length+")",m.grid,...m.rows.flatMap(r=>[r.name,r.other,r.region])].join(" ")).includes(search));
+  const filtered=motifs.filter(m=>normalize([String(m.id).padStart(2,"0"),"E("+hits(m).length+", "+m.grid.length+")",m.grid,...m.rows.flatMap(r=>[r.name,r.other,r.region,geographicInfo(r).text])].join(" ")).includes(search));
   $("count").textContent=filtered.length;$("matches").textContent=filtered.length+" motifs trouvés";$("list").replaceChildren();
   for(const m of filtered){
-    const row=(search && m.rows.find(r=>normalize([r.name,r.other,r.region].join(" ")).includes(search)))||m.rows[0];
+    const row=(search && m.rows.find(r=>normalize([r.name,r.other,r.region,geographicInfo(r).text].join(" ")).includes(search)))||m.rows[0];
     const button=el("button");button.className="entry";button.setAttribute("aria-current",String(m===current));
-    const body=el("span");const place=el("em");place.append(regionLabel(row.region)," · E("+hits(m).length+", "+m.grid.length+")");body.append(el("strong",row.name),place);
+    const body=el("span");const place=el("em");place.append(regionLabel(row),m.podo?" · "+m.podo.mesure:" · E("+hits(m).length+", "+m.grid.length+")");body.append(el("strong",row.name),place);
     button.append(el("small",String(m.id).padStart(2,"0")),body);
     button.onclick=()=>{current=m;displayRow=row;render();selectionURL();if(matchMedia("(max-width:690px)").matches)$("motif").focus();};
     $("list").append(button);
@@ -60,7 +68,7 @@ function resource([label,file,type],m=current,name=displayRow.name){
     context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
-  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=mi-staccato";
+  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=mi145";
   return r.path;
 }
 function tile(r){
@@ -99,10 +107,11 @@ function preview(r,play=false){
 function render(){
   const m=current,positions=hits(m);list();
   $("ordinal").textContent="Motif "+String(m.id).padStart(2,"0")+" / "+motifs.length;$("name").textContent=displayRow.name;
-  $("aliases").replaceChildren(...[...new Set(m.rows.map(r=>r.region))].map(regionLabel));
+  $("aliases").replaceChildren(...m.rows.filter((row,i,all)=>all.findIndex(other=>geographicInfo(other).text===geographicInfo(row).text)===i).map(regionLabel));
   $("diagram").innerHTML=art(m.grid);$("ratio").textContent=positions.length+" frappes sur "+m.grid.length+" pas";
   $("steps").replaceChildren(...[...m.grid].map(b=>{const i=el("i");if(b==="1")i.className="on";return i;}));
   $("hit-label").textContent="Pas à frapper · "+positions.join(", ");$("chant").textContent=m.chant;
+  $("footwork").replaceChildren(...(m.podo?[footwork(m.podo)]:[]));
   $("files").replaceChildren(...defs.map(d=>tile(resource(d))));
   $("references").replaceChildren(...m.rows.map(origin));
   showVideos($("video-detail"),m);
@@ -112,19 +121,22 @@ $("listen").innerHTML=icon("play")+"Percussion";$("speak").innerHTML=icon("play"
 $("listen").onclick=()=>preview(resource(defs[5]),true);$("speak").onclick=()=>preview(resource(defs[6]),true);
 $("close").onclick=()=>$("preview").close();$("preview").addEventListener("close",clearViewer);
 $("preview").onclick=e=>{if(e.target===$("preview")){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close();}};
-$("search").oninput=list;document.querySelectorAll('[name="tempo"]').forEach(r=>{r.checked=+r.value===bpm;r.onchange=()=>{bpm=+r.value;render();selectionURL();};});
+$("search").oninput=()=>{list();selectionURL();};document.querySelectorAll('[name="tempo"]').forEach(r=>{r.checked=+r.value===bpm;r.onchange=()=>{bpm=+r.value;render();selectionURL();};});
 $("docs").replaceChildren(...ATLAS.docs.map(d=>tile({...d,type:d.path.endsWith(".pdf")?"pdf":d.path.endsWith(".png")?"image":"text"})));
 $("hero-art").innerHTML=art(motifs.find(m=>m.grid.length===16 && hits(m).length===7).grid,true);render();
-function regionLabel(region){
+function regionLabel(row){
+  const {text,flags}=geographicInfo(row);
   const wrap=el("span");wrap.className="region";
-  const code=countryFlags[region];
-  if(code){const flag=el("img");flag.src="web/flags/"+code+".svg";flag.alt="";flag.width=20;flag.height=15;wrap.append(flag);}
-  wrap.append(region);return wrap;
+  for(const [code,label] of flags){
+    const flag=el("img");flag.src="web/flags/"+code+".svg";flag.alt=label;flag.title=label;
+    flag.width=20;flag.height=15;wrap.append(flag);
+  }
+  wrap.append(text);return wrap;
 }
 function origin(row){
   const index=references.findIndex(([key])=>row.source.includes(key));
   const ref=references[index];
-  const p=el("p");p.append(el("strong",row.name)," · ",regionLabel(row.region));
+  const p=el("p");p.append(el("strong",row.name)," · ",regionLabel(row));
   if(ref){const link=el("a","("+ref[1]+", "+ref[4]+")");link.href="#ref-"+index;p.append(" ",link);}
   return p;
 }
@@ -169,9 +181,10 @@ function drawPoster(filtered){
     head.append(chart,title);card.append(head);
     const partition=el("img");partition.className="poster-score";partition.loading="lazy";partition.alt="Partition du motif "+m.id+" · frappes aux pas "+hits(m).join(", ");
     partition.src=m.tempo[120].path+"/partition.png";card.append(partition);
+    if(m.podo)card.append(footwork(m.podo));
     card.append(el("p",m.chant));
     const places=el("div");places.className="poster-names";
-    for(const row of m.rows){const line=el("div");line.append(el("b",row.name)," · ",regionLabel(row.region));places.append(line);}
+    for(const row of m.rows){const line=el("div");line.append(el("b",row.name)," · ",regionLabel(row));places.append(line);}
     card.append(places);
     const listen=el("div");listen.className="plays";
     for(const [idx,title] of [[5,"Percussion"],[6,"Konnakol"]]){

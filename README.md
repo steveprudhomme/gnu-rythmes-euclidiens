@@ -1,10 +1,10 @@
 # GNU Rythmes Euclidiens
 
-Écoute, lis et joue les 75 motifs de l’atlas. L’index relie 141 entrées à leurs partitions, graphiques et pistes de pratique. Le générateur est libre et gratuit sous [GPL-3.0-or-later](LICENSE).
+Écoute, lis et joue les 75 motifs euclidiens et les cinq fiches de podorythmie québécoise. L’index relie 147 entrées à leurs partitions, graphiques et pistes de pratique. Le générateur est libre et gratuit sous [GPL-3.0-or-later](LICENSE).
 
 [Ouvrir l’atlas interactif](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
 
-La [vue affiche](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) réunit les 75 motifs, leurs partitions et les fichiers de pratique. Choisis une vitesse et ouvre un lecteur. La case **Lecture en boucle** commande la répétition des WAV et MP4. Les démonstrations filmées précisent le geste à observer. Les citations auteur-date renvoient à la bibliographie UQAM-APA.
+La [vue affiche](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) réunit les 80 fiches, leurs partitions et les fichiers de pratique. Choisis une vitesse et ouvre un lecteur. La case **Lecture en boucle** commande la répétition des WAV et MP4. Les démonstrations filmées précisent le geste à observer. Les citations auteur-date renvoient à la bibliographie UQAM-APA.
 
 ## Joue ton premier rythme
 

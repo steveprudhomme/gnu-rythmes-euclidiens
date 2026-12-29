@@ -1,6 +1,8 @@
 // Citations transcrites d’après les publications, par ordre alphabétique.
 // Les astérisques délimitent les titres ou volumes en italique.
 const references = [
+  ["id=83","Ministère de la Culture et des Communications, s. d.","Ministère de la Culture et des Communications. (s. d.). *Podorythmie*. Répertoire du patrimoine culturel du Québec.","https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma","description des pas"],
+  ["Bon_Debarras-JVCV","Bon Débarras, s. d.","Bon Débarras. (s. d.). *J’m’en viens chez vous ! Cahier pédagogique*.","https://www.ondapart.com/wp-content/uploads/2023/01/Bon_Debarras-JVCV-Cahier_pedagogique-VF-2.pdf","p. 7"],
   ["DeepRhythms_CGTA", "Demaine et al., 2009", "Demaine, E. D., Gomez-Martin, F., Meijer, H., Rappaport, D., Taslakian, P., Toussaint, G. T., Winograd, T. et Wood, D. R. (2009). The distance geometry of music. *Computational Geometry, 42*(5), 429–454.", "https://doi.org/10.1016/j.comgeo.2008.04.005", "annexe A"],
   ["malfuf.php", "Farraj, s. d.", "Farraj, J. (s. d.). *Iqa‘ Malfuf 2/4*. MaqamWorld.", "https://www.maqamworld.com/en/iqaa/malfuf.php", "notation du Malfuf"],
   ["BkE-Gangadhar", "Gangadhar, 1940", "Gangadhar, C. (1940). *Theory and practice of Hindu music and the vina tutor*. Methodist Publishing House.", "https://www.ibiblio.org/guruguha/MusicResearchLibrary/Books-English/BkE-GangadharC-Theory-Practice-Hindu-Music-Vina-Tutor-0112.pdf", "tableau des tālas et des jātis"],
@@ -10,10 +12,32 @@ const references = [
   ["banff.pdf", "Toussaint, 2005", "Toussaint, G. (2005). The Euclidean algorithm generates traditional musical rhythms. Dans R. Sarhangi et R. V. Moody (dir.), *Renaissance Banff: Mathematics, music, art, culture* (p. 47–56). Bridges Conference.", "https://archive.bridgesmathart.org/2005/bridges2005-47.html", "sections 4 et 5 de la version longue"]
 ];
 const countryFlags = {
+  "Québec":"qc",
   "Afrique du Sud":"za","Algérie":"dz","Brésil":"br","Bulgarie":"bg","Bénin":"bj","Colombie":"co","Cuba":"cu","Espagne":"es","Espagne, Andalousie":"es","Ghana":"gh","Ghana, Ashanti":"gh","Ghana, Ewe":"gh","Grèce":"gr","Macédoine grecque":"gr","Inde du Nord":"in","Inde du Sud":"in","Kenya":"ke","Libye":"ly","Maroc":"ma","Mirbāt, Oman":"om","Oman":"om","Nigéria":"ng","Nord du Zimbabwe":"zw","Roumanie":"ro","République centrafricaine":"cf","République dominicaine":"do","Serbie":"rs","Sierra Leone":"sl","Suriname":"sr","Sénégal":"sn","Trinité":"tt","Turquie":"tr","Yémen":"ye","Écosse":"gb-sct","Égypte":"eg"
 };
+// Country symbols can denote a modern map reference, a historical state,
+// or the name of a dance. Keep that role visible beside the flags.
+const geographicRegions = {
+  "Macédoine": {text:"Macédoine · repère actuel : Macédoine du Nord", flags:[["mk","Macédoine du Nord"]]},
+  "Ex-Yougoslavie": {text:"Ex-Yougoslavie · drapeau de 1946–1992", flags:[["yu-socialiste","Yougoslavie socialiste (1946–1992)"]]},
+  "Haute Sangha": {text:"Haute-Sangha · République centrafricaine", flags:[["cf","République centrafricaine"]]},
+  "Haute Sangha, tradition aka": {text:"Haute-Sangha · République centrafricaine, tradition aka", flags:[["cf","République centrafricaine"]]}
+};
+const geographicEntries = {
+  "Canadian Barn Dance": {text:"Écosse · Canada dans le nom de la danse", flags:[["gb-sct","Écosse"],["ca","Canada"]]},
+  "Cloche luba": {text:"Congo · République démocratique du Congo", flags:[["cd","République démocratique du Congo"]]},
+  "Motif aka à onze frappes": {text:"Afrique centrale · aire culturelle aka : Centrafrique et République du Congo", flags:[["cf","République centrafricaine"],["cg","République du Congo"]]},
+  "Motif babenzélé": {text:"Afrique centrale · tradition babenzélé documentée en Centrafrique", flags:[["cf","République centrafricaine"]]}
+};
+function geographicInfo(row){
+  const mapped=geographicEntries[row.name] || geographicRegions[row.region];
+  if(mapped)return mapped;
+  const code=countryFlags[row.region];
+  return {text:row.region,flags:code?[[code,row.region]]:[]};
+}
 // Only isolated basic teaching exercises have an embedded chapter.
 const videos = [
+  {id:"OkUQjx_AL98",name:"Double galop",label:"Le double galop avec Pascal Gemme",note:"Observe les deux pieds pendant la démonstration du double galop.",start:398,end:525,ref:"Trad Québec Studio. (2020, 27 novembre). *Podorythmie avec Pascal Gemme* [Vidéo]. YouTube."},
   {id:"B2isKnp6GEQ",name:"Malfouf",label:"Malfouf à la darbouka",note:"Repère les trois frappes du rythme de base dans le geste du percussionniste.",start:75,end:154,ref:"Flores, A. (2022, 6 octobre). *Mejor forma de tocar Malfuf* [Vidéo]. YouTube."},
   {id:"F7G5r8Jcfnc",name:"Maqsum",label:"Maqsum à la darbouka",note:"Compare les sons graves et aigus de la formule de base avec les attaques de la grille.",start:10,end:77,ref:"Uzunov, A. (2020, 20 juin). *Darbuka lesson rhythm Maksum Maqsoum for beginners | Doumbek Derbake Tabla* [Vidéo]. YouTube."},
   {id:"6jQ5-eS4W1s",name:"Samba",label:"Samba à la caixa",note:"Observe le geste alterné des baguettes. Cet exemple présente la tradition de samba associée à la fiche.",start:240,end:404,ref:"Quade Couto, C. (2021, 25 juin). *Video lesson #4 Caixa – Basic rhythms – ASP (Authentic Samba Percussion)* [Vidéo]. YouTube."},

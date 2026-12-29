@@ -6,6 +6,7 @@
 | [01](rythmes/01-E2-3/) | Coros de clave | Cuba | `101` |
 | [01](rythmes/01-E2-3/) | Cueca | Amérique du Sud | `101` |
 | [01](rythmes/01-E2-3/) | Swing tumbao | Cuba | `101` |
+| [01](rythmes/01-E2-3/) | Cellule de tambour afro-cubaine | Cuba | `101` |
 | [02](rythmes/02-E3-4/) | Calypso | Trinité | `1011` |
 | [02](rythmes/02-E3-4/) | Chorée trochoïde | Grèce antique | `1011` |
 | [02](rythmes/02-E3-4/) | Cumbia | Colombie | `1011` |
@@ -143,3 +144,8 @@
 | [73](rythmes/73-E13-24/) | Bobangi | Haute Sangha, tradition aka | `101010110101010101101010` |
 | [74](rythmes/74-E13-24/) | Motif aka à treize frappes | Haute Sangha | `101010101101010101010110` |
 | [75](rythmes/75-E15-34/) | Motif bulgare en trente-quatre pas | Bulgarie | `1010100101010100101010100101010100` |
+| [76](rythmes/76-E3-4/) | Ti-galop de reel | Québec | `1011` |
+| [77](rythmes/77-E3-4/) | Tic-et-tac | Québec | `1110` |
+| [78](rythmes/78-E4-4/) | Double galop | Québec | `1111` |
+| [79](rythmes/79-E4-6/) | Pas ternaire en 6/8 | Québec | `101101` |
+| [80](rythmes/80-E4-6/) | Pas de valse en 3/4 | Québec | `101011` |

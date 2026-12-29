@@ -62,8 +62,13 @@ def check(i,grid,rows,original,probe,bpm):
     step=RATE*30//bpm
     durations=spacing(grid)
     expected=" ".join("c'"+DUR[x] for x in durations)
-    assert original==(str(len(grid)),expected),out
-    assert expected in (out/"partition.ly").read_text(encoding="utf8")
+    music=(out/"partition.ly").read_text(encoding="utf8")
+    if original:
+        assert original==(str(len(grid)),expected) and expected in music,out
+    else:
+        podo=rows[0]["podo"]
+        assert "\\time "+podo["mesure"] in music,out
+        assert re.findall(r'\^"(\w+)"',music)==[f for j,f in enumerate(podo["pas"]) if grid[j]=="1"],out
     positions=[j for j,b in enumerate(grid) if b=="1"]
     for row in rows:
         assert int(row["Pas"])==len(grid) and int(row["Frappes"])==len(positions)
@@ -90,7 +95,10 @@ def check(i,grid,rows,original,probe,bpm):
                 assert levels[::2].min()>2200 and abs(levels[1::2]).max()<1400,out
                 words = " ".join(CELLS[n] for n in durations).split()*cycles
                 for word,slot in zip(words,samples,strict=True):
-                    if word in ("ki","mi"):
+                    if word=="mi":
+                        assert slot[round(.115*RATE):round(.135*RATE)].any(),out
+                        assert not slot[round(.15*RATE):].any(),out
+                    if word=="ki":
                         assert not slot[round(0.1*RATE):].any(),out
                 if cycles==2:
                     a,b=np.split(samples.astype(float),2)
@@ -111,6 +119,7 @@ if __name__=="__main__":
     groups=catalogue()
     reference=next(DOC.glob("*.ly")).read_text(encoding="utf8")
     scores=re.findall(r"\\time (\d+)/8 (.*?) \\bar",reference)
+    scores.extend(None for _,rows in groups if "podo" in rows[0])
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs=[pool.submit(check,i,g,rows,s,args.ffprobe,bpm) for i,((g,rows),s) in enumerate(zip(groups,scores,strict=True),1) for bpm in TEMPOS]
         for job in jobs:

@@ -21,7 +21,7 @@ def manifest():
                          "duration": end*60/(division*bpm)}
             for filename in ("partition.png","rythme.wav","konnakol.wav","rythme-4x.mp4","konnakol-4x.mp4"):
                 assert (path/filename).is_file()
-        motifs.append({"id": number,"grid": grid,"rows":readings,"tempo":tempo,
+        motifs.append({"id": number,"grid": grid,"rows":readings,**({"podo":rows[0]["podo"]} if "podo" in rows[0] else {}),"tempo":tempo,
                        "chant":" / ".join(CELLS[n] for n in spacing(grid))})
     docs=[]
     names={"Affiche-rythmes-euclidiens-24x36.pdf":"Affiche des rythmes",

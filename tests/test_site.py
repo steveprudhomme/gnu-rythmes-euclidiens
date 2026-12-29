@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e: errors.append(str(e)))
     page.goto(base)
     page.wait_for_selector(".entry")
-    assert page.locator(".entry").count()==75
+    assert page.locator(".entry").count()==80
     for tempo in ["60","120"]:
         page.locator('label:has(input[value="'+tempo+'"])').click()
         for i in range(9):
@@ -48,11 +48,22 @@ with sync_playwright() as p:
     assert page.locator("dialog").is_visible()
     page.locator("#close").click()
     page.locator("#mode-affiche").click()
-    assert page.locator(".poster-card").count()==75
-    assert page.locator(".poster-names>div").count()==141
-    assert page.locator("#bibliography-list .citation").count()==13
+    assert page.locator(".poster-card").count()==80
+    assert page.locator(".poster-names>div").count()==147
+    assert page.locator("#bibliography-list .citation").count()==16
     assert page.locator(".poster-card .region img").first.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    for query,flag in [("Macédoine du Nord","mk"),("Canada","ca"),("Ex-Yougoslavie","yu-socialiste"),
+                       ("Cloche luba","cd"),("Afrique centrale","cg"),("Haute-Sangha","cf")]:
+        page.locator("#search").fill(query)
+        image=page.locator(f".poster-card img[src='web/flags/{flag}.svg']").first
+        assert image.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
+    page.locator("#search").fill("Québec")
+    assert page.locator(".poster-card img[src*=qc]").count()==5
+    page.locator("#search").fill("Canada")
+    assert page.locator(".poster-card img[src='web/flags/gb-sct.svg']").count()==1
+    page.locator("#search").fill("Kostursko Oro")
+    assert page.locator(".poster-card img[src='web/flags/gr.svg']").count()==1
     page.locator("#search").fill("malfouf")
     card=page.locator(".poster-card")
     assert card.count()==1
@@ -74,5 +85,5 @@ with sync_playwright() as p:
     page.locator("#mode-fiche").click()
     assert page.locator("#detail-view").is_visible()
     assert not errors,errors
-    print("75 motifs; 18 previews; 2 downloads; search, mobile and modals OK")
+    print("80 fiches; 18 previews; 2 downloads; search, mobile and modals OK")
     browser.close()
