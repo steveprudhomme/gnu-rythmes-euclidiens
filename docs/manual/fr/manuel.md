@@ -52,6 +52,8 @@ Ouvre le motif 02. Choisis 60 BPM. À cette vitesse, le clic revient chaque seco
 
 Vérifie le tour : paume, petit doigt, paume, paume. La percussion joue sur 1, 3 et 4. Le clic tombe sur 1 et 3. Dans un groupe plus long, continue avec l’annulaire, puis le majeur. Cet exercice reprend le début du comptage carnatique du laghu à quatre temps et l’adapte aux croches du motif. Un geste par croche, même quand la percussion se tait.
 
+National Council of Educational Research and Training. (s. d.). Raga and Tala. Madhurima, chap. 8, Adi Tala. https://ncert.nic.in/textbook/pdf/iemr108.pdf#page=13
+
 ## Générer un motif et ses fichiers de pratique
 
 Depuis la racine du dépôt, utilise Python 3.11 ou plus récent, LilyPond 2.26 et FFmpeg avec libx264 et AAC. Ajoute ffprobe au PATH pour les contrôles. Les échantillons de voix sont fournis.

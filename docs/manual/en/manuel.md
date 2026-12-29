@@ -52,6 +52,8 @@ Open pattern 02 and select 60 BPM. At this speed you hear one click per second.
 
 Check one cycle: palm, little finger, palm, palm. Percussion sounds on 1, 3 and 4. The click falls on 1 and 3. In longer groups continue with the ring finger, then the middle finger. This exercise adapts the opening gestures of a four-count Carnatic laghu to eighth notes. Count one gesture per eighth note, including rests.
 
+National Council of Educational Research and Training. (n.d.). Raga and Tala. Madhurima, chap. 8, Adi Tala. https://ncert.nic.in/textbook/pdf/iemr108.pdf#page=13
+
 ## Generate a pattern and its practice files
 
 Work in the repository root with Python 3.11 or later, LilyPond 2.26 and FFmpeg with libx264 and AAC. Put ffprobe on PATH to run the checks. The voice samples are included.

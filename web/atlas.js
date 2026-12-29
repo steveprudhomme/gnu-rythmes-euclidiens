@@ -105,7 +105,7 @@ function resource([label,file,type],m=current,name=displayRow.name){
   const timed=m.tempo[bpm], shared=file.startsWith("graphique");
   const path=(shared?m.tempo[120].path:timed.path)+"/"+file;
   return {label,path,type,motif:m,click:file.includes("-clic"),tempo:bpm,text:file.endsWith(".ly")?timed.ly:undefined, midi:type==="midi"?timed:undefined,
-    download:"motif-"+String(m.id).padStart(2,"0")+"-"+(shared?"":bpm+"bpm-")+file,
+    download:"motif-"+String(m.id).padStart(2,"0")+"-"+(shared?"":bpm+"bpm-")+(file.startsWith("konnakol")?file.replace("konnakol","konnakol-clic"):file),
     context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
