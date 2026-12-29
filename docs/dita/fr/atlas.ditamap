@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map xml:lang="fr-CA"><title>Manuel des rythmes euclidiens</title>
+<topicref href="tutoriel.dita"/>
+<topicref href="pratique.dita"/>
+<topicref href="reference.dita"/>
+<topicref href="explication.dita"/>
+<topicref href="depannage.dita"/>
+</map>

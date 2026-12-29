@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="reference" xml:lang="en"><title>Read the notation and files</title><body>
+<p>E(k, n) means k hits in n steps. Each step lasts one eighth note, or 0.25 seconds. Workbook numbers distinguish grids with the same dimensions.</p>
+<p>In partition.ly each note lasts from one hit to the next. The PNG shows the engraved LilyPond score. The MIDI plays wood-block hits.</p>
+<p>Both WAV files cover one cycle in 24 kHz mono PCM. Each MP4 plays four cycles. The SVG stays sharp when enlarged.</p>
+<p>One step is TA. Two steps are TA ka, three are TA ki ta and four are TA ka di mi. Capitals mark the hit.</p>
+</body></topic>

@@ -1,0 +1,185 @@
+"""Render the atlas from its named catalogue. Run from any directory."""
+import argparse
+import csv
+import math
+from contextlib import contextmanager
+import subprocess
+import shutil
+import uuid
+import wave
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+DOC = ROOT / "documents"
+RATE = 24000
+STEP = RATE // 4
+CELLS = {1: "TA", 2: "TA ka", 3: "TA ki ta", 4: "TA ka di mi"}
+DUR = {1: "8", 2: "4", 3: "4.", 4: "2"}
+INK, PAPER, TEAL, ACTIVE = "#152e3c", "#fbf8ef", "#087568", "#b54222"
+
+@contextmanager
+def scratch():
+    path = ROOT / "build" / uuid.uuid4().hex
+    path.mkdir(parents=True)
+    try:
+        yield path
+    finally:
+        shutil.rmtree(path)
+
+def catalogue():
+    with next(DOC.glob("*.csv")).open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source, delimiter=";"))
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["Grille (1 = frappe)"]].append(row)
+    return list(groups.items())
+
+def spacing(grid):
+    hits = [i for i, value in enumerate(grid) if value == "1"]
+    return [b-a for a,b in zip(hits,hits[1:]+[len(grid)])]
+
+def folder(number, grid):
+    return ROOT / "rythmes" / f"{number:02}-E{grid.count('1')}-{len(grid)}"
+
+def run(*args, cwd=None):
+    result = subprocess.run(args, cwd=cwd, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.decode("utf8", "replace"))
+
+def score(out, grid, title):
+    groups = spacing(grid)
+    notes = " ".join("c'" + DUR[n] for n in groups)
+    drums = " ".join("wbh" + DUR[n] for n in groups)
+    music = f'''\\version "2.26.0"
+\\header {{ title = "{title}" tagline = ##f }}
+\\paper {{ indent = 0 ragged-right = ##f line-width = 180\\mm }}
+\\score {{
+  \\new RhythmicStaff {{ \\omit Staff.Clef \\time {len(grid)}/8 \\autoBeamOff {notes} \\bar "|." }}
+  \\layout {{ }}
+}}
+\\score {{
+  \\new DrumStaff \\drummode {{ \\time {len(grid)}/8 {drums} }}
+  \\midi {{ \\tempo 4 = 120 }}
+}}
+'''
+    (out/"partition.ly").write_text(music, encoding="utf8")
+    with scratch() as work:
+        run("lilypond","--png","-dcrop","-dresolution=150","-o","partition",
+            str(out/"partition.ly"),cwd=work)
+        (out/"partition.png").write_bytes((Path(work)/"partition.cropped.png").read_bytes())
+        (out/"rythme.mid").write_bytes(next(Path(work).glob("partition.mid*")).read_bytes())
+
+@lru_cache(None)
+def voice(word):
+    with wave.open(str(ROOT/"sources"/"voix"/(word.lower()+".wav"))) as w:
+        signal = np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").astype(float)
+        rate = w.getframerate()
+    indices = np.flatnonzero(abs(signal)>35)
+    signal = signal[max(0,indices[0]-40):indices[-1]+1]
+    length = min(STEP-180, round(len(signal)*RATE/rate))
+    return np.interp(np.linspace(0,len(signal)-1,length),np.arange(len(signal)),signal) * (21000/max(abs(signal)))
+
+def tracks(out, grid, words):
+    t = np.arange(STEP)/RATE
+    click = 23500*np.exp(-35*t)*(np.sin(2*np.pi*770*t)+0.28*np.sin(2*np.pi*1920*t))/1.28
+    for name in ("rythme","konnakol"):
+        data = np.zeros(len(grid)*STEP)
+        for i,(bit,word) in enumerate(zip(grid,words,strict=True)):
+            if name=="konnakol":
+                sound = voice(word)*(1 if bit=="1" else 0.60)
+            elif bit=="1":
+                sound = click
+            else:
+                continue
+            data[i*STEP:i*STEP+len(sound)] = sound
+        with wave.open(str(out/(name+".wav")),"wb") as wav:
+            wav.setparams((1,2,RATE,0,"NONE","none"))
+            wav.writeframes(data.astype("<i2").tobytes())
+
+def scene(grid,title,step=None,word=None):
+    im = Image.new("RGB",(640,480),PAPER)
+    draw = ImageDraw.Draw(im)
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"><title>{escape(title)}</title><desc>{grid} ; 1 = frappe.</desc><rect width="640" height="480" fill="{PAPER}"/>']
+    def label(x,y,s,size,color=INK):
+        font = ImageFont.load_default(size=size)
+        draw.text((x,y),s,fill=color,font=font,anchor="mm")
+        svg.append(f'<text x="{x}" y="{y}" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="{size}" fill="{color}">{escape(s)}</text>')
+    def circle(x,y,r,fill,stroke,width):
+        draw.ellipse((x-r,y-r,x+r,y+r),fill=fill,outline=stroke,width=width)
+        svg.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill or "none"}" stroke="{stroke}" stroke-width="{width}"/>')
+    label(320,28,title,25)
+    circle(320,240,145,None,INK,2)
+    points=[]
+    for i in range(len(grid)):
+        a=2*math.pi*i/len(grid)
+        points.append((round(320+145*math.sin(a)),round(240-145*math.cos(a))))
+    hits=[p for p,b in zip(points,grid) if b=="1"]
+    draw.line(hits+[hits[0]], fill=TEAL,width=2)
+    coords=" ".join(f"{x},{y}" for x,y in hits)
+    svg.append(f'<polygon points="{coords}" fill="none" stroke="{TEAL}" stroke-width="2"/>')
+    for i,((x,y),b) in enumerate(zip(points,grid)):
+        if i==step:
+            circle(x,y,13,None,ACTIVE,3)
+        circle(x,y,7,TEAL if b=="1" else PAPER,INK,2)
+        label(round(320+(x-320)*1.20),round(240+(y-240)*1.20),str(i+1),15)
+    if step is None:
+        label(320,235,f"{grid.count('1')} / {len(grid)}",32)
+    else:
+        label(320,221,word or ("Frappe" if grid[step]=="1" else "Silence"),38,ACTIVE)
+        label(320,262,f"Pas {step+1} / {len(grid)}",18)
+    label(320,448,"Point plein = frappe     /     Point vide = silence",18)
+    return im,"".join(svg)+"</svg>\n"
+
+def video(out,grid,title,words,name,work):
+    for i in range(len(grid)):
+        image,_ = scene(grid,title,i,words[i] if name=="konnakol" else None)
+        image.save(work/f"pas-{i:02}.png")
+    run("ffmpeg","-loglevel","error","-y","-framerate","4","-i",str(work/"pas-%02d.png"),
+        "-c:v","libx264","-threads","2","-preset","veryfast","-pix_fmt","yuv420p","-r","24",str(work/"cycle.mp4"))
+    run("ffmpeg","-loglevel","error","-y","-stream_loop","3","-i",str(work/"cycle.mp4"),
+        "-stream_loop","3","-i",str(out/(name+".wav")),"-map","0:v","-map","1:a",
+        "-c:v","copy","-c:a","aac","-b:a","80k","-t",str(len(grid)),"-movflags","+faststart",str(out/(name+"-4x.mp4")))
+
+def render(item):
+    number,(grid,rows)=item
+    out=folder(number,grid)
+    out.mkdir(parents=True,exist_ok=True)
+    title=f"{number:02}   E({grid.count('1')}, {len(grid)})"
+    words=" ".join(CELLS[x] for x in spacing(grid)).split()
+    score(out,grid,title)
+    tracks(out,grid,words)
+    image,svg=scene(grid,title)
+    image.save(out/"graphique.png")
+    (out/"graphique.svg").write_text(svg,encoding="utf8")
+    with scratch() as tmp:
+        for name in ("rythme","konnakol"):
+            video(out,grid,title,words,name,Path(tmp))
+    print(out.name,flush=True)
+
+def index(groups):
+    lines=["# Index des rythmes / Rhythm index","","| Motif | Nom / Name | Tradition | Grille / Grid |","|---|---|---|---|"]
+    for i,(grid,rows) in enumerate(groups,1):
+        out=folder(i,grid)
+        for row in rows:
+            lines.append(f"| [{i:02}]({out.relative_to(ROOT).as_posix()}/) | {row['Nom']} | {row['Tradition ou région documentée']} | `{grid}` |")
+    (ROOT/"INDEX.md").write_text("\n".join(lines)+"\n",encoding="utf8")
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--motif",type=int,action="append",help="Number in the workbook (repeatable)")
+    parser.add_argument("--jobs",type=int,default=3)
+    args=parser.parse_args()
+    groups=catalogue()
+    if args.motif and not set(args.motif)<=set(range(1,len(groups)+1)):
+        parser.error("Motif absent du catalogue")
+    index(groups)
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        list(pool.map(render,[x for x in enumerate(groups,1) if not args.motif or x[0] in args.motif]))
+
