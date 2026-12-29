@@ -2,6 +2,10 @@
 
 Le montage réunit les 80 versions dans l’ordre du catalogue. Les cinq chapitres de podorythmie montrent les pieds du point de vue du musicien. Chaque présentation précède quatre cycles de percussion à 60 BPM et quatre cycles de konnakol à 120 BPM.
 
+## Repères historiques
+
+Chaque chapitre s’ouvre sur une capsule narrée. Les textes figurent dans `histoire.json`, avec une clé vers leur référence dans `references-histoire.json`. La source courte apparaît dans le film. La référence complète accompagne la transcription du chapitre et la fiche correspondante sur le site. Les dates de collecte ou de publication indiquent quand une pratique est documentée. Les prises de voix se trouvent dans `histoire-voix.zip`.
+
 ## Ouverture guidée
 
 Le chapitre **Introduction · Lire l’atlas rythmique** précède le motif 01. Il part de l’affiche et suit la grille du calypso jusque dans la partition. Les démonstrations font entendre les frappes, les syllabes et le métronome, puis montrent les appuis du ti-galop québécois. Le scénario se trouve dans `guide.json`, les prises dans `guide-voix.zip` et le dessin des écrans dans `guide.py`. Les repères du premier chapitre utilisent la clé `Intro`. Les motifs gardent leurs numéros de 01 à 80.

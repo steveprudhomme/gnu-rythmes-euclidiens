@@ -24,6 +24,8 @@ with sync_playwright() as p:
         assert page.locator("#ordinal").text_content()=="Motif "+number, (query,page.locator("#ordinal").text_content())
         assert page.locator('input[value="120"]').is_checked()
     page.goto(base+"?fiche=2")
+    assert page.evaluate("ATLAS.motifs.every(m => m.history.texte && m.history.apa && m.history.url.startsWith('https://'))")
+    assert page.get_by_text("Repère historique · Calypso",exact=True).count()>0
     assert page.locator("#versions select").input_value()=="2"
     assert not page.locator("#footwork details").evaluate("(d)=>d.open")
     page.locator("#versions select").select_option("3")

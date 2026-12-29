@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[2]
 DEST=ROOT/'video/film'
 WORK=ROOT/'build/film'
 sys.path.insert(0,str(ROOT/'video/pilote'))
-from monter import frame_base, label, emblem, font, sole, load_audio, stamp, DARK, PALE, GOLD, GREEN, MUTE, INK, LIGHT, pymupdf
+from monter import para, frame_base, label, emblem, font, sole, load_audio, stamp, DARK, PALE, GOLD, GREEN, MUTE, INK, LIGHT, pymupdf
 
 def fit(d,x,y,s,width,size=23,style='ui',color=INK):
     while size>11 and d.textlength(s,font=font(size,style))>width:size-=1
@@ -76,6 +76,21 @@ def exercise(m,bpm):
             label(d,(xx+end)//2,514,words[k] if bpm==120 else str(k+1),min(20,int(610/n)),'bold',LIGHT if j==k else INK,'mm')
         yield pic
 
+def history_card(m):
+    row=m['rows'][0]
+    history=m['history']
+    im=frame_base(f"REPÈRE HISTORIQUE   /   {m['id']:02}",row['name'],row['geo']['text'])
+    d=ImageDraw.Draw(im)
+    d.rounded_rectangle((52,226,426,631),20,fill=DARK)
+    cercle(d,m['grid'])
+    label(d,239,585,'GRILLE DU MOTIF',17,'bold',PALE,'mm')
+    x=475
+    for code,_ in row['geo']['flags']:
+        x+=emblem(im,code,x,248,36)+10
+    para(d,475,310,history['texte'],715,32,47,INK)
+    fit(d,475,593,history['court'],714,19,'ui',MUTE)
+    return im
+
 def clip(path,images,rate,frames=None):
     cmd=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-framerate',str(rate),'-i','pipe:0','-vf','fps=4'+(f',tpad=stop_mode=clone:stop_duration={frames/4+1}' if frames else '')]
     if frames:cmd+=['-frames:v',str(frames)]
@@ -95,6 +110,9 @@ def make():
         with ZipFile(DEST/'narration.zip') as z:
             for k in nar:
                 z.extract(k+'.wav',WORK)
+    with ZipFile(DEST/'histoire-voix.zip') as z:
+        for key in nar:
+            z.extract('hist-'+key+'.wav',WORK)
     timeline=[];chapters=[];subs=[];total=0
     with wave.open(str(WORK/'piste.wav'),'wb') as out:
         out.setparams((1,2,24000,0,'NONE','none'))
@@ -102,12 +120,20 @@ def make():
         chapters.append(('Intro','Lire l’atlas rythmique',0,total))
         for m in atlas:
             key=f"{m['id']:02}"; name=m['rows'][0]['name'];start=total
+            history_voice=load_audio(WORK/('hist-'+key+'.wav'))
+            history_frames=math.ceil(len(history_voice)/6000)+1
+            history_path=WORK/(key+'-histoire.mp4')
+            clip(history_path,[history_card(m)],4,history_frames)
+            timeline.append(history_path)
+            out.writeframes(np.pad(history_voice,(0,history_frames*6000-len(history_voice))).tobytes())
+            subs.append((start/4,start/4+len(history_voice)/24000,m['history']['texte']))
+            total+=history_frames
             voice=load_audio(WORK/(key+'.wav'));frames=math.ceil(len(voice)/6000)+2
             still=slide(m)
             path=WORK/(key+'-intro.mp4')
             clip(path,[still],4,frames)
             timeline.append(path);out.writeframes(np.pad(voice,(0,frames*6000-len(voice))).tobytes())
-            subs.append((start/4,(start+frames-1)/4,nar[key]));total+=frames
+            subs.append((total/4,(total+frames-1)/4,nar[key]));total+=frames
             for bpm in (60,120):
                 path=WORK/f'{key}-{bpm}.mp4';clip(path,exercise(m,bpm),bpm//30)
                 timeline.extend([path]*4);frames=4*len(m['grid'])*(120//bpm)

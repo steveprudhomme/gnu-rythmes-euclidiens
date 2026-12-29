@@ -1,0 +1,157 @@
+{
+  "D": {
+    "court": "Demaine et al., 2009",
+    "apa": "Demaine, E. D., Gomez-Martin, F., Meijer, H., Rappaport, D., Taslakian, P., Toussaint, G. T., Winograd, T. et Wood, D. R. (2009). The distance geometry of music. *Computational Geometry, 42*(5), 429–454.",
+    "url": "https://doi.org/10.1016/j.comgeo.2008.04.005"
+  },
+  "T": {
+    "court": "Toussaint, 2005",
+    "apa": "Toussaint, G. (2005). The Euclidean algorithm generates traditional musical rhythms. Dans R. Sarhangi et R. V. Moody (dir.), *Renaissance Banff: Mathematics, music, art, culture* (p. 47–56). Bridges Conference.",
+    "url": "https://archive.bridgesmathart.org/2005/bridges2005-47.html"
+  },
+  "H": {
+    "court": "Houston, 2018",
+    "apa": "Houston, R. (2018). *Balkan rhythms*. The Society of Folk Dance Historians.",
+    "url": "https://sfdh.us/encyclopedia/balkan_rhythms.html"
+  },
+  "O": {
+    "court": "Oakes, 1987",
+    "apa": "Oakes, D. (1987). *International folk dance rhythms*. The Society of Folk Dance Historians.",
+    "url": "https://www.sfdh.us/encyclopedia/international_folk_dance_rhythms_oakes.html"
+  },
+  "BON": {
+    "court": "Bon Débarras, s. d.",
+    "apa": "Bon Débarras. (s. d.). *J’m’en viens chez vous ! Cahier pédagogique*.",
+    "url": "https://www.ondapart.com/wp-content/uploads/2023/01/Bon_Debarras-JVCV-Cahier_pedagogique-VF-2.pdf"
+  },
+  "Q": {
+    "court": "Ministère de la Culture et des Communications, s. d.",
+    "apa": "Ministère de la Culture et des Communications. (s. d.). *Podorythmie*. Répertoire du patrimoine culturel du Québec.",
+    "url": "https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma"
+  },
+  "CAL": {
+    "court": "Dudley, s. d.",
+    "apa": "Dudley, S. (s. d.). *Lovey’s Original Trinidad String Band and the Pan-American currents that shaped early calypso*. Library of Congress.",
+    "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/Loveys-Original-Trinidad-String-Band_Dudley.pdf"
+  },
+  "ARO": {
+    "court": "Arom, 2004",
+    "apa": "Arom, S. (2004). L’aksak : principes et typologie. *Cahiers de musiques traditionnelles, 17*.",
+    "url": "https://journals.openedition.org/ethnomusicologie/413"
+  },
+  "CIN": {
+    "court": "PBS, s. d.",
+    "apa": "PBS. (s. d.). Danzón. Dans *Musical atlas of Cuba*.",
+    "url": "https://www.pbs.org/buenavista/music/a_danzon.html"
+  },
+  "SCO": {
+    "court": "Royal Scottish Country Dance Society, 2024",
+    "apa": "Royal Scottish Country Dance Society. (2024). Canadian Barn Dance. Dans *Dance around the world*.",
+    "url": "https://shop.rscds.org/wp-content/uploads/2024/06/Dance-Around-The-World-211024.pdf#page=24"
+  },
+  "RIO": {
+    "court": "Pessôa, s. d.",
+    "apa": "Pessôa, A. L. N. (s. d.). A Bossa Nova é carioca… Instituto Rio Patrimônio da Humanidade.",
+    "url": "https://irph.prefeitura.rio/wp-content/uploads/sites/65/2022/11/revista1.pdf#page=77"
+  },
+  "SAM": {
+    "court": "UNESCO, s. d.",
+    "apa": "UNESCO. (s. d.). *La samba de roda de Recôncavo de Bahia*.",
+    "url": "https://ich.unesco.org/fr/RL/00101"
+  },
+  "AKA": {
+    "court": "UNESCO, s. d.",
+    "apa": "UNESCO. (s. d.). *Les chants polyphoniques des pygmées Aka de Centrafrique*.",
+    "url": "https://ich.unesco.org/fr/RL/00082"
+  },
+  "ZAG": {
+    "court": "Folk Dance Federation of California, 2002",
+    "apa": "Folk Dance Federation of California. (2002). *Zagorísios*.",
+    "url": "https://www.folkdance.com/LDNotations/Zagorisios2002LD.pdf"
+  },
+  "BRA": {
+    "court": "Eliznik, s. d.",
+    "apa": "Eliznik. (s. d.). *Brâul men’s chain dances*.",
+    "url": "https://eliznik.org.uk/traditions-in-romania/traditional-dance/chain-dances/braul/"
+  },
+  "KOS": {
+    "court": "Folk Dance Federation of California, s. d.",
+    "apa": "Folk Dance Federation of California. (s. d.). Kostursko Oro. Dans *Folk dances from near and far* (vol. D-1).",
+    "url": "https://www.folkdance.com/LDArchive/Near%20and%20Far%20D-1.pdf#page=42"
+  },
+  "BAB": {
+    "court": "Gardner et al., 1995",
+    "apa": "Gardner, B., Daw, D., Wenzel, B. et Wenzel, C. (1995). *Baba Djurdja*. Folk Dance Federation of California.",
+    "url": "https://www.folkdance.com/LDNotations/baba-djurdja-1995-2.pdf"
+  },
+  "KAR": {
+    "court": "Wilder et Ruling, 1984",
+    "apa": "Wilder, V. et Ruling, R. (1984). Karamfil. *Let’s Dance*.",
+    "url": "https://socalfolkdance.org/dances/K/Karamfil.pdf"
+  },
+  "BER": {
+    "court": "Pappas, 1984",
+    "apa": "Pappas, J. (1984). *Beratis (Epiros, Greece)*. Folk Dance Camp.",
+    "url": "https://socalfolkdance.org/dances/B/Beratis_%28Pappas%29.pdf"
+  },
+  "COC": {
+    "court": "Folk Dance Federation of California, 2022",
+    "apa": "Folk Dance Federation of California. (2022). *Novi Čoček*.",
+    "url": "https://www.folkdance.com/LDNotations/Novi%C4%8Do%C4%8Dek2023LD.pdf"
+  },
+  "ACA": {
+    "court": "Folk Dance Federation of California, South, s. d.",
+    "apa": "*Acano mlada nevesto : Skopje region*. (s. d.). Folk Dance Federation of California, South. Cette fiche décrit une variante en 11/16.",
+    "url": "https://socalfolkdance.org/dances/A/Acano_Mlada_Nevesto_B_Macedonian.pdf"
+  },
+  "OVC": {
+    "court": "Fort Collins Folk Dance, s. d.",
+    "apa": "Fort Collins Folk Dance. (s. d.). *Ovčepolsko Oro*.",
+    "url": "https://www.fortcollinsfolkdance.org/dances/pages/macedonia/ovcepolsko-oro/"
+  },
+  "NED": {
+    "court": "Society of Folk Dance Historians, s. d.",
+    "apa": "Society of Folk Dance Historians. (s. d.). *Neda voda nalivala*.",
+    "url": "https://www.sfdh.us/encyclopedia/neda_voda_nalivala.html"
+  },
+  "BEM": {
+    "court": "Smithsonian Folkways, s. d.",
+    "apa": "Smithsonian Folkways Recordings. (s. d.). *Matanzas, Cuba, ca. 1957: Afro-Cuban sacred music from the countryside* [Livret, section « Bembé Lukumí »].",
+    "url": "https://folkways-media.si.edu/docs/folkways/artwork/SFW40490.pdf#page=8"
+  },
+  "BUC": {
+    "court": "Oakes, 2018",
+    "apa": "Oakes, D. (2018). *Bučimiš (Bulgarian)*. Folk Dance Federation of California, South.",
+    "url": "https://socalfolkdance.org/dances/B/Bucimis_A_Bulgarian.pdf"
+  },
+  "NUB": {
+    "court": "Kaddal, 2021",
+    "apa": "Kaddal, F. (2021). *On displacement and music: Embodiments of contemporary Nubian music in the Nubian resettlements* [Mémoire de maîtrise, American University in Cairo].",
+    "url": "https://fount.aucegypt.edu/etds/1591/"
+  },
+  "EL": {
+    "court": "Wenzel et Wenzel, 2008",
+    "apa": "Wenzel, B. et Wenzel, C. (2008). *Eleno Mome*. Folk Dance Federation of California.",
+    "url": "https://socalfolkdance.org/dances/E/Eleno_Mome_%28Boxell%29.pdf"
+  },
+  "MUS": {
+    "court": "Özkan, 2006",
+    "apa": "Özkan, İ. H. (2006). Müsemmen. Dans *TDV İslâm Ansiklopedisi*.",
+    "url": "https://islamansiklopedisi.org.tr/musemmen--musiki"
+  },
+  "LEN": {
+    "court": "Özkan, 2003",
+    "apa": "Özkan, İ. H. (2003). Lenk fahte. Dans *TDV İslâm Ansiklopedisi*.",
+    "url": "https://islamansiklopedisi.org.tr/lenk-fahte"
+  },
+  "BRC": {
+    "court": "Aman Folk Ensemble, 1980",
+    "apa": "Aman Folk Ensemble. (1980). Beranče. Dans *Syllabus*.",
+    "url": "https://socalfolkdance.org/syllabi/syllabus_aman_1980.pdf#page=8"
+  },
+  "TAB": {
+    "court": "National Digital Library of India, s. d.",
+    "apa": "National Digital Library of India. (s. d.). *Tabla recital by Pandit Chhotelal Mishra* [Notice d’archive sonore].",
+    "url": "https://ndl.iitkgp.ac.in/ch_document/ia_ch_india/ia_indianculture/dni_ncaa_ignca_pns_26_ac"
+  }
+}

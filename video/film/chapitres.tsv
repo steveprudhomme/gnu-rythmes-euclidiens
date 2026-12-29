@@ -1,82 +1,82 @@
 motif	nom	début (s)	fin exclusive (s)
 Intro	Lire l’atlas rythmique	0.00	187.00
-01	Al Táer	187.00	210.00
-02	Calypso	210.00	229.50
-03	Ti-galop de reel	229.50	248.25
-04	Tic-et-tac	248.25	268.50
-05	Double galop	268.50	285.00
-06	Khafif-e-ramal	285.00	307.00
-07	Danse populaire en cinq pas	307.00	329.75
-08	Zagorisio	329.75	351.75
-09	Brâl pe Șase	351.75	377.50
-10	Pas ternaire en 6/8	377.50	402.75
-11	Pas de valse en 3/4	402.75	426.25
-12	Al Medēmi	426.25	451.75
-13	Kostursko Oro	451.75	479.00
-14	Baba Djurdja	479.00	507.00
-15	Četvorno	507.00	534.75
-16	Eleno Mome	534.75	562.75
-17	Karamfil	562.75	591.25
-18	Râčenica	591.25	618.50
-19	Al Noht	618.50	647.00
-20	Póntakos	647.00	675.00
-21	Beratis	675.00	705.50
-22	Čoček	705.50	736.75
-23	Adzogbo	736.75	766.75
-24	Cinquillo	766.75	797.25
-25	Kromanti	797.25	827.50
-26	Müsemmen	827.50	857.50
-27	Accompagnement touareg au bendir	857.50	890.25
-28	Aksak	890.25	924.00
-29	Čučuk	924.00	957.75
-30	Devojče Devojče	957.75	992.50
-31	Acano Mlada Nevesto	992.50	1027.00
-32	Aqsaa-Samai	1027.00	1061.50
-33	Danse populaire en neuf pas	1061.50	1096.25
-34	Nawahhid	1096.25	1131.00
-35	Bazaragana	1131.00	1164.75
-36	Lenk fahte	1164.75	1201.75
-37	Daasa al kbiri	1201.75	1243.00
-38	Motif serbe en onze pas	1243.00	1283.25
-39	Gankino Horo	1283.25	1323.75
-40	Ovčepolsko Oro	1323.75	1364.00
-41	Savārī tāla	1364.00	1403.50
-42	Neda Voda Nalivala	1403.50	1445.25
-43	Fandango	1445.25	1487.25
-44	Al Kudám	1487.25	1530.25
-45	Beranče	1530.25	1573.00
-46	Chakacha	1573.00	1615.75
-47	Dolgoto Oro	1615.75	1659.50
-48	Frappement de mains venda	1659.50	1702.25
-49	Bembé	1702.25	1745.25
-50	Motif babenzélé	1745.25	1789.50
-51	Sōt sīlām	1789.50	1832.00
-52	Motif macédonien en treize pas	1832.00	1879.75
-53	Motif macédonien en treize pas	1879.75	1926.50
-54	Elenino Horo	1926.50	1972.75
-55	Krivo Plovdivsko Horo	1972.75	2019.25
-56	Mama Cone pita	2019.25	2065.00
-57	Tsofyan	2065.00	2115.25
-58	Pañcam savārī tāl	2115.25	2167.75
-59	Bučimiš	2167.75	2219.75
-60	Canadian Barn Dance	2219.75	2275.50
-61	Bossa nova	2275.50	2331.00
-62	Bossa nova	2331.00	2387.25
-63	Frappement de mains ghanéen	2387.25	2443.75
-64	Motif à sept frappes en seize pas	2443.75	2500.25
-65	Samba	2500.25	2554.75
-66	Cloche luba	2554.75	2609.75
-67	Cloche ngbaka-maibo	2609.75	2666.25
-68	Samba	2666.25	2720.25
-69	Motif macédonien en dix-sept pas	2720.25	2780.25
-70	Motif bulgare en dix-sept pas	2780.25	2839.00
-71	Motif bulgare en dix-sept pas	2839.00	2898.25
-72	Motif bulgare en dix-huit pas	2898.25	2961.00
-73	Motif bulgare en dix-neuf pas	2961.00	3026.50
-74	Motif bulgare en vingt-deux pas	3026.50	3101.25
-75	Motif bulgare en vingt-trois pas	3101.25	3179.00
-76	Motif aka à onze frappes	3179.00	3256.75
-77	Motif bulgare en vingt-quatre pas	3256.75	3337.25
-78	Bobangi	3337.25	3415.75
-79	Motif aka à treize frappes	3415.75	3495.50
-80	Motif bulgare en trente-quatre pas	3495.50	3607.00
+01	Al Táer	187.00	219.00
+02	Calypso	219.00	247.25
+03	Ti-galop de reel	247.25	273.75
+04	Tic-et-tac	273.75	301.50
+05	Double galop	301.50	325.75
+06	Khafif-e-ramal	325.75	355.25
+07	Danse populaire en cinq pas	355.25	385.00
+08	Zagorisio	385.00	414.50
+09	Brâl pe Șase	414.50	448.25
+10	Pas ternaire en 6/8	448.25	483.00
+11	Pas de valse en 3/4	483.00	513.50
+12	Al Medēmi	513.50	545.00
+13	Kostursko Oro	545.00	581.75
+14	Baba Djurdja	581.75	617.25
+15	Četvorno	617.25	653.00
+16	Eleno Mome	653.00	690.25
+17	Karamfil	690.25	728.50
+18	Râčenica	728.50	763.75
+19	Al Noht	763.75	800.00
+20	Póntakos	800.00	836.75
+21	Beratis	836.75	876.50
+22	Čoček	876.50	915.25
+23	Adzogbo	915.25	956.75
+24	Cinquillo	956.75	994.50
+25	Kromanti	994.50	1033.25
+26	Müsemmen	1033.25	1071.00
+27	Accompagnement touareg au bendir	1071.00	1111.75
+28	Aksak	1111.75	1155.75
+29	Čučuk	1155.75	1196.75
+30	Devojče Devojče	1196.75	1239.25
+31	Acano Mlada Nevesto	1239.25	1282.00
+32	Aqsaa-Samai	1282.00	1324.75
+33	Danse populaire en neuf pas	1324.75	1369.50
+34	Nawahhid	1369.50	1411.50
+35	Bazaragana	1411.50	1453.50
+36	Lenk fahte	1453.50	1498.00
+37	Daasa al kbiri	1498.00	1549.50
+38	Motif serbe en onze pas	1549.50	1598.25
+39	Gankino Horo	1598.25	1646.50
+40	Ovčepolsko Oro	1646.50	1693.25
+41	Savārī tāla	1693.25	1739.25
+42	Neda Voda Nalivala	1739.25	1789.25
+43	Fandango	1789.25	1840.75
+44	Al Kudám	1840.75	1892.50
+45	Beranče	1892.50	1943.00
+46	Chakacha	1943.00	1994.50
+47	Dolgoto Oro	1994.50	2047.25
+48	Frappement de mains venda	2047.25	2096.25
+49	Bembé	2096.25	2147.25
+50	Motif babenzélé	2147.25	2200.25
+51	Sōt sīlām	2200.25	2250.00
+52	Motif macédonien en treize pas	2250.00	2306.00
+53	Motif macédonien en treize pas	2306.00	2361.25
+54	Elenino Horo	2361.25	2416.50
+55	Krivo Plovdivsko Horo	2416.50	2471.75
+56	Mama Cone pita	2471.75	2526.25
+57	Tsofyan	2526.25	2584.50
+58	Pañcam savārī tāl	2584.50	2646.00
+59	Bučimiš	2646.00	2707.25
+60	Canadian Barn Dance	2707.25	2770.00
+61	Bossa nova	2770.00	2833.25
+62	Bossa nova	2833.25	2897.75
+63	Frappement de mains ghanéen	2897.75	2963.25
+64	Motif à sept frappes en seize pas	2963.25	3029.00
+65	Samba	3029.00	3092.25
+66	Cloche luba	3092.25	3155.00
+67	Cloche ngbaka-maibo	3155.00	3221.50
+68	Samba	3221.50	3283.50
+69	Motif macédonien en dix-sept pas	3283.50	3352.00
+70	Motif bulgare en dix-sept pas	3352.00	3419.50
+71	Motif bulgare en dix-sept pas	3419.50	3486.75
+72	Motif bulgare en dix-huit pas	3486.75	3557.75
+73	Motif bulgare en dix-neuf pas	3557.75	3631.75
+74	Motif bulgare en vingt-deux pas	3631.75	3715.25
+75	Motif bulgare en vingt-trois pas	3715.25	3800.75
+76	Motif aka à onze frappes	3800.75	3888.25
+77	Motif bulgare en vingt-quatre pas	3888.25	3977.00
+78	Bobangi	3977.00	4062.75
+79	Motif aka à treize frappes	4062.75	4152.00
+80	Motif bulgare en trente-quatre pas	4152.00	4273.00

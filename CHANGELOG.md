@@ -1,5 +1,9 @@
 # Historique / Changelog
 
+## 0.4.0 - 2026-12-29
+
+Les 80 chapitres du film présentent un bref repère historique narré. Chaque fiche et la transcription identifient la source du contexte historique. / All 80 chapters include a short historical introduction, with references in the transcript and atlas entries.
+
 ## 0.3.1 - 2026-12-29
 
 Le film s’ouvre sur une lecture guidée de l’affiche, du cercle et de la portée. Le calypso et le ti-galop illustrent le cycle, le konnakol, le tempo et les appuis. / A narrated introduction uses the same four eighth notes to teach the circle, staff, vocal syllables, tempo and footwork.

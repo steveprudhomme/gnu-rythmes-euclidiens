@@ -182,6 +182,12 @@ function fillReferences(container,m,view){
     if(!cited.has(url))cited.set(url,{citation,url,id:view+"-"+m.id+"-source-"+(cited.size+1)});
     return cited.get(url);
   }
+  const history=m.history;
+  const source=addSource(history.apa,history.url);
+  const paragraph=el("p"),citation=el("a",history.court);
+  citation.href="#"+source.id;
+  paragraph.append(el("strong","Repère historique · "+m.rows[0].name)," — ",history.texte," ",citation);
+  container.append(paragraph);
   for(const row of readings(m)){
     const ref=references.find(([key])=>row.source.includes(key));
     const line=el("p");line.append(el("strong",row.name)," · ",regionLabel(row));
