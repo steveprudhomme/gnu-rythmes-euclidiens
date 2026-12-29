@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="montage" xml:lang="fr-CA"><title>Monter le film et publier les manuels</title><body>
+<p>Sous Windows, prépare le catalogue et les cahiers avant le film. Installe les polices Georgia et Segoe UI. Le montage utilise les prises de narration déjà archivées dans video/film. Installe pdfLaTeX avec Latin Modern pour produire les manuels.</p>
+<ol>
+<li><p>Assemble le film continu.</p><codeblock>python video/film/assembler.py</codeblock></li>
+<li><p>Copie le MP4 dans le dossier du lecteur avec PowerShell.</p><codeblock>Copy-Item build/film/Atlas-rythmique-80.mp4 video/film/ -Force</codeblock></li>
+<li><p>Génère le lecteur et sa transcription.</p><codeblock>python video/film/lecteur.py</codeblock></li>
+<li><p>Ouvre le film sur le serveur local et sélectionne le motif 03.</p></li>
+<li><p>Génère les manuels à partir des cartes DITA.</p><codeblock>python scripts/manuel.py</codeblock></li></ol>
+<p>Résultat : dans le film, le clic accompagne les pieds à 60 BPM, puis la voix à 120 BPM. Le doigt actif suit chaque croche. Dans docs/manual/fr et docs/manual/en, ouvre manuel.pdf puis retrouve le même tutoriel dans manuel.md.</p>
+</body></topic>

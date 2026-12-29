@@ -1,11 +1,11 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=25mm]{geometry}
-\usepackage{lmodern}
+\usepackage{lmodern,graphicx}
 \usepackage[hidelinks]{hyperref}
 \begin{document}
 \section*{Manuel des rythmes euclidiens}
-\textit{GNU Rythmes Euclidiens \quad 0.2.0}
+\textit{GNU Rythmes Euclidiens \quad 0.5.0}
 \section*{Jouer son premier cycle}
 Ouvre le dossier 01-E2-3 dans rythmes. Lance rythme-4x.mp4. Compte « un, deux, trois » quatre fois.\par\medskip
 Frappe sur un et trois. Garde la main en l’air sur deux. À la jonction des cycles, trois et un donnent deux frappes de suite.\par\medskip
@@ -24,8 +24,111 @@ Un groupe d’un pas se dit TA. Deux pas donnent TA ka, trois donnent TA ki ta e
 Les 1 indiquent les frappes et les 0 indiquent les pas sans frappe. La grille 101 place deux frappes sur trois pas.\par\medskip
 Décaler le début d’un motif change les positions numérotées. Le projet conserve la rotation et les noms du catalogue. La récitation synthétique sert à travailler les espacements.\par\medskip
 Le tableau donne la tradition, l’interprétation et les sources pour chaque entrée. Ces exercices isolent une cellule rythmique.\par\medskip
+\section*{Essayer la main sur le calypso}
+Ouvre le motif 02. Choisis 60 BPM. À cette vitesse, le clic revient chaque seconde.\par\medskip
+\begin{enumerate}
+\item Ouvre Gestes de la main.
+\item Place ta main droite devant toi, paume tournée vers toi, pouce à gauche.
+\item Ouvre le WAV Konnakol + métronome.
+\item Marque le premier TA avec la paume.
+\item Sur ka, touche le petit doigt avec le pouce.
+\item Reviens à la paume sur chacun des deux TA suivants.
+\item Ouvre le MIDI + métronome pour entendre la différence entre la frappe et le clic.
+\end{enumerate}
+\includegraphics[width=16mm]{../../../web/mains/1.png}
+\quad Paume droite face à soi. Le point sur le petit doigt indique la deuxième croche.\par
+Vérifie le tour : paume, petit doigt, paume, paume. La percussion joue sur 1, 3 et 4. Le clic tombe sur 1 et 3. Dans un groupe plus long, continue avec l’annulaire, puis le majeur. Cet exercice reprend le début du comptage carnatique du laghu à quatre temps et l’adapte aux croches du motif. Un geste par croche, même quand la percussion se tait.\par\medskip
+\section*{Générer un motif et ses fichiers de pratique}
+Depuis la racine du dépôt, utilise Python 3.11 ou plus récent, LilyPond 2.26 et FFmpeg avec libx264 et AAC. Ajoute ffprobe au PATH pour les contrôles. Les échantillons de voix sont fournis.\par\medskip
+\begin{enumerate}
+\item Installe les dépendances audio.
+\begin{verbatim}
+python -m pip install -r requirements.txt
+\end{verbatim}
+\item Génère les partitions, le MIDI, les pistes et les animations du motif 02.
+\begin{verbatim}
+python scripts/generer.py --fiche 2
+\end{verbatim}
+\item Écoute rythme-clic.wav dans rythmes/02-E3-4/60-bpm.
+\item Pour refaire seulement les pistes et les gestes de ce motif, lance la génération de pratique.
+\begin{verbatim}
+python scripts/pratique.py --fiche 2
+\end{verbatim}
+\item Génère les 80 motifs en retirant le filtre.
+\begin{verbatim}
+python scripts/generer.py
+\end{verbatim}
+\item Vérifie les médias des deux tempos.
+\begin{verbatim}
+python scripts/verifier.py
+\end{verbatim}
+\end{enumerate}
+Résultat : le dossier du motif contient la version à 120 BPM. Le sous-dossier 60-bpm contient la version lente. rythme-clic.mid sépare la percussion et le clic en deux pistes. Les WAV avec clic couvrent deux tours quand le nombre de croches est impair. Le MP4 fait quatre tours.\par\medskip
+\section*{Refaire la syllabe ka}
+Cette procédure remplace sources/voix/ka.wav. Depuis la racine du dépôt, place le modèle Piper ta\_IN-google-medium.onnx et son fichier ta\_IN-google-medium.onnx.json dans build/voix.\par\medskip
+\begin{enumerate}
+\item Installe le moteur vocal.
+\begin{verbatim}
+python -m pip install onnxruntime
+\end{verbatim}
+\item Rends uniquement la syllabe ka.
+\begin{verbatim}
+python scripts/voix.py build/voix/ta_IN-google-medium.onnx --syllable ka
+\end{verbatim}
+\item Écoute sources/voix/ka.wav.
+\item Remixe le motif 02 aux deux tempos.
+\begin{verbatim}
+python scripts/pratique.py --fiche 2
+\end{verbatim}
+\end{enumerate}
+Écoute la deuxième croche du calypso à 60 BPM. Tu dois entendre ka entre le premier TA et le suivant. Si le modèle ne charge pas, vérifie que le fichier JSON porte le nom complet du modèle suivi de .json. Pour appliquer le timbre aux 80 motifs, relance scripts/pratique.py sans filtre, puis reconstruis le film.\par\medskip
+\section*{Produire les cahiers, les affiches et le site}
+Utilise les motifs générés, Node.js et LilyPond. Les capsules et leurs références se trouvent dans video/film/histoire.json et video/film/references-histoire.json.\par\medskip
+\begin{enumerate}
+\item Installe les outils de mise en page.
+\begin{verbatim}
+python -m pip install reportlab pdfrw pymupdf
+\end{verbatim}
+\item Produis les deux cahiers, les deux affiches et l’affiche PNG.
+\begin{verbatim}
+python scripts/imprimes.py
+\end{verbatim}
+\item Reconstruis le catalogue Web, le CSV et le fichier LilyPond complet.
+\begin{verbatim}
+python scripts/site.py
+\end{verbatim}
+\item Démarre le serveur local.
+\begin{verbatim}
+python -m http.server 8000 --bind 127.0.0.1
+\end{verbatim}
+\item Ouvre http://127.0.0.1:8000 dans ton navigateur.
+\end{enumerate}
+Résultat : dans chaque cahier, la page 2 présente le calypso avec sa capsule, la référence historique cliquable et sa séquence de main. La page 3 présente le ti-galop. Sur la carte commune 02 / 03 du site, change de version pour comparer les fichiers.\par\medskip
+\section*{Monter le film et publier les manuels}
+Sous Windows, prépare le catalogue et les cahiers avant le film. Installe les polices Georgia et Segoe UI. Le montage utilise les prises de narration déjà archivées dans video/film. Installe pdfLaTeX avec Latin Modern pour produire les manuels.\par\medskip
+\begin{enumerate}
+\item Assemble le film continu.
+\begin{verbatim}
+python video/film/assembler.py
+\end{verbatim}
+\item Copie le MP4 dans le dossier du lecteur avec PowerShell.
+\begin{verbatim}
+Copy-Item build/film/Atlas-rythmique-80.mp4 video/film/ -Force
+\end{verbatim}
+\item Génère le lecteur et sa transcription.
+\begin{verbatim}
+python video/film/lecteur.py
+\end{verbatim}
+\item Ouvre le film sur le serveur local et sélectionne le motif 03.
+\item Génère les manuels à partir des cartes DITA.
+\begin{verbatim}
+python scripts/manuel.py
+\end{verbatim}
+\end{enumerate}
+Résultat : dans le film, le clic accompagne les pieds à 60 BPM, puis la voix à 120 BPM. Le doigt actif suit chaque croche. Dans docs/manual/fr et docs/manual/en, ouvre manuel.pdf puis retrouve le même tutoriel dans manuel.md.\par\medskip
 \section*{Résoudre un problème}
 Si le lecteur coupe le début à chaque reprise, utilise le MP4. Les quatre cycles y sont déjà enchaînés.\par\medskip
 Si le MIDI joue du piano, assigne la piste à une batterie General MIDI. Compare les attaques avec rythme.wav.\par\medskip
-Pour régénérer le motif 01, installe les outils indiqués dans le README et lance python scripts/generer.py -{}-motif 1 depuis la racine. Vérifie les fichiers dans 01-E2-3 et son sous-dossier 60-bpm.\par\medskip
+Pour régénérer le motif 01, installe les outils indiqués dans le README et lance python scripts/generer.py --motif 1 depuis la racine. Vérifie les fichiers dans 01-E2-3 et son sous-dossier 60-bpm.\par\medskip
+Si tu entends seulement la percussion, ouvre rythme-clic.wav. À 60 BPM, compte une seconde entre deux clics. Pour une grille impaire, laisse jouer les deux tours du WAV avant de recommencer.\par\medskip
 \end{document}

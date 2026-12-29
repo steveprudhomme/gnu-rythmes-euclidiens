@@ -1,5 +1,6 @@
 """Build the offline atlas manifest from the actual downloadable files."""
 import json
+from gestes import positions
 from exports import export_catalogue
 from pathlib import Path
 from generer import ROOT, DOC, TEMPOS, CELLS, catalogue, display_order, folder, spacing
@@ -23,11 +24,11 @@ def manifest():
                          "ly": (path/"partition.ly").read_text(encoding="utf8"),
                          "hits": [tick*60/(division*bpm) for tick in starts],
                          "duration": end*60/(division*bpm)}
-            for filename in ("partition.png","rythme.wav","konnakol.wav","rythme-4x.mp4","konnakol-4x.mp4"):
+            for filename in ("rythme-clic.mid","rythme-clic.wav","rythme-clic-4x.mp4","partition.png","rythme.wav","konnakol.wav","rythme-4x.mp4","konnakol-4x.mp4"):
                 assert (path/filename).is_file()
         story = stories[f"{number:02}"]
         history = {"texte": story["texte"], **sources[story["source"]]}
-        motifs.append({"history": history,"id": number,"legacy":legacy,"grid": grid,"rows":readings,**({"podo":rows[0]["podo"]} if "podo" in rows[0] else {}),"tempo":tempo,
+        motifs.append({"hand":positions(grid),"history": history,"id": number,"legacy":legacy,"grid": grid,"rows":readings,**({"podo":rows[0]["podo"]} if "podo" in rows[0] else {}),"tempo":tempo,
                        "chant":" / ".join(CELLS[n] for n in spacing(grid))})
     docs=[]
     names={"Affiche-rythmes-euclidiens-24x36.pdf":"Affiche des rythmes",

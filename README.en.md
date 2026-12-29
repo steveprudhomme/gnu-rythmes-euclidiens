@@ -8,11 +8,13 @@ The [poster view](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=a
 
 Cards are numbered 01–80 in catalogue order. The [index](INDEX.md) pairs each current number with its previous catalogue number. For example, the ti-galop is now 03 (formerly 76). Historical links and download paths remain valid.
 
-The two 36 × 24 inch posters and two 40-page workbooks follow the same order. To rebuild them, install Node.js and the layout dependencies with `python -m pip install reportlab pdfrw pymupdf`, then run `python scripts/imprimes.py`. This also updates the 300 dpi poster PNG.
+The two 36 × 24 inch posters and two 80-page workbooks follow the same order. To rebuild them, install Node.js and the layout dependencies with `python -m pip install reportlab pdfrw pymupdf`, then run `python scripts/imprimes.py`. This also updates the 300 dpi poster PNG.
 
 The website groups the 80 numbered versions into 79 grids. Versions 02 and 03 share the `1011` grid. Choose a version on their shared card to listen or download. Open **Informations supplémentaires** for Québec footwork and accents.
 
 [Watch the complete film](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/video/film/). All 80 chapters include Québec French narration, a score, animated rhythmic exercises and regional or historical symbols.
+
+The [production tutorials](docs/manual/en/manuel.md) cover the practice tracks, hand gestures, scores, workbooks, website and film. Each workbook page includes the historical note and its source.
 
 ## Play your first rhythm
 
@@ -24,7 +26,7 @@ The website groups the 80 numbered versions into 79 grids. Versions 02 and 03 sh
 
 ## Explore the resources
 
-The [CSV catalogue](documents/Catalogue-rythmes-euclidiens.csv) lists variants and sources. The [workbooks, 24 × 36 inch posters and 300 dpi atlas](documents/) accompany the exercises. The website offers nine formats for each pattern at 60 and 120 BPM. Names sharing one grid link to the same folder.
+The [CSV catalogue](documents/Catalogue-rythmes-euclidiens.csv) lists variants and sources. The [workbooks, 24 × 36 inch posters and 300 dpi atlas](documents/) accompany the exercises. The website offers twelve files for each pattern at 60 and 120 BPM. Names sharing one grid link to the same folder.
 
 ## Rebuild the files
 

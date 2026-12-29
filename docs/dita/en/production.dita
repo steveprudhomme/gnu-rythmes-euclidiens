@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="production" xml:lang="en"><title>Generate a pattern and its practice files</title><body>
+<p>Work in the repository root with Python 3.11 or later, LilyPond 2.26 and FFmpeg with libx264 and AAC. Put ffprobe on PATH to run the checks. The voice samples are included.</p>
+<ol>
+<li><p>Install the audio dependencies.</p><codeblock>python -m pip install -r requirements.txt</codeblock></li>
+<li><p>Generate the scores, MIDI, tracks and animations for pattern 02.</p><codeblock>python scripts/generer.py --fiche 2</codeblock></li>
+<li><p>Play rythme-clic.wav in rythmes/02-E3-4/60-bpm.</p></li>
+<li><p>To rebuild only the practice tracks and gestures for this pattern, run the practice generator.</p><codeblock>python scripts/pratique.py --fiche 2</codeblock></li>
+<li><p>Generate all 80 patterns by dropping the filter.</p><codeblock>python scripts/generer.py</codeblock></li>
+<li><p>Verify both sets of media.</p><codeblock>python scripts/verifier.py</codeblock></li></ol>
+<p>Result: the pattern directory contains the 120 BPM version. The 60-bpm subdirectory contains the slow version. rythme-clic.mid has separate rhythm and click tracks. WAVs with a click cover two cycles for odd-length grids. The MP4 plays four cycles.</p>
+</body></topic>

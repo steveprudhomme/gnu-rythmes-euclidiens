@@ -1,5 +1,5 @@
 \version "2.26.0"
-\header { title = "18   E(4, 7)" tagline = ##f }
+\header { title = "18   E(4, 7)" subtitle = "Main : PA / PA / PA / P" subsubtitle = "Exercice adapté : P paume, A auriculaire, R annulaire, M majeur" tagline = ##f }
 \paper { indent = 0 ragged-right = ##f line-width = 180\mm }
 \score {
   \new RhythmicStaff { \omit Staff.Clef \time 7/8 \autoBeamOff c'4 c'4 c'4 c'8 \bar "|." }

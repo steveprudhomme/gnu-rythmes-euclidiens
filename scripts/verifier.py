@@ -80,20 +80,25 @@ def check(i,grid,rows,probe,bpm):
         with Image.open(shared/name) as image:
             image.verify()
     assert grid in ET.parse(shared/"graphique.svg").getroot().findtext("{http://www.w3.org/2000/svg}desc")
-    for name in ("rythme","konnakol"):
-        cycles = 2 if name=="konnakol" and len(grid)%2 else 1
+    cycles = 2 if len(grid)%2 else 1
+    taps,finish,ppq=midi_hits(out/"rythme-clic.mid",bpm)
+    expected_ticks=[j*ppq//2 for j,b in enumerate(grid*cycles) if b=="1"]
+    expected_ticks.extend(j*ppq//2 for j in range(0,len(grid)*cycles,2))
+    assert sorted(taps)==sorted(expected_ticks) and finish==len(grid)*cycles*ppq//2,out
+    for name in ("rythme","rythme-clic","konnakol"):
+        cycles = 2 if name!="rythme" and len(grid)%2 else 1
         with wave.open(str(out/(name+".wav"))) as w:
             assert (w.getframerate(),w.getsampwidth(),w.getnchannels(),w.getnframes())==(RATE,2,1,step*len(grid)*cycles)
             samples=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").reshape(-1,step)
             sounding=samples.any(axis=1).tolist()
-            assert sounding==([True]*len(samples) if name=="konnakol" else [b=="1" for b in grid])
+            assert sounding==([True]*len(samples) if name=="konnakol" else [b=="1" or (name=="rythme-clic" and j%2==0) for j,b in enumerate(grid*cycles)])
             if name=="konnakol":
                 # Detect the tick in the delivered mix, including slots with a syllable.
                 t = np.arange(round(.035*RATE))/RATE
                 tick = np.exp(-155*t)*np.minimum(1,t/.0015)*(
                     np.sin(2*np.pi*1680*t)+.35*np.sin(2*np.pi*2750*t))
                 levels = samples[:,:len(t)]@tick/(tick@tick)
-                assert levels[::2].min()>2200 and abs(levels[1::2]).max()<1400,out
+                assert levels[::2].min()>7100 and abs(levels[1::2]).max()<1400,out
                 words = " ".join(CELLS[n] for n in durations).split()*cycles
                 for word,slot in zip(words,samples,strict=True):
                     if word=="mi":

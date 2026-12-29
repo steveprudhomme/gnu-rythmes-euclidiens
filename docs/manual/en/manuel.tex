@@ -1,11 +1,11 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=25mm]{geometry}
-\usepackage{lmodern}
+\usepackage{lmodern,graphicx}
 \usepackage[hidelinks]{hyperref}
 \begin{document}
 \section*{Euclidean rhythms handbook}
-\textit{GNU Rythmes Euclidiens \quad 0.2.0}
+\textit{GNU Rythmes Euclidiens \quad 0.5.0}
 \section*{Play your first cycle}
 Open 01-E2-3 in the rythmes folder. Play rythme-4x.mp4. Count “one, two, three” four times.\par\medskip
 Clap on one and three. Keep your hand raised on two. Across the loop boundary, three and one give two consecutive hits.\par\medskip
@@ -24,8 +24,111 @@ One step is TA. Two steps are TA ka, three are TA ki ta and four are TA ka di mi
 A 1 marks a hit and a 0 marks a step without a hit. Grid 101 places two hits in three steps.\par\medskip
 Moving the starting point changes the numbered positions. The project preserves the catalogue’s rotations and names. The synthetic recitation helps you practise spacing.\par\medskip
 The table lists traditions, interpretations and sources for each entry. Each exercise isolates one rhythmic cell.\par\medskip
+\section*{Try the hand count with calypso}
+Open pattern 02 and select 60 BPM. At this speed you hear one click per second.\par\medskip
+\begin{enumerate}
+\item Open Gestes de la main.
+\item Face your right palm towards you, thumb on the left.
+\item Open the Konnakol + métronome WAV.
+\item Mark the first TA with your palm.
+\item On ka, touch your little finger with your thumb.
+\item Return to the palm on each of the next two TA syllables.
+\item Open MIDI + métronome to hear the difference between the rhythm and the pulse.
+\end{enumerate}
+\includegraphics[width=16mm]{../../../web/mains/1.png}
+\quad Right palm facing you. The dot on the little finger marks the second eighth note.\par
+Check one cycle: palm, little finger, palm, palm. Percussion sounds on 1, 3 and 4. The click falls on 1 and 3. In longer groups continue with the ring finger, then the middle finger. This exercise adapts the opening gestures of a four-count Carnatic laghu to eighth notes. Count one gesture per eighth note, including rests.\par\medskip
+\section*{Generate a pattern and its practice files}
+Work in the repository root with Python 3.11 or later, LilyPond 2.26 and FFmpeg with libx264 and AAC. Put ffprobe on PATH to run the checks. The voice samples are included.\par\medskip
+\begin{enumerate}
+\item Install the audio dependencies.
+\begin{verbatim}
+python -m pip install -r requirements.txt
+\end{verbatim}
+\item Generate the scores, MIDI, tracks and animations for pattern 02.
+\begin{verbatim}
+python scripts/generer.py --fiche 2
+\end{verbatim}
+\item Play rythme-clic.wav in rythmes/02-E3-4/60-bpm.
+\item To rebuild only the practice tracks and gestures for this pattern, run the practice generator.
+\begin{verbatim}
+python scripts/pratique.py --fiche 2
+\end{verbatim}
+\item Generate all 80 patterns by dropping the filter.
+\begin{verbatim}
+python scripts/generer.py
+\end{verbatim}
+\item Verify both sets of media.
+\begin{verbatim}
+python scripts/verifier.py
+\end{verbatim}
+\end{enumerate}
+Result: the pattern directory contains the 120 BPM version. The 60-bpm subdirectory contains the slow version. rythme-clic.mid has separate rhythm and click tracks. WAVs with a click cover two cycles for odd-length grids. The MP4 plays four cycles.\par\medskip
+\section*{Rebuild the ka syllable}
+This procedure replaces sources/voix/ka.wav. From the repository root, place the Piper ta\_IN-google-medium.onnx model and its ta\_IN-google-medium.onnx.json file in build/voix.\par\medskip
+\begin{enumerate}
+\item Install the voice engine.
+\begin{verbatim}
+python -m pip install onnxruntime
+\end{verbatim}
+\item Render the ka syllable.
+\begin{verbatim}
+python scripts/voix.py build/voix/ta_IN-google-medium.onnx --syllable ka
+\end{verbatim}
+\item Listen to sources/voix/ka.wav.
+\item Remix pattern 02 at both tempos.
+\begin{verbatim}
+python scripts/pratique.py --fiche 2
+\end{verbatim}
+\end{enumerate}
+Listen to the second eighth note of the calypso at 60 BPM. You should hear ka between the first TA and the next. If the model fails to load, check that the JSON filename includes the entire model filename followed by .json. To apply the voice to all 80 patterns, run scripts/pratique.py without a filter and then rebuild the film.\par\medskip
+\section*{Build the workbooks, posters and site}
+Start with the generated patterns, Node.js and LilyPond. The capsules and their sources are in video/film/histoire.json and video/film/references-histoire.json.\par\medskip
+\begin{enumerate}
+\item Install the layout dependencies.
+\begin{verbatim}
+python -m pip install reportlab pdfrw pymupdf
+\end{verbatim}
+\item Build both workbooks, both posters and the poster PNG.
+\begin{verbatim}
+python scripts/imprimes.py
+\end{verbatim}
+\item Rebuild the web catalogue, CSV and combined LilyPond score.
+\begin{verbatim}
+python scripts/site.py
+\end{verbatim}
+\item Start the local server.
+\begin{verbatim}
+python -m http.server 8000 --bind 127.0.0.1
+\end{verbatim}
+\item Open http://127.0.0.1:8000 in your browser.
+\end{enumerate}
+Result: page 2 of each workbook shows calypso with its historical capsule, linked reference and hand sequence. Page 3 covers the ti-galop. Switch versions on the shared web card 02 / 03 to compare files.\par\medskip
+\section*{Assemble the film and publish the manuals}
+On Windows, build the catalogue and workbooks before assembling the film. Install Georgia and Segoe UI. The edit uses the narration takes archived in video/film. Install pdfLaTeX with Latin Modern to build the manuals.\par\medskip
+\begin{enumerate}
+\item Assemble the continuous film.
+\begin{verbatim}
+python video/film/assembler.py
+\end{verbatim}
+\item Copy the MP4 into the player directory in PowerShell.
+\begin{verbatim}
+Copy-Item build/film/Atlas-rythmique-80.mp4 video/film/ -Force
+\end{verbatim}
+\item Generate the player and transcript.
+\begin{verbatim}
+python video/film/lecteur.py
+\end{verbatim}
+\item Open the local film player and select pattern 03.
+\item Generate the manuals from the DITA maps.
+\begin{verbatim}
+python scripts/manuel.py
+\end{verbatim}
+\end{enumerate}
+Result: in the film, the click accompanies the feet at 60 BPM and then the voice at 120 BPM. The active finger follows each eighth note. Open manuel.pdf in docs/manual/fr and docs/manual/en, then find the same tutorial in manuel.md.\par\medskip
 \section*{Troubleshoot playback}
 If your player cuts off the start on repeat, use the MP4. Its four cycles already play in sequence.\par\medskip
 If the MIDI plays a piano, assign a General MIDI drum kit to the track. Compare its attacks with rythme.wav.\par\medskip
-To rebuild pattern 01, install the tools listed in the README. Run python scripts/generer.py -{}-motif 1 from the root. Check the files in 01-E2-3 and its 60-bpm subfolder.\par\medskip
+To rebuild pattern 01, install the tools listed in the README. Run python scripts/generer.py --motif 1 from the root. Check the files in 01-E2-3 and its 60-bpm subfolder.\par\medskip
+If you hear percussion alone, open rythme-clic.wav. At 60 BPM, count one second between clicks. On an odd grid, let the WAV play both cycles before starting again.\par\medskip
 \end{document}

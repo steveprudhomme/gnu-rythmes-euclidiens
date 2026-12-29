@@ -4,4 +4,5 @@
 <p>Si le lecteur coupe le début à chaque reprise, utilise le MP4. Les quatre cycles y sont déjà enchaînés.</p>
 <p>Si le MIDI joue du piano, assigne la piste à une batterie General MIDI. Compare les attaques avec rythme.wav.</p>
 <p>Pour régénérer le motif 01, installe les outils indiqués dans le README et lance python scripts/generer.py --motif 1 depuis la racine. Vérifie les fichiers dans 01-E2-3 et son sous-dossier 60-bpm.</p>
+<p>Si tu entends seulement la percussion, ouvre rythme-clic.wav. À 60 BPM, compte une seconde entre deux clics. Pour une grille impaire, laisse jouer les deux tours du WAV avant de recommencer.</p>
 </body></topic>

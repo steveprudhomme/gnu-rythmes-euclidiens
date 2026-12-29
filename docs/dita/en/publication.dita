@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="publication" xml:lang="en"><title>Build the workbooks, posters and site</title><body>
+<p>Start with the generated patterns, Node.js and LilyPond. The capsules and their sources are in video/film/histoire.json and video/film/references-histoire.json.</p>
+<ol>
+<li><p>Install the layout dependencies.</p><codeblock>python -m pip install reportlab pdfrw pymupdf</codeblock></li>
+<li><p>Build both workbooks, both posters and the poster PNG.</p><codeblock>python scripts/imprimes.py</codeblock></li>
+<li><p>Rebuild the web catalogue, CSV and combined LilyPond score.</p><codeblock>python scripts/site.py</codeblock></li>
+<li><p>Start the local server.</p><codeblock>python -m http.server 8000 --bind 127.0.0.1</codeblock></li>
+<li><p>Open http://127.0.0.1:8000 in your browser.</p></li></ol>
+<p>Result: page 2 of each workbook shows calypso with its historical capsule, linked reference and hand sequence. Page 3 covers the ti-galop. Switch versions on the shared web card 02 / 03 to compare files.</p>
+</body></topic>

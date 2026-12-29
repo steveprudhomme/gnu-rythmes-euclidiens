@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="montage" xml:lang="en"><title>Assemble the film and publish the manuals</title><body>
+<p>On Windows, build the catalogue and workbooks before assembling the film. Install Georgia and Segoe UI. The edit uses the narration takes archived in video/film. Install pdfLaTeX with Latin Modern to build the manuals.</p>
+<ol>
+<li><p>Assemble the continuous film.</p><codeblock>python video/film/assembler.py</codeblock></li>
+<li><p>Copy the MP4 into the player directory in PowerShell.</p><codeblock>Copy-Item build/film/Atlas-rythmique-80.mp4 video/film/ -Force</codeblock></li>
+<li><p>Generate the player and transcript.</p><codeblock>python video/film/lecteur.py</codeblock></li>
+<li><p>Open the local film player and select pattern 03.</p></li>
+<li><p>Generate the manuals from the DITA maps.</p><codeblock>python scripts/manuel.py</codeblock></li></ol>
+<p>Result: in the film, the click accompanies the feet at 60 BPM and then the voice at 120 BPM. The active finger follows each eighth note. Open manuel.pdf in docs/manual/fr and docs/manual/en, then find the same tutorial in manuel.md.</p>
+</body></topic>

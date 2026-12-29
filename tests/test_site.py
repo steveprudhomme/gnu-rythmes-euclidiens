@@ -36,13 +36,13 @@ with sync_playwright() as p:
     page.goto(base)
     for tempo in ["60","120"]:
         page.locator('label:has(input[value="'+tempo+'"])').click()
-        for i in range(9):
+        for i in range(12):
             tile=page.locator("#files .file").nth(i)
             tile.locator("button").click()
             assert page.locator("dialog").is_visible()
             assert page.locator("#save").get_attribute("href")==tile.locator("a").get_attribute("href")
-            if i==1: page.locator("#viewer button").click()
-            if i in (5,6,7,8): 
+            if i in (1,9): page.locator("#viewer button").click()
+            if i in (5,6,7,8,10,11): 
                 page.wait_for_function("document.querySelector('#viewer audio,#viewer video').readyState>=1")
                 assert page.locator("#viewer audio,#viewer video").evaluate("(n)=>n.duration")>0
             if i in (2,3,4): assert page.locator("#viewer img").evaluate("(n)=>n.decode().then(()=>n.naturalWidth)")>0
@@ -98,7 +98,7 @@ with sync_playwright() as p:
     assert card.locator(".citation").filter(has_text="Mejor forma").count()==1
     assert card.locator(".citation").filter(has_text="Gangadhar").count()==0
     card.locator("summary",has_text="Fichiers").click()
-    assert card.locator(".file").count()==9
+    assert card.locator(".file").count()==12
     card.locator(".plays button").last.click()
     assert page.locator("#viewer audio").evaluate("(a)=>a.loop")
     page.locator("#loop").uncheck()
@@ -115,5 +115,5 @@ with sync_playwright() as p:
     page.locator("#mode-fiche").click()
     assert page.locator("#detail-view").is_visible()
     assert not errors,errors
-    print("80 fiches; 18 previews; 2 downloads; search, mobile and modals OK")
+    print("80 fiches; 24 previews; 2 downloads; search, mobile and modals OK")
     browser.close()

@@ -8,6 +8,8 @@ ROOT=Path(__file__).resolve().parents[2]
 DEST=ROOT/'video/film'
 WORK=ROOT/'build/film'
 sys.path.insert(0,str(ROOT/'video/pilote'))
+sys.path.insert(0,str(ROOT/'scripts'))
+from gestes import hand, positions, NAMES
 from monter import para, frame_base, label, emblem, font, sole, load_audio, stamp, DARK, PALE, GOLD, GREEN, MUTE, INK, LIGHT, pymupdf
 
 def fit(d,x,y,s,width,size=23,style='ui',color=INK):
@@ -54,7 +56,7 @@ def exercise(m,bpm):
     d=ImageDraw.Draw(im);d.rounded_rectangle((52,226,426,631),20,fill=DARK)
     score=sheet(m);im.paste(score,(475+(720-score.width)//2,255+(145-score.height)//2))
     label(d,480,445,'CROCHES DU CYCLE',17,'bold',GREEN)
-    label(d,480,568,f'{bpm} BPM   ·   4 tours',22,'bold',GREEN)
+    label(d,480,568,f'{bpm} BPM   ·   clic à la noire   ·   4 tours',22,'bold',GREEN)
     x=55
     for c,_ in m['rows'][0]['geo']['flags']:x+=emblem(im,c,x,662,23)+5
     fit(d,x+4,659,m['rows'][0]['geo']['text'],1150-x,20,'ui',MUTE)
@@ -74,6 +76,10 @@ def exercise(m,bpm):
             xx=480+round(k*718/n);end=480+round((k+1)*718/n)-2
             d.rounded_rectangle((xx,489,end,538),3,fill=GREEN if j==k else PALE)
             label(d,(xx+end)//2,514,words[k] if bpm==120 else str(k+1),min(20,int(610/n)),'bold',LIGHT if j==k else INK,'mm')
+        gesture=positions(g)[j]
+        icon=hand(gesture).resize((62,64),Image.Resampling.LANCZOS)
+        pic.paste(icon,(942,555),icon)
+        label(d,1014,575,NAMES[gesture],22,'bold',GREEN)
         yield pic
 
 def history_card(m):
@@ -137,7 +143,7 @@ def make():
             for bpm in (60,120):
                 path=WORK/f'{key}-{bpm}.mp4';clip(path,exercise(m,bpm),bpm//30)
                 timeline.extend([path]*4);frames=4*len(m['grid'])*(120//bpm)
-                a=load_audio(ROOT/m['tempo'][str(bpm)]['path']/('konnakol.wav' if bpm==120 else 'rythme.wav'))
+                a=load_audio(ROOT/m['tempo'][str(bpm)]['path']/('konnakol.wav' if bpm==120 else 'rythme-clic.wav'))
                 size=frames*6000
                 out.writeframes(np.tile(a,math.ceil(size/len(a)))[:size].tobytes());total+=frames
             chapters.append((key,name,start,total));print(key,total/4,flush=True)

@@ -122,7 +122,7 @@ def add_guide(atlas,timeline,subs,out,clip,cercle,sheet,slide,exercise):
                     label(ImageDraw.Draw(pic),(670 if phase=='quebec' else 53),661,f'{bpm} BPM   ·   '+('Percussion' if sound=='rythme' else 'Konnakol et métronome'),18,'bold',GREEN)
                 path=WORK/f'{key}-{bpm}.mp4';clip(path,pics,bpm//30)
                 timeline.extend([path]*tours)
-                phrase=load_audio(ROOT/m['tempo'][str(bpm)]['path']/(sound+'.wav'))
+                phrase=load_audio(ROOT/m['tempo'][str(bpm)]['path']/(('rythme-clic' if sound=='rythme' else sound)+'.wav'))
                 out.writeframes(np.tile(phrase[:frames*6000],tours).tobytes())
                 subs.append((total/4,(total+frames*tours)/4,'['+('Percussion' if sound=='rythme' else 'Konnakol et métronome')+f', {bpm} BPM]'))
                 total+=frames*tours

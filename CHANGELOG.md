@@ -1,5 +1,12 @@
 # Historique / Changelog
 
+## 0.5.0 — 2026-12-29
+
+- 80 capsules et références dans chaque cahier. Historical notes and sources in both workbooks.
+- Clic à la noire, gestes animés et schémas à 60 et 120 BPM. Quarter-note click and synchronized hands in the atlas and film.
+- Tutoriels bilingues pour régénérer les supports. Bilingual production tutorials.
+
+
 ## 0.4.0 - 2026-12-29
 
 Les 80 chapitres du film présentent un bref repère historique narré. Chaque fiche et la transcription identifient la source du contexte historique. / All 80 chapters include a short historical introduction, with references in the transcript and atlas entries.

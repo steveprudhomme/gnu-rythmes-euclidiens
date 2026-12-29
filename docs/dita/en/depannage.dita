@@ -4,4 +4,5 @@
 <p>If your player cuts off the start on repeat, use the MP4. Its four cycles already play in sequence.</p>
 <p>If the MIDI plays a piano, assign a General MIDI drum kit to the track. Compare its attacks with rythme.wav.</p>
 <p>To rebuild pattern 01, install the tools listed in the README. Run python scripts/generer.py --motif 1 from the root. Check the files in 01-E2-3 and its 60-bpm subfolder.</p>
+<p>If you hear percussion alone, open rythme-clic.wav. At 60 BPM, count one second between clicks. On an odd grid, let the WAV play both cycles before starting again.</p>
 </body></topic>

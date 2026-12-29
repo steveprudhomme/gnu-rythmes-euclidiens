@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="publication" xml:lang="fr-CA"><title>Produire les cahiers, les affiches et le site</title><body>
+<p>Utilise les motifs générés, Node.js et LilyPond. Les capsules et leurs références se trouvent dans video/film/histoire.json et video/film/references-histoire.json.</p>
+<ol>
+<li><p>Installe les outils de mise en page.</p><codeblock>python -m pip install reportlab pdfrw pymupdf</codeblock></li>
+<li><p>Produis les deux cahiers, les deux affiches et l’affiche PNG.</p><codeblock>python scripts/imprimes.py</codeblock></li>
+<li><p>Reconstruis le catalogue Web, le CSV et le fichier LilyPond complet.</p><codeblock>python scripts/site.py</codeblock></li>
+<li><p>Démarre le serveur local.</p><codeblock>python -m http.server 8000 --bind 127.0.0.1</codeblock></li>
+<li><p>Ouvre http://127.0.0.1:8000 dans ton navigateur.</p></li></ol>
+<p>Résultat : dans chaque cahier, la page 2 présente le calypso avec sa capsule, la référence historique cliquable et sa séquence de main. La page 3 présente le ti-galop. Sur la carte commune 02 / 03 du site, change de version pour comparer les fichiers.</p>
+</body></topic>

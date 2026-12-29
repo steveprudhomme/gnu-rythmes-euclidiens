@@ -1,4 +1,5 @@
 """Render the atlas from its named catalogue. Run from any directory."""
+from gestes import lily_legend, export_diagram, export_icons
 import argparse
 import csv
 import json
@@ -82,7 +83,7 @@ def score(out, grid, title, bpm, podo=None):
             drums.append(timbre+DUR[duration]+accent)
         notes, drums = " ".join(notes), " ".join(drums)
     music = f'''\\version "2.26.0"
-\\header {{ title = "{title}" tagline = ##f }}
+\\header {{ title = "{title}" {lily_legend(grid)} tagline = ##f }}
 \\paper {{ indent = 0 ragged-right = ##f line-width = 180\\mm }}
 \\score {{
   \\new RhythmicStaff {{ \\omit Staff.Clef \\time {meter} \\autoBeamOff {notes} \\bar "|." }}
@@ -135,10 +136,10 @@ def voice(word, bpm):
 
 def add_quarter_clicks(cycle, step, odd_length):
     # Two odd-length cycles bring the quarter-note pulse back to its phase.
-    mix = np.tile(cycle, 2) if odd_length else cycle
+    mix = np.tile(cycle, 2) if odd_length else cycle.copy()
     t = np.arange(round(RATE*0.035))/RATE
     envelope = np.minimum(1, t/0.0015)*np.exp(-155*t)
-    tick = 5300*envelope*(np.sin(2*np.pi*1680*t)+0.35*np.sin(2*np.pi*2750*t))/1.35
+    tick = 12500*envelope*(np.sin(2*np.pi*1680*t)+0.35*np.sin(2*np.pi*2750*t))/1.35
     tick[-48:] *= np.linspace(1,0,48)
     for start in range(0, len(mix), 2*step):
         mix[start:start+len(tick)] += tick
@@ -162,11 +163,16 @@ def tracks(out, grid, words, bpm, podo=None):
             else:
                 continue
             data[i*step:i*step+len(sound)] = sound
+        if name == "rythme":
+            pulse = add_quarter_clicks(data,step,len(grid)%2)
+            with wave.open(str(out/"rythme-clic.wav"),"wb") as wav:
+                wav.setparams((1,2,RATE,0,"NONE","none"))
+                wav.writeframes(np.clip(pulse,-32767,32767).astype("<i2").tobytes())
         if name == "konnakol":
             data = add_quarter_clicks(data,step,len(grid)%2)
         with wave.open(str(out/(name+".wav")),"wb") as wav:
             wav.setparams((1,2,RATE,0,"NONE","none"))
-            wav.writeframes(data.astype("<i2").tobytes())
+            wav.writeframes(np.clip(data,-32767,32767).astype("<i2").tobytes())
 
 def scene(grid,title,step=None,word=None):
     im = Image.new("RGB",(640,480),PAPER)
@@ -223,6 +229,7 @@ def render(item):
     podo=rows[0].get("podo")
     if podo:
         title="{:02}   {}   {}".format(number,podo["nom"],podo["mesure"])
+    export_diagram(out,grid)
     words=" ".join(CELLS[x] for x in spacing(grid)).split()
     image,svg=scene(grid,title)
     image.save(out/"graphique.png")
@@ -232,9 +239,9 @@ def render(item):
         dest.mkdir(exist_ok=True)
         score(dest,grid,title,bpm,podo)
         tracks(dest,grid,words,bpm,podo)
-        with scratch() as tmp:
-            for name in ("rythme","konnakol"):
-                video(dest,grid,title,words,name,tmp,bpm,podo)
+        from pratique import practice_midi, videos
+        practice_midi(dest/"rythme-clic.mid",grid,bpm,podo)
+        videos(dest,grid,title,words,bpm,podo)
     print(out.name,flush=True)
 
 def display_order(groups):
@@ -264,6 +271,7 @@ if __name__=="__main__":
     former_numbers = set(args.motif or [])
     if not (current_numbers | former_numbers) <= set(range(1,len(groups)+1)):
         parser.error("Motif absent du catalogue")
+    export_icons(ROOT)
     index(groups)
     selected = display_order(groups)
     if current_numbers or former_numbers:

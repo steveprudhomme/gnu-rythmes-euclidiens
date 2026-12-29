@@ -1,4 +1,8 @@
 """Build the two posters and two workbooks from the live catalogue."""
+from gestes import hand, sequence, NAMES
+from xml.sax.saxutils import escape
+from reportlab.platypus import Paragraph
+from reportlab.lib.styles import ParagraphStyle
 import io
 import json
 import math
@@ -119,6 +123,24 @@ process.stdout.write(JSON.stringify(atlas.map(row=>({
         row.update(info)
     return groups
 
+@lru_cache(None)
+def history_data():
+    folder=ROOT/'video/film'
+    return tuple(json.loads((folder/name).read_text(encoding='utf8')) for name in ('histoire.json','references-histoire.json'))
+
+def history_block(c,n,x,y,w):
+    entries,refs=history_data()
+    story=entries[f'{n:02}'];ref=refs[story['source']]
+    y=paragraph(c,x,y,'Repère historique',w,12,16,True,TEAL)
+    y=paragraph(c,x,y,story['texte'],w,11,15)-2
+    citation=''.join('<i>'+escape(t)+'</i>' if j%2 else escape(t) for j,t in enumerate(ref['apa'].split('*')))
+    style=ParagraphStyle('Source',fontName='Helvetica',fontSize=9.5,leading=12)
+    url=escape(ref['url'],{'"':'&quot;'})
+    source=Paragraph(citation+' <link href="'+url+'" color="#006357">'+url+'</link>',style)
+    _,height=source.wrap(w,160)
+    source.drawOn(c,x,y-height+8)
+    return y-height-12
+
 def book_body(c,rows,x,y,w,limit):
     blocks=[];sources={}
     for row in rows:
@@ -192,6 +214,13 @@ def card(c,item,obj,x,top,w,h,poster,chant):
         text(c,x,y,"Pieds   "+"   ".join(pod["pas"])+"      Appuis   "+", ".join(map(str,pod["accents"])),10.3,True,TEAL);y-=14
         y=paragraph(c,x,y,FOOT_KEY,w,8.5,11)-2
         y=paragraph(c,x,y,pod["notice"],w,9.5,12)-4
+    y=history_block(c,n,x,y-3,w)
+    y=paragraph(c,x,y,"Main droite · exercice adapté, une position par croche",w,11,14,True,TEAL)
+    for i,label in enumerate(NAMES):
+        xx=x+i*w/4
+        c.drawImage(ImageReader(hand(i)),xx,y-40,39,40,mask='auto')
+        text(c,xx+41,y-24,label,9)
+    y=paragraph(c,x,y-55,sequence(grid),w,10,14)-7
     book_body(c,rows,x,y,w,top-h+4)
 
 def generate(groups,objects,poster,chant):
@@ -202,7 +231,7 @@ def generate(groups,objects,poster,chant):
     c=Canvas(str(path),pagesize=(width,height),pageCompression=1,invariant=1)
     title="Compter les rythmes en konnakol" if chant else "Lire les rythmes de l’atlas"
     c.setTitle(title);c.setAuthor("GNU Rythmes Euclidiens")
-    per=80 if poster else 2
+    per=80 if poster else 1
     for first in range(0,len(groups),per):
         c.setFillColor(HexColor(PAPER));c.rect(0,0,width,height,fill=1,stroke=0)
         x=24 if poster else 30
@@ -217,12 +246,18 @@ def generate(groups,objects,poster,chant):
             if chant:
                 text(c,805,height-46,"1 pas   TA      ·      2 pas   TA ka      ·      3 pas   TA ki ta      ·      4 pas   TA ka di mi",16,True,TEAL)
                 text(c,805,height-78,"La barre oblique sépare les groupes de syllabes.",14)
+        if poster:
+            for i,nom in enumerate(NAMES):
+                xx=1340+101*i
+                c.drawImage(ImageReader(hand(i)),xx,height-86,37,40,mask='auto')
+                text(c,xx,height-102,nom,10)
+            text(c,1340,height-39,"Main droite · une position par croche, reprise à chaque TA",12,True,TEAL)
         for j,item in enumerate(groups[first:first+per]):
             if poster:
                 col,row=j%9,j//9;pitch=(width-48)/9;hp=(height-145)/9
                 card(c,item,objects[item[0]],x+col*pitch,height-110-row*hp,pitch-12,hp,True,chant)
             else:
-                card(c,item,objects[item[0]],x,height-87-j*342,width-60,338,False,chant)
+                card(c,item,objects[item[0]],x,height-87,width-60,671,False,chant)
         if poster:
             lx=x+8*pitch;ty=height-110-8*hp
             rule(c,lx,ty,pitch-12);text(c,lx,ty-23,"Jouer les pas québécois",15,True,TEAL)
@@ -230,7 +265,7 @@ def generate(groups,objects,poster,chant):
             paragraph(c,lx,ty-95,FOOT_KEY,pitch-18,11,15)
         else:
             rule(c,x,23,width-60);text(c,x,9,"Atlas rythmique  ·  Les numéros ouvrent les fiches de pratique.",8,False,MUTE)
-            text(c,width-66,9,f"{first//2+1} / {len(groups)//2}",8,True,TEAL)
+            text(c,width-66,9,f"{first+1} / {len(groups)}",8,True,TEAL)
         c.showPage()
     c.save()
     return path
@@ -243,15 +278,18 @@ if __name__=="__main__":
     for path in paths:
         poster=path.name.startswith("Affiche")
         with pymupdf.open(path) as pdf:
-            assert len(pdf)==(1 if poster else len(groups)//2)
+            assert len(pdf)==(1 if poster else len(groups))
             for i,page in enumerate(pdf):
-                expected=groups if poster else groups[2*i:2*i+2]
+                expected=groups if poster else groups[i:i+1]
                 links=[link.get("uri","") for link in page.get_links()]
                 assert [url for url in links if url.startswith(SITE)]==[SITE+f"?fiche={n}#motif" for n,_,_ in expected]
                 page_text=" ".join(page.get_text().split())
                 for _,_,(_,rows) in expected:
                     for row in rows:
                         assert row["Nom"] in page_text,(path,i,row["Nom"])
+                if not poster:
+                    hist,refs=history_data();story=hist[f"{expected[0][0]:02}"]
+                    assert "Repère historique" in page_text and refs[story["source"]]["url"] in links
                 if poster and "konnakol" in path.name:
                     page.get_pixmap(dpi=300).save(BUILD/"Atlas-rythmique-24x36-300ppp.png")
     for path in [*paths,BUILD/"Atlas-rythmique-24x36-300ppp.png"]:

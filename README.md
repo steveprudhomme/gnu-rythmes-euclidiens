@@ -8,11 +8,13 @@ La [vue affiche](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=af
 
 Les fiches suivent le classement du catalogue, de 01 à 80. L’[index](INDEX.md) donne le numéro actuel et son ancien numéro. Par exemple, le ti-galop porte le nº 03 (ancien nº 76). Les liens historiques et les chemins de téléchargement restent valides.
 
-Les deux affiches de 36 × 24 pouces et les deux cahiers de 40 pages suivent le même ordre. Pour les reconstruire, installe Node.js et les dépendances de mise en page avec `python -m pip install reportlab pdfrw pymupdf`, puis lance `python scripts/imprimes.py`. La commande actualise aussi l’affiche PNG à 300 ppp.
+Les deux affiches de 36 × 24 pouces et les deux cahiers de 80 pages suivent le même ordre. Pour les reconstruire, installe Node.js et les dépendances de mise en page avec `python -m pip install reportlab pdfrw pymupdf`, puis lance `python scripts/imprimes.py`. La commande actualise aussi l’affiche PNG à 300 ppp.
 
 Sur le site, les 80 versions numérotées se répartissent sur 79 grilles. Les versions 02 et 03 partagent la grille `1011`. Leur carte permet de choisir la version à écouter ou à télécharger. Les gestes et les accents des cinq pas québécois figurent sous **Informations supplémentaires**.
 
 La [visite filmée des 80 motifs](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/video/film/) réunit les percussions, le konnakol, la podorythmie animée et une narration en français québécois. Le lecteur permet de choisir un chapitre et de télécharger le film complet.
+
+Les [tutoriels de production](docs/manual/fr/manuel.md) expliquent comment refaire les pistes avec métronome, les gestes, les partitions, les cahiers, le site et le film. Chaque page des cahiers présente la capsule historique et sa référence.
 
 ## Joue ton premier rythme
 
@@ -24,7 +26,7 @@ La [visite filmée des 80 motifs](https://steveprudhomme.github.io/gnu-rythmes-e
 
 ## Explore les ressources
 
-Le [tableau CSV](documents/Catalogue-rythmes-euclidiens.csv) précise les variantes et les sources. Les [cahiers, affiches 24 × 36 pouces et atlas à 300 ppp](documents/) accompagnent les exercices. Le site propose neuf formats pour chaque motif, à 60 et à 120 BPM. Les noms qui partagent la même grille renvoient au même dossier.
+Le [tableau CSV](documents/Catalogue-rythmes-euclidiens.csv) précise les variantes et les sources. Les [cahiers, affiches 24 × 36 pouces et atlas à 300 ppp](documents/) accompagnent les exercices. Le site propose douze fichiers pour chaque motif, à 60 et à 120 BPM. Les noms qui partagent la même grille renvoient au même dossier.
 
 ## Reconstruis les fichiers
 

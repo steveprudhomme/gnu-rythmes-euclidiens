@@ -1,4 +1,5 @@
 """Publish the complete CSV and standalone LilyPond source in catalogue order."""
+from gestes import lily_legend
 import csv
 import json
 
@@ -46,7 +47,7 @@ def export_catalogue():
         title = json.dumps(f"{number:02} · {rows[0]['Nom']}", ensure_ascii=False)
         books.append(f'% {number:02} — {names}\n'
                      f'\\book {{\n  \\bookOutputSuffix "{number:02}"\n'
-                     f'  \\header {{ title = {title} }}\n'
+                     f'  \\header {{ title = {title} {lily_legend(grid)} }}\n'
                      f'  \\score {{{printed.rstrip()}\n}}\n')
     (DOC / "Rythmes-euclidiens.ly").write_text("\n".join(books), encoding="utf8")
 

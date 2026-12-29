@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="production" xml:lang="fr-CA"><title>Générer un motif et ses fichiers de pratique</title><body>
+<p>Depuis la racine du dépôt, utilise Python 3.11 ou plus récent, LilyPond 2.26 et FFmpeg avec libx264 et AAC. Ajoute ffprobe au PATH pour les contrôles. Les échantillons de voix sont fournis.</p>
+<ol>
+<li><p>Installe les dépendances audio.</p><codeblock>python -m pip install -r requirements.txt</codeblock></li>
+<li><p>Génère les partitions, le MIDI, les pistes et les animations du motif 02.</p><codeblock>python scripts/generer.py --fiche 2</codeblock></li>
+<li><p>Écoute rythme-clic.wav dans rythmes/02-E3-4/60-bpm.</p></li>
+<li><p>Pour refaire seulement les pistes et les gestes de ce motif, lance la génération de pratique.</p><codeblock>python scripts/pratique.py --fiche 2</codeblock></li>
+<li><p>Génère les 80 motifs en retirant le filtre.</p><codeblock>python scripts/generer.py</codeblock></li>
+<li><p>Vérifie les médias des deux tempos.</p><codeblock>python scripts/verifier.py</codeblock></li></ol>
+<p>Résultat : le dossier du motif contient la version à 120 BPM. Le sous-dossier 60-bpm contient la version lente. rythme-clic.mid sépare la percussion et le clic en deux pistes. Les WAV avec clic couvrent deux tours quand le nombre de croches est impair. Le MP4 fait quatre tours.</p>
+</body></topic>

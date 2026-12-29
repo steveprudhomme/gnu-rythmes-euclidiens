@@ -1,3 +1,4 @@
+const gestureNames=["Paume","Auriculaire","Annulaire","Majeur"];
 "use strict";
 const $ = id => document.getElementById(id);
 const paths = {
@@ -96,20 +97,22 @@ const defs=[
   ["Source LilyPond","partition.ly","text"],["Fichier MIDI","rythme.mid","midi"],["Partition","partition.png","image"],
   ["Graphique vectoriel","graphique.svg","image"],["Graphique matriciel","graphique.png","image"],
   ["Percussion","rythme.wav","audio"],["Konnakol + métronome","konnakol.wav","audio"],
-  ["Animation · percussion","rythme-4x.mp4","video"],["Animation · konnakol + métronome","konnakol-4x.mp4","video"]
+  ["Animation · percussion","rythme-4x.mp4","video"],["Animation · konnakol + métronome","konnakol-4x.mp4","video"],
+  ["MIDI + métronome","rythme-clic.mid","midi"],["Percussion + métronome","rythme-clic.wav","audio"],
+  ["Animation · percussion + métronome","rythme-clic-4x.mp4","video"]
 ];
 function resource([label,file,type],m=current,name=displayRow.name){
   const timed=m.tempo[bpm], shared=file.startsWith("graphique");
   const path=(shared?m.tempo[120].path:timed.path)+"/"+file;
-  return {label,path,type,text:file.endsWith(".ly")?timed.ly:undefined, midi:type==="midi"?timed:undefined,
+  return {label,path,type,motif:m,click:file.includes("-clic"),tempo:bpm,text:file.endsWith(".ly")?timed.ly:undefined, midi:type==="midi"?timed:undefined,
     download:"motif-"+String(m.id).padStart(2,"0")+"-"+(shared?"":bpm+"bpm-")+file,
     context:name+(shared?"":" · "+bpm+" BPM")};
 }
 function assetURL(r) {
-  if(location.protocol !== "file:" && /^documents\/.*\.(csv|ly)$/.test(r.path))return r.path+"?v=exports80";
-  if(location.protocol !== "file:" && /^documents\/(Affiche-|Cahier-|Atlas-)/.test(r.path))return r.path+"?v=imprimes80";
-  if(location.protocol !== "file:" && r.path.startsWith("rythmes/") && /\.(?:mp4|svg|png|ly|mid)$/.test(r.path)) return r.path+"?v=numeros2";
-  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=mi145";
+  if(location.protocol !== "file:" && /^documents\/.*\.(csv|ly)$/.test(r.path))return r.path+"?v=pratique1";
+  if(location.protocol !== "file:" && /^documents\/(Affiche-|Cahier-|Atlas-)/.test(r.path))return r.path+"?v=pratique1";
+  if(location.protocol !== "file:" && r.path.startsWith("rythmes/") && /\.(?:mp4|svg|png|ly|mid)$/.test(r.path)) return r.path+"?v=pratique1";
+  if(location.protocol !== "file:" && /\/konnakol(?:-4x)?\.(wav|mp4)$/.test(r.path)) return r.path+"?v=pratique1";
   return r.path;
 }
 function tile(r){
@@ -120,17 +123,38 @@ function tile(r){
   a.title="Télécharger "+r.label;a.setAttribute("aria-label",a.title);a.innerHTML=icon("download");card.append(open,a);return card;
 }
 function stopMidi(){if(synth){synth.close().catch(()=>{});synth=null;}}
-function midiPlayer(data){
+function midiPlayer(data,resource,update){
   const player=el("button","▶ Jouer le MIDI");player.className="btn";
   player.onclick=async()=>{
     if(synth){stopMidi();player.textContent="▶ Jouer le MIDI";return;}
     const ctx=new AudioContext();synth=ctx;await ctx.resume();if(synth!==ctx)return;
     player.textContent="■ Arrêter";const start=ctx.currentTime+0.04;
-    for(const t of data.hits){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=780;
-      gain.gain.setValueAtTime(0.45,start+t);gain.gain.exponentialRampToValueAtTime(.001,start+t+.09);
-      osc.connect(gain).connect(ctx.destination);osc.start(start+t);osc.stop(start+t+.1);}
-    setTimeout(()=>{if(synth===ctx){stopMidi();player.textContent="▶ Jouer le MIDI";}},1000*(data.duration+.12));
+    const cycles=resource.click && resource.motif.grid.length%2?2:1;
+    function tone(t,freq,amp){
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.frequency.value=freq;gain.gain.setValueAtTime(amp,start+t);
+      gain.gain.exponentialRampToValueAtTime(.001,start+t+.06);
+      osc.connect(gain).connect(ctx.destination);osc.start(start+t);osc.stop(start+t+.07);
+    }
+    for(let c=0;c<cycles;c++)for(const t of data.hits)tone(t+c*data.duration,780,.42);
+    if(resource.click)for(let j=0;j<resource.motif.grid.length*cycles;j+=2)tone(j*30/resource.tempo,1680,.27);
+    function follow(){if(synth===ctx){update(Math.max(0,ctx.currentTime-start));requestAnimationFrame(follow);}}
+    follow();
+    setTimeout(()=>{if(synth===ctx){stopMidi();player.textContent="▶ Jouer le MIDI";}},1000*(data.duration*cycles+.12));
   };return player;
+}
+
+function handKey(m){
+  const block=el("details");block.append(el("summary","Gestes de la main"));
+  const strip=el("div");
+  gestureNames.forEach((name,i)=>{
+    const img=el("img");img.src="web/mains/"+i+".png";img.alt=name;img.width=45;img.height=47;
+    strip.append(img,document.createTextNode(" "+name+" "));
+  });
+  block.append(strip,el("p","Main droite, paume face à toi. Marque TA avec la paume, puis compte les croches du groupe à partir de l’auriculaire. Repars à la paume au prochain TA. Exercice adapté du comptage carnatique."),
+    el("p",m.hand.map((j,i)=>(i && !j?" / ":"")+"PARM"[j]).join("")));
+  const a=el("a","Télécharger le schéma de ce motif");a.href=m.tempo[120].path+"/gestes.svg";a.download="motif-"+m.id+"-gestes.svg";block.append(a);
+  return block;
 }
 function clearViewer(){stopMidi();$("viewer").querySelectorAll("audio,video").forEach(m=>m.pause());$("viewer").replaceChildren();}
 function preview(r,play=false){
@@ -138,12 +162,24 @@ function preview(r,play=false){
   $("save").hidden=false;
   clearViewer();$("preview-title").textContent=r.label;$("preview-context").textContent=r.context||"Documents de l’atlas";
   const save=$("save");save.href=assetURL(r);save.download=r.download||r.path.split("/").pop();let media;
+  let panel,update=()=>{};
+  if(r.motif && ["audio","midi","video"].includes(r.type)){
+    panel=el("div");const img=el("img"),name=el("strong");
+    img.width=65;img.height=67;panel.append(img,name,handKey(r.motif));
+    let last=-1;update=t=>{const j=Math.floor(t*r.tempo/30)%r.motif.hand.length,i=r.motif.hand[j];if(i===last)return;last=i;
+      img.src="web/mains/"+i+".png";img.alt="Main droite";name.textContent=gestureNames[i];};update(0);
+  }
   if(r.type==="audio"||r.type==="video"){media=el(r.type);media.controls=true;media.loop=$("loop").checked;media.preload="metadata";media.src=assetURL(r);}
   else if(r.type==="image"){media=el("img");media.alt=r.label+" · "+(r.context||"Atlas");media.src=assetURL(r);}
   else if(r.type==="pdf"){media=el("iframe");media.title=r.label;media.src=assetURL(r);}
-  else if(r.type==="midi")media=midiPlayer(r.midi);
+  else if(r.type==="midi")media=midiPlayer(r.midi,r,update);
   else media=el("pre",r.text);
-  $("viewer").append(media);$("preview").showModal();if(play && media.play)media.play().catch(()=>{});
+  if(panel && (r.type==="audio"||r.type==="video")){
+    const sync=()=>update(media.currentTime);
+    media.addEventListener("seeked",sync);
+    media.addEventListener("play",()=>{function frame(){if(media.isConnected&&!media.paused){sync();requestAnimationFrame(frame);}}frame();});
+  }
+  $("viewer").append(media);if(panel)$("viewer").append(panel);$("preview").showModal();if(play && media.play)media.play().catch(()=>{});
 }
 function render(){
   const m=current,positions=hits(m);list();
@@ -152,7 +188,7 @@ function render(){
   $("diagram").innerHTML=art(m.grid);$("ratio").textContent=positions.length+" frappes sur "+m.grid.length+" pas";
   $("steps").replaceChildren(...[...m.grid].map(b=>{const i=el("i");if(b==="1")i.className="on";return i;}));
   $("hit-label").textContent="Pas à frapper · "+positions.join(", ");$("chant").textContent=m.chant;
-  $("versions").replaceChildren(variants(m,selectVersion));
+  $("versions").replaceChildren(variants(m,selectVersion),handKey(m));
   $("footwork").replaceChildren(...(byGrid.get(m.grid).some(v=>v.podo)?[supplement(m)]:[]));
   $("files").replaceChildren(...defs.map(d=>tile(resource(d))));
   fillReferences($("references"),m,"fiche");
@@ -255,7 +291,7 @@ function posterCard(m){
     const partition=el("img");partition.className="poster-score";partition.loading="lazy";partition.alt="Partition du motif "+m.id+" · frappes aux pas "+hits(m).join(", ");
     partition.src=assetURL({path:m.tempo[120].path+"/partition.png"});card.append(partition);
 
-    card.append(el("p",m.chant));
+    card.append(el("p",m.chant),handKey(m));
     const places=el("div");places.className="poster-names";
     for(const row of readings(m)){const line=el("div");line.append(el("b",row.name)," · ",regionLabel(row));places.append(line);}
     card.append(places);

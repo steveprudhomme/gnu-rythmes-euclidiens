@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="voix" xml:lang="fr-CA"><title>Refaire la syllabe ka</title><body>
+<p>Cette procédure remplace sources/voix/ka.wav. Depuis la racine du dépôt, place le modèle Piper ta_IN-google-medium.onnx et son fichier ta_IN-google-medium.onnx.json dans build/voix.</p>
+<ol>
+<li><p>Installe le moteur vocal.</p><codeblock>python -m pip install onnxruntime</codeblock></li>
+<li><p>Rends uniquement la syllabe ka.</p><codeblock>python scripts/voix.py build/voix/ta_IN-google-medium.onnx --syllable ka</codeblock></li>
+<li><p>Écoute sources/voix/ka.wav.</p></li>
+<li><p>Remixe le motif 02 aux deux tempos.</p><codeblock>python scripts/pratique.py --fiche 2</codeblock></li>
+</ol>
+<p>Écoute la deuxième croche du calypso à 60 BPM. Tu dois entendre ka entre le premier TA et le suivant. Si le modèle ne charge pas, vérifie que le fichier JSON porte le nom complet du modèle suivi de .json. Pour appliquer le timbre aux 80 motifs, relance scripts/pratique.py sans filtre, puis reconstruis le film.</p>
+</body></topic>
