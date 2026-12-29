@@ -86,6 +86,7 @@ def clip(path,images,rate,frames=None):
     if proc.wait():raise RuntimeError(path)
 
 def make():
+    from guide import add_guide
     WORK.mkdir(parents=True,exist_ok=True)
     subprocess.run(['node',str(DEST/'catalogue.cjs')],cwd=ROOT,check=True)
     atlas=json.loads((WORK/'catalogue.json').read_text(encoding='utf8'))
@@ -93,24 +94,18 @@ def make():
     if (DEST/'narration.zip').is_file():
         with ZipFile(DEST/'narration.zip') as z:
             for k in nar:
-                if not (WORK/(k+'.wav')).exists():z.extract(k+'.wav',WORK)
+                z.extract(k+'.wav',WORK)
     timeline=[];chapters=[];subs=[];total=0
     with wave.open(str(WORK/'piste.wav'),'wb') as out:
         out.setparams((1,2,24000,0,'NONE','none'))
+        total=add_guide(atlas,timeline,subs,out,clip,cercle,sheet,slide,exercise)
+        chapters.append(('Intro','Lire l’atlas rythmique',0,total))
         for m in atlas:
             key=f"{m['id']:02}"; name=m['rows'][0]['name'];start=total
             voice=load_audio(WORK/(key+'.wav'));frames=math.ceil(len(voice)/6000)+2
             still=slide(m)
-            if key=='01':still.save(DEST/'apercu.jpg',quality=90)
             path=WORK/(key+'-intro.mp4')
-            if key=='01':
-                poster=Image.open(ROOT/'documents/Atlas-rythmique-24x36-300ppp.png')
-                poster.thumbnail((1280,720),Image.Resampling.LANCZOS)
-                opening=Image.new('RGB',(1280,720),DARK)
-                opening.paste(poster,((1280-poster.width)//2,(720-poster.height)//2))
-                clip(path,[opening]*8+[still],4,frames)
-            else:
-                clip(path,[still],4,frames)
+            clip(path,[still],4,frames)
             timeline.append(path);out.writeframes(np.pad(voice,(0,frames*6000-len(voice))).tobytes())
             subs.append((start/4,(start+frames-1)/4,nar[key]));total+=frames
             for bpm in (60,120):
@@ -126,4 +121,3 @@ def make():
     (DEST/'fr_CA.vtt').write_text('WEBVTT\n\n'+''.join(f"{stamp(a).replace(',','.')} --> {stamp(b).replace(',','.')}\n{s}\n\n" for a,b,s in subs),encoding='utf8')
     subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(WORK/'liste.txt'),'-i',str(WORK/'piste.wav'),'-f','ffmetadata','-i',str(WORK/'meta.txt'),'-i',str(DEST/'fr_CA.vtt'),'-map','0:v','-map','1:a','-map','3:s','-map_chapters','2','-map_metadata','2','-c:v','copy','-c:a','aac','-b:a','96k','-c:s','mov_text','-metadata:s:s:0','language=fra','-movflags','+faststart',str(WORK/'Atlas-rythmique-80.mp4')],check=True)
 if __name__=='__main__':make()
-

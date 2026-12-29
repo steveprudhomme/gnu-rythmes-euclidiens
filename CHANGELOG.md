@@ -1,5 +1,9 @@
 # Historique / Changelog
 
+## 0.3.1 - 2026-12-29
+
+Le film s’ouvre sur une lecture guidée de l’affiche, du cercle et de la portée. Le calypso et le ti-galop illustrent le cycle, le konnakol, le tempo et les appuis. / A narrated introduction uses the same four eighth notes to teach the circle, staff, vocal syllables, tempo and footwork.
+
 ## 0.3.0 - 2026-12-29
 
 Publication du film continu des 80 motifs avec narration en français québécois, sous-titres et repères de montage. Les entrées historiques privilégient les bannières ou emblèmes d’époque. Les fiches, les affiches et les cahiers intègrent ces repères.

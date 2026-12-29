@@ -2,6 +2,12 @@
 
 Le montage réunit les 80 versions dans l’ordre du catalogue. Les cinq chapitres de podorythmie montrent les pieds du point de vue du musicien. Chaque présentation précède quatre cycles de percussion à 60 BPM et quatre cycles de konnakol à 120 BPM.
 
+## Ouverture guidée
+
+Le chapitre **Introduction · Lire l’atlas rythmique** précède le motif 01. Il part de l’affiche et suit la grille du calypso jusque dans la partition. Les démonstrations font entendre les frappes, les syllabes et le métronome, puis montrent les appuis du ti-galop québécois. Le scénario se trouve dans `guide.json`, les prises dans `guide-voix.zip` et le dessin des écrans dans `guide.py`. Les repères du premier chapitre utilisent la clé `Intro`. Les motifs gardent leurs numéros de 01 à 80.
+
+Pour le contexte du konnakol, voir Centre national des Arts. (s. d.). *South Indian Carnatic music with Autorickshaw*. Artsvivants. https://nac-cna.ca/en/artsalive/resource/autorickshaw/files
+
 ## Reconstruire sous Windows
 
 Depuis la racine du dépôt, installer Node.js, Python, NumPy, Pillow, PyMuPDF, ReportLab, pdfrw, LilyPond et FFmpeg avec libx264. Les polices utilisées sont Georgia et Segoe UI. Exécuter successivement les commandes suivantes.
