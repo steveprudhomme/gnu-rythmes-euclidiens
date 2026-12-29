@@ -12,6 +12,7 @@ P=Path(__file__).resolve().parent
 ROOT=P.parents[1]
 WORK=ROOT/'build/film'
 TITLES={
+    'bienvenue':('Bienvenue dans l’atlas rythmique','Les 80 motifs en mouvement'),
     'atlas':('À quoi sert un atlas rythmique ?','Écouter un motif, le reproduire et le comparer à un autre.'),
     'fiches':('Ce qu’on trouve sur une fiche','Le motif 02 associe une grille à plusieurs appellations.'),
     'euclide':('Pourquoi « euclidien » ?','Répartir les frappes aussi régulièrement que le nombre de places le permet.'),
@@ -29,6 +30,11 @@ def carte(phase,m,step,cercle,sheet,slide,exercise):
     title,sub=TITLES[phase]
     im=frame_base('MODE D’EMPLOI   /   ATLAS RYTHMIQUE',title,sub)
     d=ImageDraw.Draw(im)
+    if phase=='bienvenue':
+        with Image.open(ROOT/'documents/Atlas-rythmique-24x36-300ppp.png') as poster:
+            poster.thumbnail((1160,463),Image.Resampling.LANCZOS)
+            im.paste(poster,((im.width-poster.width)//2,225))
+        return im
     if phase=='atlas':
         with Image.open(ROOT/'documents/Atlas-rythmique-24x36-300ppp.png') as poster:
             poster.thumbnail((585,416),Image.Resampling.LANCZOS)
@@ -100,7 +106,7 @@ def add_guide(atlas,timeline,subs,out,clip,cercle,sheet,slide,exercise):
             archive.extract(wav.name,WORK)
             a=load_audio(wav);frames=math.ceil(len(a)/6000)+2
             still=carte(phase,m,None,cercle,sheet,slide,exercise)
-            if phase=='atlas':still.save(P/'apercu.jpg',quality=90)
+            if phase=='bienvenue':still.save(P/'apercu.jpg',quality=90)
             path=WORK/(key+'.mp4');clip(path,[still],4,frames);timeline.append(path)
             out.writeframes(np.pad(a,(0,frames*6000-len(a))).tobytes())
             sentences=re.split(r'(?<=[.!?])\s+',line)
