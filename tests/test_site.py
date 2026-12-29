@@ -56,14 +56,14 @@ with sync_playwright() as p:
     for query,flag in [("Macédoine du Nord","mk"),("Canada","ca"),("Ex-Yougoslavie","yu-socialiste"),
                        ("Cloche luba","cd"),("Afrique centrale","cg"),("Haute-Sangha","cf")]:
         page.locator("#search").fill(query)
-        image=page.locator(f".poster-card img[src='web/flags/{flag}.svg']").first
+        image=page.locator(f".poster-names img[src='web/flags/{flag}.svg']").first
         assert image.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
     page.locator("#search").fill("Québec")
-    assert page.locator(".poster-card img[src*=qc]").count()==5
+    assert page.locator(".poster-names img[src*=qc]").count()==5
     page.locator("#search").fill("Canada")
-    assert page.locator(".poster-card img[src='web/flags/gb-sct.svg']").count()==1
+    assert page.locator(".poster-names img[src='web/flags/gb-sct.svg']").count()==1
     page.locator("#search").fill("Kostursko Oro")
-    assert page.locator(".poster-card img[src='web/flags/gr.svg']").count()==1
+    assert page.locator(".poster-names img[src='web/flags/gr.svg']").count()==1
     page.locator("#search").fill("malfouf")
     card=page.locator(".poster-card")
     assert card.count()==1
