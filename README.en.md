@@ -12,6 +12,8 @@ The two 36 × 24 inch posters and two 40-page workbooks follow the same order. T
 
 The website groups the 80 numbered versions into 79 grids. Versions 02 and 03 share the `1011` grid. Choose a version on their shared card to listen or download. Open **Informations supplémentaires** for Québec footwork and accents.
 
+[Watch the complete film](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/video/film/). All 80 chapters include Québec French narration, a score, animated rhythmic exercises and regional or historical symbols.
+
 ## Play your first rhythm
 
 1. Open the [percussion video for pattern 01](rythmes/01-E2-3/rythme-4x.mp4).

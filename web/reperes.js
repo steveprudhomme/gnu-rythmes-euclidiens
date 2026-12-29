@@ -18,7 +18,21 @@ const countryFlags = {
 // Country symbols can denote a modern map reference, a historical state,
 // or the name of a dance. Keep that role visible beside the flags.
 const balkanFlags=[["bg","Bulgarie"],["mk","Macédoine du Nord"],["rs","Serbie"]];
+const emblemSources = {
+  "Grèce antique": ["University of Colorado Boulder. (s. d.). *Silver tetradrachm, Athens, 510–490 BCE*. Expressions of Identity.", "https://www.colorado.edu/project/expressionsofidentity/silver-tetradrachm-athens-510-490-bce"],
+  "Perse médiévale": ["Shahbazi, A. S. (1999). Flags i. Of Persia. Dans *Encyclopædia Iranica* (vol. 10, p. 12–27).", "https://www.iranicaonline.org/articles/flags-i/"]
+};
 const geographicRegions = {
+  "Grèce antique": {text:"Grèce antique · emblème monétaire d’Athènes", flags:[["athenes","Athènes antique · emblème monétaire"]]},
+  "Perse médiévale": {text:"Perse médiévale · exemple de bannière ghaznévide", flags:[["ghaznevides","Exemple ghaznévide · restitution schématique"]]},
+  "Corée": {text:"Corée · péninsule coréenne", flags:[["kp","Corée du Nord"],["kr","Corée du Sud"]]},
+  "Tradition arménienne": {text:"Tradition arménienne · Arménie actuelle", flags:[["am","Arménie"]]},
+  "Tradition pontique": {text:"Tradition pontique · côte de la mer Noire en Turquie actuelle", flags:[["tr","Turquie actuelle"]]},
+  "Amérique du Sud": {text:"Amérique du Sud · Chili, exemple régional pour la cueca", flags:[["cl","Chili"]]},
+  "Afrique de l’Ouest": {text:"Afrique de l’Ouest · Ghana, repère régional", flags:[["gh","Ghana"]]},
+  "Mirbāt, Oman": {text:"Mirbāt, Oman", flags:[["om","Oman"]]},
+  "Espagne, Andalousie": {text:"Andalousie, Espagne", flags:[["es-an","Andalousie"],["es","Espagne"]]},
+
   "Balkans": {text:"Balkans · exemples de pays de la région", flags:balkanFlags},
   "Balkans et Anatolie": {text:"Balkans et Anatolie · repères régionaux", flags:[...balkanFlags,["tr","Turquie"]]},
   "Tradition arabe": {text:"Tradition arabe · emblème panarabe historique", flags:[["revolte-arabe","Drapeau de la révolte arabe"]]},
@@ -29,7 +43,7 @@ const geographicRegions = {
   "Haute Sangha, tradition aka": {text:"Haute-Sangha · République centrafricaine, tradition aka", flags:[["cf","République centrafricaine"]]}
 };
 const geographicEntries = {
-  "Bembé": {text:"Afrique de l’Ouest et tradition afro-cubaine · famille de cloches à sept frappes, point de départ variable", flags:[["cu","Cuba"]]},
+  "Bembé": {text:"Afrique de l’Ouest et tradition afro-cubaine · famille de cloches à sept frappes, point de départ variable", flags:[["gh","Ghana · repère ouest-africain"],["cu","Cuba"]]},
   "Canadian Barn Dance": {text:"Écosse · Canada dans le nom de la danse", flags:[["gb-sct","Écosse"],["ca","Canada"]]},
   "Cloche luba": {text:"Congo · République démocratique du Congo", flags:[["cd","République démocratique du Congo"]]},
   "Motif aka à onze frappes": {text:"Afrique centrale · aire culturelle aka : Centrafrique et République du Congo", flags:[["cf","République centrafricaine"],["cg","République du Congo"]]},

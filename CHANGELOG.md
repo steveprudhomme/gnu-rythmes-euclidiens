@@ -1,5 +1,11 @@
 # Historique / Changelog
 
+## 0.3.0 - 2026-12-29
+
+Publication du film continu des 80 motifs avec narration en français québécois, sous-titres et repères de montage. Les entrées historiques privilégient les bannières ou emblèmes d’époque. Les fiches, les affiches et les cahiers intègrent ces repères.
+
+A single chaptered film covers all 80 catalogue versions. Historical entries use period banners or emblems throughout the atlas.
+
 ## 2026-12-29 · Correction de prononciation / Pronunciation fix
 
 Nouvelle prise tamoule de la syllabe ka. À 120 BPM, seule la durée de la voyelle est réduite. / New Tamil ka sample. At 120 BPM only the sustained vowel is shortened.

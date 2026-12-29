@@ -156,7 +156,7 @@ def still(key):
     label(d,300,601,"1    ·    3    ·    4",25,"bold",GOLD,"mm")
     x=592
     if key=="noms":
-        for i,(name,region,code) in enumerate([("Calypso","Trinité","tt"),("Chorée trochoïde","Grèce antique",None),("Cumbia","Colombie","co"),("Khalif-e-saghil","Perse médiévale",None),("Rumba · pas de danse","Cuba","cu")]):
+        for i,(name,region,code) in enumerate([("Calypso","Trinité","tt"),("Chorée trochoïde","Grèce antique · chouette d’Athènes","athenes"),("Cumbia","Colombie","co"),("Khalif-e-saghil","Perse médiévale · exemple ghaznévide","ghaznevides"),("Rumba · pas de danse","Cuba","cu")]):
             y=247+i*75
             if code:emblem(im,code,x,y+5,24)
             label(d,x+67,y,name,26,"bold");label(d,x+67,y+35,region,18,fill=MUTE)

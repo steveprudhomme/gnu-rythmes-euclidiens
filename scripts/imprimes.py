@@ -105,7 +105,7 @@ def readings():
     program=(ROOT/"web"/"reperes.js").read_text(encoding="utf8")+"""
 const atlas=JSON.parse(require('fs').readFileSync(0,'utf8'));
 process.stdout.write(JSON.stringify(atlas.map(row=>({
-  geo:geographicInfo(row),
+  geo:geographicInfo(row), emblem:emblemSources[row.region],
   ref:references.find(([key])=>row.source.includes(key)),
   videos:videos.filter(v=>row.name===v.name)
 }))));
@@ -123,6 +123,8 @@ def book_body(c,rows,x,y,w,limit):
     blocks=[];sources={}
     for row in rows:
         ref=row["ref"];sources[ref[3]]=ref[2]
+        if row.get("emblem"):
+            citation,url=row["emblem"];sources[url]=citation
         label=row["Nom"]+" · "+row["geo"]["text"]
         other=row["Autres noms ou graphies"]
         note=row.get("Interprétation","")

@@ -76,7 +76,8 @@ with sync_playwright() as p:
     assert all(page.locator(".poster-card").evaluate_all("(cards)=>cards.map(c=>c.querySelectorAll('.citation').length>0)"))
     assert page.locator(".poster-card .region img").first.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    for query,flag in [("Macédoine du Nord","mk"),("Canada","ca"),("Ex-Yougoslavie","yu-socialiste"),
+    assert page.evaluate("ATLAS.motifs.every(m=>m.rows.every(r=>geographicInfo(r).flags.length>0))")
+    for query,flag in [("Perse médiévale","ghaznevides"),("Grèce antique","athenes"),("Macédoine du Nord","mk"),("Canada","ca"),("Ex-Yougoslavie","yu-socialiste"),
                        ("Nubie","sd"),("Balkans","bg"),("Tradition arabe","revolte-arabe"),("Cloche luba","cd"),("Afrique centrale","cg"),("Haute-Sangha","cf")]:
         page.locator("#search").fill(query)
         image=page.locator(f".poster-names img[src='web/flags/{flag}.svg']").first

@@ -188,6 +188,11 @@ function fillReferences(container,m,view){
     const source=addSource(ref?ref[2]:row.reference,ref?ref[3]:row.source);
     const link=el("a",ref?ref[1]+" ("+ref[4]+")":row.reference);
     link.href="#"+source.id;line.append(" · ",link);
+    const emblemRef=emblemSources[row.region];
+    if(emblemRef){
+      const ref=addSource(...emblemRef);const a=el("a","Source de l’emblème");
+      a.href="#"+ref.id;line.append(" · ",a);
+    }
     for(const v of videos.filter(v=>v.name===row.name)){
       const video=addSource(v.ref,videoURL(v));const link=el("a","Source vidéo");
       link.href="#"+video.id;line.append(" · ",link);
