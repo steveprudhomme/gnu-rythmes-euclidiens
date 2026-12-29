@@ -6,3 +6,5 @@
 
 
 .hero p a{color:inherit;text-underline-offset:.18em}
+
+.versions{margin:.6rem 0}.versions label{display:grid;gap:.25rem;font-weight:600}.versions select{font:inherit;color:inherit;max-width:100%;padding:.35rem;background:#fff;border:1px solid #879b92;border-radius:.3rem}#footwork details{margin-top:1rem}.poster-card details>strong,#footwork details>strong{display:block;margin-top:.65rem}

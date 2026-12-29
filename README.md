@@ -10,6 +10,8 @@ Les fiches suivent le classement du catalogue, de 01 à 80. L’[index](INDEX.md
 
 Les deux affiches de 36 × 24 pouces et les deux cahiers de 40 pages suivent le même ordre. Pour les reconstruire, installe Node.js et les dépendances de mise en page avec `python -m pip install reportlab pdfrw pymupdf`, puis lance `python scripts/imprimes.py`. La commande actualise aussi l’affiche PNG à 300 ppp.
 
+Sur le site, les 80 versions numérotées se répartissent sur 79 grilles. Les versions 02 et 03 partagent la grille `1011`. Leur carte permet de choisir la version à écouter ou à télécharger. Les gestes et les accents des cinq pas québécois figurent sous **Informations supplémentaires**.
+
 ## Joue ton premier rythme
 
 1. Ouvre la [vidéo du motif 01 avec percussion](rythmes/01-E2-3/rythme-4x.mp4).

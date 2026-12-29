@@ -10,6 +10,8 @@ Cards are numbered 01–80 in catalogue order. The [index](INDEX.md) pairs each 
 
 The two 36 × 24 inch posters and two 40-page workbooks follow the same order. To rebuild them, install Node.js and the layout dependencies with `python -m pip install reportlab pdfrw pymupdf`, then run `python scripts/imprimes.py`. This also updates the 300 dpi poster PNG.
 
+The website groups the 80 numbered versions into 79 grids. Versions 02 and 03 share the `1011` grid. Choose a version on their shared card to listen or download. Open **Informations supplémentaires** for Québec footwork and accents.
+
 ## Play your first rhythm
 
 1. Open the [percussion video for pattern 01](rythmes/01-E2-3/rythme-4x.mp4).

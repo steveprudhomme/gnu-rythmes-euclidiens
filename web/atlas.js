@@ -18,6 +18,26 @@ function art(grid,hero=false) {
   return '<svg viewBox="0 0 200 200" role="img" aria-label="Grille '+grid+', dans le sens horaire">'+rings+'<circle cx="100" cy="100" r="78" fill="none" stroke="'+stroke+'" stroke-width="1.4"/><polygon fill="none" stroke="'+stroke+'" stroke-width="2" points="'+line+'"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(grid[i]==="1"?5.5:3.8)+'" fill="'+(grid[i]==="1"?stroke:bg)+'" stroke="'+stroke+'" stroke-width="1.5"/>').join("")+(hero?"":'<text x="100" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#244438">'+(grid.split("1").length-1)+" / "+grid.length+'</text>')+'</svg>';
 }
 const motifs=ATLAS.motifs;
+const byGrid=new Map();
+for(const m of motifs){
+  if(!byGrid.has(m.grid))byGrid.set(m.grid,[]);
+  byGrid.get(m.grid).push(m);
+}
+const numberOf=m=>String(m.id).padStart(2,"0");
+const gridNumbers=m=>byGrid.get(m.grid).map(numberOf).join(" / ");
+function readings(m){return byGrid.get(m.grid).flatMap(v=>v.rows);}
+function variants(m,onchange){
+  const block=el("div"),group=byGrid.get(m.grid);
+  if(group.length===1)return block;
+  const label=el("label","Version à lire et à écouter ");
+  const select=el("select");
+  for(const v of group){
+    const option=el("option",numberOf(v)+" · "+v.rows[0].name);
+    option.value=v.id;option.selected=v===m;select.append(option);
+  }
+  select.onchange=()=>onchange(group.find(v=>v.id===Number(select.value)));
+  label.append(select);block.className="versions";block.append(label);return block;
+}
 const params=new URLSearchParams(location.search);
 let current=motifs.find(m=>m.id===Number(params.get("fiche")))||motifs.find(m=>m.legacy===Number(params.get("motif")))||motifs[0];
 let bpm=params.get("bpm")==="120"?120:60;
@@ -33,6 +53,19 @@ function footwork(p){
   block.append(el("h4","Jeu des pieds · "+p.mesure),el("p",p.pas.map((g,i)=>(i+1)+". "+(labels[g]||"silence")+(p.accents.includes(i+1)?" (accent)":"")).join(" · ")),el("p",p.notice));
   return block;
 }
+function supplement(m){
+  const details=el("details");
+  details.append(el("summary","Informations supplémentaires"));
+  for(const v of byGrid.get(m.grid)){
+    if(v.podo){
+      details.append(el("strong",v.rows[0].name+" · Québec"),footwork(v.podo));
+    }
+  }
+  return details;
+}
+function selectVersion(m){
+  current=m;displayRow=m.rows[0];render();selectionURL();
+}
 function selectionURL(){
   const url=new URL(location.href);url.searchParams.delete("motif");url.searchParams.set("fiche",current.id);url.searchParams.set("bpm",bpm);
   if($("search").value) url.searchParams.set("q",$("search").value); else url.searchParams.delete("q");
@@ -41,13 +74,18 @@ function selectionURL(){
 }
 function list(){
   const search=normalize($("search").value.trim());
-  const filtered=motifs.filter(m=>normalize([String(m.id).padStart(2,"0"),"E("+hits(m).length+", "+m.grid.length+")",m.grid,...m.rows.flatMap(r=>[r.name,r.other,r.region,geographicInfo(r).text])].join(" ")).includes(search));
+  const matching=motifs.filter(m=>normalize([String(m.id).padStart(2,"0"),"E("+hits(m).length+", "+m.grid.length+")",m.grid,...m.rows.flatMap(r=>[r.name,r.other,r.region,geographicInfo(r).text])].join(" ")).includes(search));
+  const chosen=new Map();
+  for(const m of matching){
+    if(!chosen.has(m.grid)||m===current)chosen.set(m.grid,m);
+  }
+  const filtered=[...chosen.values()];
   $("count").textContent=filtered.length;$("matches").textContent=filtered.length+" motifs trouvés";$("list").replaceChildren();
   for(const m of filtered){
     const row=(search && m.rows.find(r=>normalize([r.name,r.other,r.region,geographicInfo(r).text].join(" ")).includes(search)))||m.rows[0];
-    const button=el("button");button.className="entry";button.setAttribute("aria-current",String(m===current));
-    const body=el("span");const place=el("em");place.append(regionLabel(row),m.podo?" · "+m.podo.mesure:" · E("+hits(m).length+", "+m.grid.length+")");body.append(el("strong",row.name),place);
-    button.append(el("small",String(m.id).padStart(2,"0")),body);
+    const button=el("button");button.className="entry";button.setAttribute("aria-current",String(m.grid===current.grid));
+    const body=el("span");const place=el("em");place.append(regionLabel(row),m.podo?" · "+m.podo.mesure:" · E("+hits(m).length+", "+m.grid.length+")");body.append(el("strong",byGrid.get(m.grid).length>1 && !search?byGrid.get(m.grid).map(v=>v.rows[0].name).join(" / "):row.name),place);
+    button.append(el("small",gridNumbers(m)),body);
     button.onclick=()=>{current=m;displayRow=row;render();selectionURL();if(matchMedia("(max-width:690px)").matches)$("motif").focus();};
     $("list").append(button);
   }
@@ -110,11 +148,12 @@ function preview(r,play=false){
 function render(){
   const m=current,positions=hits(m);list();
   $("ordinal").textContent="Motif "+String(m.id).padStart(2,"0");$("name").textContent=displayRow.name;
-  $("aliases").replaceChildren(...m.rows.filter((row,i,all)=>all.findIndex(other=>geographicInfo(other).text===geographicInfo(row).text)===i).map(regionLabel));
+  $("aliases").replaceChildren(...readings(m).filter((row,i,all)=>all.findIndex(other=>geographicInfo(other).text===geographicInfo(row).text)===i).map(regionLabel));
   $("diagram").innerHTML=art(m.grid);$("ratio").textContent=positions.length+" frappes sur "+m.grid.length+" pas";
   $("steps").replaceChildren(...[...m.grid].map(b=>{const i=el("i");if(b==="1")i.className="on";return i;}));
   $("hit-label").textContent="Pas à frapper · "+positions.join(", ");$("chant").textContent=m.chant;
-  $("footwork").replaceChildren(...(m.podo?[footwork(m.podo)]:[]));
+  $("versions").replaceChildren(variants(m,selectVersion));
+  $("footwork").replaceChildren(...(byGrid.get(m.grid).some(v=>v.podo)?[supplement(m)]:[]));
   $("files").replaceChildren(...defs.map(d=>tile(resource(d))));
   fillReferences($("references"),m,"fiche");
   showVideos($("video-detail"),m);
@@ -143,7 +182,7 @@ function fillReferences(container,m,view){
     if(!cited.has(url))cited.set(url,{citation,url,id:view+"-"+m.id+"-source-"+(cited.size+1)});
     return cited.get(url);
   }
-  for(const row of m.rows){
+  for(const row of readings(m)){
     const ref=references.find(([key])=>row.source.includes(key));
     const line=el("p");line.append(el("strong",row.name)," · ",regionLabel(row));
     const source=addSource(ref?ref[2]:row.reference,ref?ref[3]:row.source);
@@ -193,21 +232,32 @@ function showVideos(container,m){
   }
 }
 function drawPoster(filtered){
-  const cards=filtered.map(m=>{
+  const cards=filtered.map(m=>posterCard(m));
+  $("poster-grid").replaceChildren(...cards);
+  if(!cards.length)$("poster-grid").append(el("p","Aucun motif trouvé."));
+}
+function posterCard(m){
     const card=el("article");card.className="poster-card";const head=el("div");head.className="poster-head";
     const chart=el("div");chart.innerHTML=art(m.grid);const title=el("div");
-    title.append(el("small","Motif "+String(m.id).padStart(2,"0")),el("h3",m.rows[0].name));
+    title.append(el("small","Motif "+gridNumbers(m)),el("h3",m.rows[0].name));
     head.append(chart,title);card.append(head);
     const partition=el("img");partition.className="poster-score";partition.loading="lazy";partition.alt="Partition du motif "+m.id+" · frappes aux pas "+hits(m).join(", ");
     partition.src=assetURL({path:m.tempo[120].path+"/partition.png"});card.append(partition);
-    if(m.podo)card.append(footwork(m.podo));
+
     card.append(el("p",m.chant));
     const places=el("div");places.className="poster-names";
-    for(const row of m.rows){const line=el("div");line.append(el("b",row.name)," · ",regionLabel(row));places.append(line);}
+    for(const row of readings(m)){const line=el("div");line.append(el("b",row.name)," · ",regionLabel(row));places.append(line);}
     card.append(places);
     const listen=el("div");listen.className="plays";
     for(const [idx,title] of [[5,"Percussion"],[6,"Konnakol"]]){
       const b=el("button",title);b.onclick=()=>preview(resource(defs[idx],m,m.rows[0].name),true);listen.append(b);
+    }
+    if(byGrid.get(m.grid).length>1){
+      card.append(variants(m,v=>{
+        current=v;displayRow=v.rows[0];selectionURL();
+        const next=posterCard(v);card.replaceWith(next);next.querySelector("select").focus();
+        // Refresh the detail view when the reader leaves the poster.
+      }));
     }
     card.append(listen);
     const detail=el("details");detail.append(el("summary","Fichiers"));
@@ -217,18 +267,17 @@ function drawPoster(filtered){
     const sources=el("details");sources.append(el("summary","Noms, traditions et références"));
     const refs=el("div");fillReferences(refs,m,"affiche");sources.append(refs);
     card.append(detail,sources);
+    if(byGrid.get(m.grid).some(v=>v.podo))card.append(supplement(m));
     const example=el("div");showVideos(example,m);card.append(example);
     return card;
-  });
-  $("poster-grid").replaceChildren(...cards);
-  if(!cards.length)$("poster-grid").append(el("p","Aucun motif trouvé."));
 }
 function switchView(next,update=true){
   posterMode=next;
   $("detail-view").hidden=next;$("poster").hidden=!next;
   $("mode-affiche").setAttribute("aria-pressed",String(next));$("mode-fiche").setAttribute("aria-pressed",String(!next));
   document.querySelector(".skip").href=next?"#poster":"#motif";
-  list();if(update)selectionURL();
+  if(next)list();else render();
+  if(update)selectionURL();
 }
 $("mode-affiche").onclick=()=>switchView(true);
 $("mode-fiche").onclick=()=>switchView(false);

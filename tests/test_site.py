@@ -16,13 +16,21 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e: errors.append(str(e)))
     page.goto(base)
     page.wait_for_selector(".entry")
-    assert page.locator(".entry").count()==80
+    assert page.locator(".entry").count()==79
     order = page.locator(".entry small").all_text_contents()
-    assert order==[f"{n:02}" for n in range(1,81)]
+    assert order==["01","02 / 03",*[f"{n:02}" for n in range(4,81)]]
     for query,number in [("motif=76","03"),("fiche=3","03"),("motif=3","06"),("motif=56","61")]:
         page.goto(base+"?"+query+"&bpm=120")
         assert page.locator("#ordinal").text_content()=="Motif "+number, (query,page.locator("#ordinal").text_content())
         assert page.locator('input[value="120"]').is_checked()
+    page.goto(base+"?fiche=2")
+    assert page.locator("#versions select").input_value()=="2"
+    assert not page.locator("#footwork details").evaluate("(d)=>d.open")
+    page.locator("#versions select").select_option("3")
+    assert "fiche=3" in page.url
+    assert "76-E3-4/" in page.locator("#files a").first.get_attribute("href")
+    page.locator("#footwork summary").click()
+    assert "pointe droite" in page.locator("#footwork").inner_text()
     page.goto(base)
     for tempo in ["60","120"]:
         page.locator('label:has(input[value="'+tempo+'"])').click()
@@ -55,9 +63,16 @@ with sync_playwright() as p:
     assert page.locator("dialog").is_visible()
     page.locator("#close").click()
     page.locator("#mode-affiche").click()
-    assert page.locator(".poster-card").count()==80
+    assert page.locator(".poster-card").count()==79
     assert page.locator(".poster-head small").all_text_contents()==["Motif "+n for n in order]
     assert page.locator(".poster-names>div").count()==146
+    shared=page.locator(".poster-card").filter(has=page.locator(".poster-names",has_text="Ti-galop de reel"))
+    assert shared.count()==1 and "Calypso" in shared.locator(".poster-names").inner_text()
+    assert not shared.locator("details").filter(has_text="Informations supplémentaires").evaluate("(d)=>d.open")
+    shared.locator("select").select_option("3")
+    assert "76-E3-4/" in shared.locator(".poster-score").get_attribute("src")
+    shared.locator("select").select_option("2")
+    assert "02-E3-4/" in shared.locator(".poster-score").get_attribute("src")
     assert all(page.locator(".poster-card").evaluate_all("(cards)=>cards.map(c=>c.querySelectorAll('.citation').length>0)"))
     assert page.locator(".poster-card .region img").first.evaluate("(img)=>img.decode().then(()=>img.naturalWidth>0)")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
