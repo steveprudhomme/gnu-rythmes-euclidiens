@@ -18,7 +18,7 @@ Drapeaux / Flags: [flag-icons 7.3.2](https://github.com/lipis/flag-icons), [lice
 
 ## Podorythmie québécoise
 
-Les fiches 03 à 05, 10 et 11 prolongent le catalogue imprimé. Le Répertoire du patrimoine culturel du Québec décrit le pas de reel, les accompagnements en 6/8 et le pas de valse. Les fiches indiquent les placements proposés pour l’exercice. Le graphique donne les attaques, la partition précise le pied et la piste de percussion distingue les gestes par leur timbre. Le konnakol sert à compter les subdivisions. [Répertoire du patrimoine culturel du Québec](https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma)
+Les fiches 03 à 05, 10 et 11 figurent dans le catalogue, les affiches et les cahiers. Le Répertoire du patrimoine culturel du Québec décrit le pas de reel, les accompagnements en 6/8 et le pas de valse. Les fiches indiquent les placements proposés pour l’exercice. Le graphique donne les attaques, la partition précise le pied et la piste de percussion distingue les gestes par leur timbre. Le konnakol sert à compter les subdivisions. [Répertoire du patrimoine culturel du Québec](https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=83&methode=consulter&type=imma)
 
 The five Québec exercises distinguish the documented step families from suggested practice patterns. Each subdivision is an eighth note. The metronome counts quarter notes at both tempos, including in 6/8.
 
