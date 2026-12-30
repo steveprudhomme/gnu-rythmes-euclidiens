@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
 <topic id="doublage" xml:lang="en"><title>Dub the film and pilot in English</title><body>
-<p>From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. The examples use Piper for Windows and the Lessac medium English voice.</p><ol>
+<p>From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. Install Chatterbox Multilingual with its v3 model in a separate Python environment. The built-in voice reads consecutive sentences as one take.</p><ol>
 <li><p>Prepare the captions and English speech queue.</p><codeblock>python scripts/english_film.py prepare</codeblock></li>
-<li><p>Generate the takes using the paths to your Piper executable and voice model.</p><codeblock>python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en</codeblock></li>
+<li><p>Generate the takes in the Chatterbox environment. To use the CPU, replace cuda with cpu.</p><codeblock>python scripts/natural_voice.py --device cuda</codeblock></li>
 <li><p>Assemble the English feature.</p><codeblock>python scripts/english_film.py film</codeblock></li>
 <li><p>Assemble the English pilot.</p><codeblock>python scripts/english_film.py pilote</codeblock></li>
+<li><p>Align the pilot captions using faster-whisper.</p><codeblock>python scripts/align_english.py pilote</codeblock></li>
+<li><p>Align the feature captions.</p><codeblock>python scripts/align_english.py film</codeblock></li>
 <li><p>Rebuild both language editions of the players.</p><codeblock>python scripts/english_players.py</codeblock></li>
 </ol>
 <p>Open pattern 03 in the French film and choose English. The English player opens at the same point and offers English and French captions. If ffprobe is outside your PATH, pass its path with --ffprobe to the film builder.</p></body></topic>

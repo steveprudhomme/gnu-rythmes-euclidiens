@@ -478,10 +478,10 @@
 }
 }
 
-% 48 — Handshaking salea, Pattern aka in twelve steps
+% 48 — Venda handclapping, Pattern aka in twelve steps
 \book {
   \bookOutputSuffix "48"
-  \header { title = "48 · Handshaking salea" subtitle = "Hand: PAR / PA / PAR / PA / PA" subsubtitle = "Adapted exercise: P palm, A little finger, R ring finger, M middle finger" }
+  \header { title = "48 · Venda handclapping" subtitle = "Hand: PAR / PA / PAR / PA / PA" subsubtitle = "Adapted exercise: P palm, A little finger, R ring finger, M middle finger" }
   \score {
   \new RhythmicStaff { \omit Staff.Clef \time 12/8 \autoBeamOff c'4. c'4 c'4. c'4 c'4 \bar "|." }
   \layout { }
@@ -628,10 +628,10 @@
 }
 }
 
-% 63 — Ghanaian Hands Hit
+% 63 — Ghanaian handclapping
 \book {
   \bookOutputSuffix "63"
-  \header { title = "63 · Ghanaian Hands Hit" subtitle = "Hand: PA / PA / PA / PAR / PA / PA / PAR" subsubtitle = "Adapted exercise: P palm, A little finger, R ring finger, M middle finger" }
+  \header { title = "63 · Ghanaian handclapping" subtitle = "Hand: PA / PA / PA / PAR / PA / PA / PAR" subsubtitle = "Adapted exercise: P palm, A little finger, R ring finger, M middle finger" }
   \score {
   \new RhythmicStaff { \omit Staff.Clef \time 16/8 \autoBeamOff c'4 c'4 c'4 c'4. c'4 c'4 c'4. \bar "|." }
   \layout { }

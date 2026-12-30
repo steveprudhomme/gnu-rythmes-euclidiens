@@ -1,5 +1,11 @@
 # Historique / Changelog
 
+## 0.6.1 — 2026-12-30
+
+- Nouvelle narration anglaise par interventions complètes pour le pilote et les 80 motifs.
+- New English narration with continuous phrasing for the pilot and the 80-pattern film.
+
+
 ## 0.6.0 — 2026-12-30
 
 - Atlas, imprimés et animations de pratique en anglais. Le film et le pilote disposent d’un doublage anglais et de sous-titres dans les deux langues. Le changement de langue conserve la position de lecture.

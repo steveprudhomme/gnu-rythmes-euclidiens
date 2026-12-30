@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \begin{document}
 \section*{Euclidean rhythms handbook}
-\textit{GNU Rythmes Euclidiens \quad 0.6.0}
+\textit{GNU Rythmes Euclidiens \quad 0.6.1}
 \section*{Play your first cycle}
 Open 01-E2-3 in the rythmes folder. Play rythme-4x.mp4. Count “one, two, three” four times.\par\medskip
 Clap on one and three. Keep your hand raised on two. Across the loop boundary, three and one give two consecutive hits.\par\medskip
@@ -128,15 +128,15 @@ python scripts/manuel.py
 \end{enumerate}
 Result: in the film, the click accompanies the feet at 60 BPM and then the voice at 120 BPM. The active finger follows each eighth note. Open manuel.pdf in docs/manual/fr and docs/manual/en, then find the same tutorial in manuel.md.\par\medskip
 \section*{Dub the film and pilot in English}
-From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. The examples use Piper for Windows and the Lessac medium English voice.\par\medskip
+From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. Install Chatterbox Multilingual with its v3 model in a separate Python environment. The built-in voice reads consecutive sentences as one take.\par\medskip
 \begin{enumerate}
 \item Prepare the captions and English speech queue.
 \begin{verbatim}
 python scripts/english_film.py prepare
 \end{verbatim}
-\item Generate the takes using the paths to your Piper executable and voice model.
+\item Generate the takes in the Chatterbox environment. To use the CPU, replace cuda with cpu.
 \begin{verbatim}
-python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en
+python scripts/natural_voice.py --device cuda
 \end{verbatim}
 \item Assemble the English feature.
 \begin{verbatim}
@@ -145,6 +145,14 @@ python scripts/english_film.py film
 \item Assemble the English pilot.
 \begin{verbatim}
 python scripts/english_film.py pilote
+\end{verbatim}
+\item Align the pilot captions using faster-whisper.
+\begin{verbatim}
+python scripts/align_english.py pilote
+\end{verbatim}
+\item Align the feature captions.
+\begin{verbatim}
+python scripts/align_english.py film
 \end{verbatim}
 \item Rebuild both language editions of the players.
 \begin{verbatim}

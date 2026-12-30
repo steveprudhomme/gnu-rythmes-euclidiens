@@ -184,7 +184,7 @@ Result: in the film, the click accompanies the feet at 60 BPM and then the voice
 
 ## Dub the film and pilot in English
 
-From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. The examples use Piper for Windows and the Lessac medium English voice.
+From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. Install Chatterbox Multilingual with its v3 model in a separate Python environment. The built-in voice reads consecutive sentences as one take.
 
 1. Prepare the captions and English speech queue.
 
@@ -192,10 +192,10 @@ From the repository root, build the French films and keep their edit directories
    python scripts/english_film.py prepare
    ```
 
-2. Generate the takes using the paths to your Piper executable and voice model.
+2. Generate the takes in the Chatterbox environment. To use the CPU, replace cuda with cpu.
 
    ```text
-   python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en
+   python scripts/natural_voice.py --device cuda
    ```
 
 3. Assemble the English feature.
@@ -210,7 +210,19 @@ From the repository root, build the French films and keep their edit directories
    python scripts/english_film.py pilote
    ```
 
-5. Rebuild both language editions of the players.
+5. Align the pilot captions using faster-whisper.
+
+   ```text
+   python scripts/align_english.py pilote
+   ```
+
+6. Align the feature captions.
+
+   ```text
+   python scripts/align_english.py film
+   ```
+
+7. Rebuild both language editions of the players.
 
    ```text
    python scripts/english_players.py

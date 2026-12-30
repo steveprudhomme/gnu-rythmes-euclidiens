@@ -99,15 +99,19 @@ def render(kind):
         else:isvoice=not Path(name).stem.endswith(('-60','-120'))
         if isvoice:audio[tot*24000//fps:end*24000//fps]=0
         tot=end
-    voices=ROOT/'build/tts-en';indices={line:i for i,line in enumerate(read(voices/'lines.json'))}
-    for (a,b),line in cues(dest/'en_CA.vtt'):
-        if line.startswith('['):continue
-        voice=wave24(voices/f'{indices[line]:03}.wav')
-        onset=np.flatnonzero(abs(voice.astype(float))>90)
+    from natural_voice import groups, filename
+    voices=ROOT/'build/natural-en'
+    for a,b,line in groups(kind):
+        voice=wave24(voices/filename(line)).astype(float)
+        onset=np.flatnonzero(np.abs(voice)>90)
         if not len(onset):raise ValueError(line)
-        voice=voice[max(0,onset[0]-300):onset[-1]+720];limit=round((b-a)*24000)
+        voice=voice[max(0,onset[0]-360):onset[-1]+960]
+        active=voice[np.abs(voice)>350]
+        gain=min(4000/np.sqrt(np.mean(active**2)),28500/np.max(np.abs(voice)))
+        voice=np.rint(voice*gain).astype('<i2')
+        limit=round((b-a)*24000)
         if len(voice)>limit:
-            speed=len(voice)/limit*1.012
+            speed=len(voice)/limit*1.014
             raw=subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar','24000','-ac','1','-i','pipe:0','-af',f'atempo={speed}','-f','s16le','pipe:1'],input=voice.tobytes(),stdout=subprocess.PIPE,check=True).stdout
             voice=np.frombuffer(raw,'<i2')[:limit]
         start=round(a*24000);audio[start:start+len(voice)]=voice

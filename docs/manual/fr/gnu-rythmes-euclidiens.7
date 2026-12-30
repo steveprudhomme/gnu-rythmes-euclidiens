@@ -166,16 +166,16 @@ python scripts/manuel.py
 Résultat : dans le film, le clic accompagne les pieds à 60 BPM, puis la voix à 120 BPM. Le doigt actif suit chaque croche. Dans docs/manual/fr et docs/manual/en, ouvre manuel.pdf puis retrouve le même tutoriel dans manuel.md.
 .SH "Doubler le film et le pilote en anglais"
 .PP
-Depuis la racine du dépôt, prépare les films français et conserve leurs dossiers de montage dans build/film et build/pilote. Installe Beautiful Soup 4 et les outils de production du chapitre précédent. Les exemples utilisent Piper pour Windows et le modèle vocal anglais Lessac medium.
+Depuis la racine du dépôt, prépare les films français et conserve leurs dossiers de montage dans build/film et build/pilote. Installe Beautiful Soup 4 et les outils de production du chapitre précédent. Installe Chatterbox Multilingual avec le modèle v3 dans un environnement Python dédié. Le moteur utilise sa voix intégrée et récite ensemble les phrases d’une même intervention.
 .IP "1." 4
 Prépare les sous-titres et la liste des répliques anglaises.
 .nf
 python scripts/english_film.py prepare
 .fi
 .IP "2." 4
-Génère les prises avec les chemins de ton exécutable Piper et de ton modèle.
+Dans l’environnement Chatterbox, génère les prises. Pour utiliser le processeur, remplace cuda par cpu.
 .nf
-python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en
+python scripts/natural_voice.py --device cuda
 .fi
 .IP "3." 4
 Assemble le film anglais.
@@ -188,6 +188,16 @@ Assemble le pilote anglais.
 python scripts/english_film.py pilote
 .fi
 .IP "5." 4
+Recalibre les sous-titres du pilote avec faster-whisper.
+.nf
+python scripts/align_english.py pilote
+.fi
+.IP "6." 4
+Recalibre les sous-titres du film.
+.nf
+python scripts/align_english.py film
+.fi
+.IP "7." 4
 Reconstruis les lecteurs dans les deux langues.
 .nf
 python scripts/english_players.py

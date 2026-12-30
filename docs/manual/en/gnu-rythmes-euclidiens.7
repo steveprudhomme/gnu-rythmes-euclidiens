@@ -166,16 +166,16 @@ python scripts/manuel.py
 Result: in the film, the click accompanies the feet at 60 BPM and then the voice at 120 BPM. The active finger follows each eighth note. Open manuel.pdf in docs/manual/fr and docs/manual/en, then find the same tutorial in manuel.md.
 .SH "Dub the film and pilot in English"
 .PP
-From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. The examples use Piper for Windows and the Lessac medium English voice.
+From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. Install Chatterbox Multilingual with its v3 model in a separate Python environment. The built-in voice reads consecutive sentences as one take.
 .IP "1." 4
 Prepare the captions and English speech queue.
 .nf
 python scripts/english_film.py prepare
 .fi
 .IP "2." 4
-Generate the takes using the paths to your Piper executable and voice model.
+Generate the takes in the Chatterbox environment. To use the CPU, replace cuda with cpu.
 .nf
-python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en
+python scripts/natural_voice.py --device cuda
 .fi
 .IP "3." 4
 Assemble the English feature.
@@ -188,6 +188,16 @@ Assemble the English pilot.
 python scripts/english_film.py pilote
 .fi
 .IP "5." 4
+Align the pilot captions using faster-whisper.
+.nf
+python scripts/align_english.py pilote
+.fi
+.IP "6." 4
+Align the feature captions.
+.nf
+python scripts/align_english.py film
+.fi
+.IP "7." 4
 Rebuild both language editions of the players.
 .nf
 python scripts/english_players.py

@@ -16,6 +16,8 @@ La [visite filmée des 80 motifs](https://steveprudhomme.github.io/gnu-rythmes-e
 
 Les [tutoriels de production](docs/manual/fr/manuel.md) expliquent comment refaire les pistes avec métronome, les gestes, les partitions, les cahiers, le site et le film. Chaque page des cahiers présente la capsule historique et sa référence.
 
+[Écouter un extrait de 19 secondes de la narration anglaise](video/pilote/English-narration-preview.mp3).
+
 ## Joue ton premier rythme
 
 1. Ouvre la [vidéo du motif 01 avec percussion](rythmes/01-E2-3/rythme-4x.mp4).

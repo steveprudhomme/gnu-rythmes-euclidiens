@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \begin{document}
 \section*{Manuel des rythmes euclidiens}
-\textit{GNU Rythmes Euclidiens \quad 0.6.0}
+\textit{GNU Rythmes Euclidiens \quad 0.6.1}
 \section*{Jouer son premier cycle}
 Ouvre le dossier 01-E2-3 dans rythmes. Lance rythme-4x.mp4. Compte « un, deux, trois » quatre fois.\par\medskip
 Frappe sur un et trois. Garde la main en l’air sur deux. À la jonction des cycles, trois et un donnent deux frappes de suite.\par\medskip
@@ -128,15 +128,15 @@ python scripts/manuel.py
 \end{enumerate}
 Résultat : dans le film, le clic accompagne les pieds à 60 BPM, puis la voix à 120 BPM. Le doigt actif suit chaque croche. Dans docs/manual/fr et docs/manual/en, ouvre manuel.pdf puis retrouve le même tutoriel dans manuel.md.\par\medskip
 \section*{Doubler le film et le pilote en anglais}
-Depuis la racine du dépôt, prépare les films français et conserve leurs dossiers de montage dans build/film et build/pilote. Installe Beautiful Soup 4 et les outils de production du chapitre précédent. Les exemples utilisent Piper pour Windows et le modèle vocal anglais Lessac medium.\par\medskip
+Depuis la racine du dépôt, prépare les films français et conserve leurs dossiers de montage dans build/film et build/pilote. Installe Beautiful Soup 4 et les outils de production du chapitre précédent. Installe Chatterbox Multilingual avec le modèle v3 dans un environnement Python dédié. Le moteur utilise sa voix intégrée et récite ensemble les phrases d’une même intervention.\par\medskip
 \begin{enumerate}
 \item Prépare les sous-titres et la liste des répliques anglaises.
 \begin{verbatim}
 python scripts/english_film.py prepare
 \end{verbatim}
-\item Génère les prises avec les chemins de ton exécutable Piper et de ton modèle.
+\item Dans l’environnement Chatterbox, génère les prises. Pour utiliser le processeur, remplace cuda par cpu.
 \begin{verbatim}
-python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en
+python scripts/natural_voice.py --device cuda
 \end{verbatim}
 \item Assemble le film anglais.
 \begin{verbatim}
@@ -145,6 +145,14 @@ python scripts/english_film.py film
 \item Assemble le pilote anglais.
 \begin{verbatim}
 python scripts/english_film.py pilote
+\end{verbatim}
+\item Recalibre les sous-titres du pilote avec faster-whisper.
+\begin{verbatim}
+python scripts/align_english.py pilote
+\end{verbatim}
+\item Recalibre les sous-titres du film.
+\begin{verbatim}
+python scripts/align_english.py film
 \end{verbatim}
 \item Reconstruis les lecteurs dans les deux langues.
 \begin{verbatim}

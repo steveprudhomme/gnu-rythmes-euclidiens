@@ -9,8 +9,13 @@ def seconds(stamp):
     return int(h)*3600+int(m)*60+float(s)
 def groups(project):
     chunks=[]
-    for block in (ROOT/'video'/project/'en_CA.vtt').read_text(encoding='utf-8-sig').strip().split('\n\n')[1:]:
-        timing,line=block.split('\n',1)
+    folder=ROOT/'video'/project
+    french='fr_CA.vtt' if project=='film' else 'Pilote-02-03.fr_CA.vtt'
+    original=(folder/french).read_text(encoding='utf-8-sig').strip().split('\n\n')[1:]
+    english=(folder/'en_CA.vtt').read_text(encoding='utf-8-sig').strip().split('\n\n')[1:]
+    for source,block in zip(original,english,strict=True):
+        timing=source.split('\n',1)[0]
+        line=block.split('\n',1)[1]
         start,end=map(seconds,timing.split(' --> '))
         if line.startswith('['):continue
         if chunks and abs(start-chunks[-1][1])<0.002:
@@ -32,7 +37,7 @@ def generate(args):
     for project in ('pilote','film'):
         for i,(start,end,text) in enumerate(groups(project)):
             out=directory/filename(text)
-            if out.exists():continue
+            if out.exists() or (args.match and args.match.lower() not in text.lower()):continue
             torch.manual_seed(4070+i)
             audio=model.generate(text,language_id='en',exaggeration=.42,cfg_weight=.45,temperature=.72).detach().cpu().numpy().reshape(-1)
             if not np.isfinite(audio).all() or len(audio)<2400:raise RuntimeError(text)
@@ -43,4 +48,5 @@ def generate(args):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--device',default='cuda')
+    parser.add_argument('--match',help='Render only passages containing this text')
     generate(parser.parse_args())

@@ -16,6 +16,8 @@ The website groups the 80 numbered versions into 79 grids. Versions 02 and 03 sh
 
 The [production tutorials](docs/manual/en/manuel.md) cover the practice tracks, hand gestures, scores, workbooks, website and film. Each workbook page includes the historical note and its source.
 
+[Listen to a 19-second English narration sample](video/pilote/English-narration-preview.mp3).
+
 ## Play your first rhythm
 
 1. Open the [percussion video for pattern 01](rythmes/01-E2-3/rythme-4x.mp4).

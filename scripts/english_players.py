@@ -31,7 +31,7 @@ def publish(kind):
         v=d.video
         for t in v.select('track'):t.decompose()
         for code,file,label in [('fr-CA','Pilote-02-03.fr_CA.vtt' if pilot else 'fr_CA.vtt','Français (Québec)'),('en-CA','en_CA.vtt','English')]:
-            t=d.new_tag('track',kind='captions',src=file,srclang=code,label=label);v.append(t)
+            t=d.new_tag('track',kind='captions',src=file+('?v=voice2' if code=='en-CA' else ''),srclang=code,label=label);v.append(t)
         a=d.new_tag('a',href='index.html' if english else 'index.en.html',hreflang='fr-CA' if english else 'en-CA')
         a['data-language-control']='';a.string='Français' if english else 'English';d.main.find('a').insert_after(a);a.insert_before(' · ')
         if english:
@@ -42,11 +42,11 @@ def publish(kind):
             d.title.string=title+' · Rhythm Atlas';d.h1.string=title
             d.main.find('a')['href']='../../index.en.html';d.main.find('a').string='← Rhythm Atlas'
             d.main.find('p').string=('Patterns 02 and 03. Listen to the four eighth notes, then try the Québec ti-galop de reel with your feet.' if pilot else 'A narrated tour of all 80 patterns. Start with the circle, the score and the syllables. Each chapter gives a brief history, followed by percussion at 60 BPM and konnakol at 120 BPM. In the five Québec examples, watch where each foot lands.')
-            v.source['src']=enname;v['poster']='preview.en.jpg';v['aria-label']='English narrated pilot' if pilot else 'English narrated rhythm atlas'
-            d.footer.string='English narration synthesized with Piper (Lessac). Percussion, scores and konnakol from the Rhythm Atlas.'
+            v.source['src']=enname+'?v=voice2';v['poster']='preview.en.jpg';v['aria-label']='English narrated pilot' if pilot else 'English narrated rhythm atlas'
+            d.footer.string='English narration synthesized with Chatterbox. Percussion, scores and konnakol from the Rhythm Atlas.'
             for a in d.find_all('a',href=True):
                 href=a['href']
-                if frname in href:a['href']=enname;a.string='Download video (MP4)'
+                if frname in href:a['href']=enname+'?v=voice2';a.string='Download video (MP4)'
                 elif href.endswith(('.srt','.vtt')):a['href']='en_CA.srt' if pilot else 'en_CA.vtt';a.string='Download English captions'
                 elif href==chapters:a['href']='chapters.en.tsv';a.string='Download chapter times (TSV)'
                 elif href.startswith('../../?'):a['href']=href.replace('../../?','../../index.en.html?')
