@@ -35,7 +35,7 @@ def practice_midi(path,grid,bpm,pod):
     meta=b'\x00\xff\x51\x03'+(60000000//bpm).to_bytes(3,'big')+b'\x00\xff\x58\x04'+bytes([int(meter[0]),int(meter[1]).bit_length()-1,24,8])+b'\x00\xff\x2f\x00'
     path.write_bytes(b'MThd'+struct.pack('>IHHH',6,1,3,div)+b'MTrk'+struct.pack('>I',len(meta))+meta+drum_track('Percussion',rhythm,end)+drum_track('Metronome',clicks,end))
 
-def videos(out,grid,title,words,bpm,pod):
+def videos(out,grid,title,words,bpm,pod,audio_dir=None,english=False):
     from generer import scratch,run
     gestures=positions(grid)
     with scratch() as work:
@@ -43,15 +43,17 @@ def videos(out,grid,title,words,bpm,pod):
             for j,which in enumerate(gestures):
                 word=words[j] if kind=='konnakol' else None
                 if pod and not word:word={'D':'Pied droit','G':'Pied gauche','Dp':'Pointe droite','Dt':'Talon droit'}.get(pod['pas'][j],'Silence')
-                im,_=scene(grid,title,j,word)
+                if english and pod and kind=="rythme":
+                    word={"D":"Right foot","G":"Left foot","Dp":"Right toe","Dt":"Right heel"}.get(pod["pas"][j],"Rest")
+                im,_=scene(grid,title,j,word,english=english)
                 icon=hand(which)
                 im.paste(icon,(5,282),icon)
-                ImageDraw.Draw(im).text((58,408),NAMES[which],fill='#254e46',font=ImageFont.load_default(size=17),anchor='mm')
+                ImageDraw.Draw(im).text((58,408),(("Palm","Little finger","Ring finger","Middle finger") if english else NAMES)[which],fill='#254e46',font=ImageFont.load_default(size=17),anchor='mm')
                 im.save(work/f'pas-{j:02}.png')
             cycle=work/'cycle.mp4'
             run('ffmpeg','-v','error','-y','-framerate',str(bpm//30),'-i',str(work/'pas-%02d.png'),'-frames:v',str(len(grid)*720//bpm),'-vf','fps=24','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p',str(cycle))
             for base in (('rythme','rythme-clic') if kind=='rythme' else ('konnakol',)):
-                run('ffmpeg','-v','error','-y','-stream_loop','3','-i',str(cycle),'-stream_loop','3','-i',str(out/(base+'.wav')),'-map','0:v','-map','1:a','-t',str(len(grid)*120/bpm),'-c:v','copy','-c:a','aac','-b:a','80k','-movflags','+faststart',str(out/(base+'-4x.mp4')))
+                run('ffmpeg','-v','error','-y','-stream_loop','3','-i',str(cycle),'-stream_loop','3','-i',str((audio_dir or out)/(base+'.wav')),'-map','0:v','-map','1:a','-t',str(len(grid)*120/bpm),'-c:v','copy','-c:a','aac','-b:a','80k','-movflags','+faststart',str(out/(base+'-4x.mp4')))
 
 def build(item):
     num,legacy,(grid,rows)=item

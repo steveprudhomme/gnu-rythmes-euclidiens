@@ -174,10 +174,10 @@ def tracks(out, grid, words, bpm, podo=None):
             wav.setparams((1,2,RATE,0,"NONE","none"))
             wav.writeframes(np.clip(data,-32767,32767).astype("<i2").tobytes())
 
-def scene(grid,title,step=None,word=None):
+def scene(grid,title,step=None,word=None,english=False):
     im = Image.new("RGB",(640,480),PAPER)
     draw = ImageDraw.Draw(im)
-    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"><title>{escape(title)}</title><desc>{grid} ; 1 = frappe.</desc><rect width="640" height="480" fill="{PAPER}"/>']
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"><title>{escape(title)}</title><desc>{grid} ; 1 = {"stroke" if english else "frappe"}.</desc><rect width="640" height="480" fill="{PAPER}"/>']
     def label(x,y,s,size,color=INK):
         font = ImageFont.load_default(size=size)
         draw.text((x,y),s,fill=color,font=font,anchor="mm")
@@ -203,9 +203,9 @@ def scene(grid,title,step=None,word=None):
     if step is None:
         label(320,235,f"{grid.count('1')} / {len(grid)}",32)
     else:
-        label(320,221,word or ("Frappe" if grid[step]=="1" else "Silence"),38,ACTIVE)
-        label(320,262,f"Pas {step+1} / {len(grid)}",18)
-    label(320,448,"Point plein = frappe     /     Point vide = silence",18)
+        label(320,221,word or (("Strike" if english else "Frappe") if grid[step]=="1" else ("Rest" if english else "Silence")),38,ACTIVE)
+        label(320,262,f"{'Step' if english else 'Pas'} {step+1} / {len(grid)}",18)
+    label(320,448,"Filled dot = stroke     /     Open dot = rest" if english else "Point plein = frappe     /     Point vide = silence",18)
     return im,"".join(svg)+"</svg>\n"
 
 def video(out,grid,title,words,name,work,bpm,podo=None):

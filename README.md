@@ -2,7 +2,7 @@
 
 Écoute, lis et joue les 75 motifs euclidiens et les cinq fiches de podorythmie québécoise. L’index relie 146 entrées à leurs partitions, graphiques et pistes de pratique. Le générateur est libre et gratuit sous [GPL-3.0-or-later](LICENSE).
 
-[Ouvrir l’atlas interactif](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
+[Ouvrir l’atlas interactif](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/) · [English atlas](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/index.en.html) · [English](README.en.md) · [Chercher un rythme](INDEX.md) · [Manuel français (PDF)](docs/manual/fr/manuel.pdf)
 
 La [vue affiche](https://steveprudhomme.github.io/gnu-rythmes-euclidiens/?vue=affiche) réunit les 80 fiches, leurs partitions et les fichiers de pratique. Choisis une vitesse et ouvre un lecteur. La case **Lecture en boucle** commande la répétition des WAV et MP4. Les démonstrations filmées précisent le geste à observer. Chaque fiche réunit les sources de ses appellations et de ses vidéos sous **Noms, traditions et références**, au format APA-UQAM.
 
@@ -44,3 +44,5 @@ Le premier rendu écrit les deux versions dans `rythmes/01-E2-3`. La dernière c
 ## Contribue au projet
 
 Version 0.2.0. Choisis 60 ou 120 à la noire. La récitation utilise une voix de synthèse tamoule du sud de l’Inde. Hors ligne, exécute `python -m http.server 8000 --bind 127.0.0.1` depuis le dépôt et ouvre http://127.0.0.1:8000 pour utiliser les téléchargements en un clic. Clique sur un format pour son aperçu, ou sur sa flèche pour le télécharger. Les documents historiques sont en français. Consulte le [manuel de pratique](docs/manual/fr/manuel.md), la [charte de rédaction](docs/redaction.md), les [sources](docs/sources.md), les [consignes de contribution](CONTRIBUTING.md), le [code de conduite](CODE_OF_CONDUCT.md), les [notes de version](CHANGELOG.md) et le [suivi des demandes](https://github.com/steveprudhomme/gnu-rythmes-euclidiens/issues).
+
+Le [guide de production bilingue](docs/english-edition.md) explique comment refaire le doublage et publier les deux lecteurs.

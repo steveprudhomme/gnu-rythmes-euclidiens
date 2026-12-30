@@ -116,4 +116,29 @@ with sync_playwright() as p:
     assert page.locator("#detail-view").is_visible()
     assert not errors,errors
     print("80 fiches; 24 previews; 2 downloads; search, mobile and modals OK")
+    page.goto(base+"index.en.html?fiche=3&bpm=120")
+    assert page.locator("html").get_attribute("lang")=="en-CA"
+    assert page.locator("#ordinal").inner_text()=="Pattern 03"
+    assert page.locator("#files .file").count()==12
+    assert page.locator("#references").text_content().find("At Québec veillées")>=0
+    page.locator("#mode-affiche").click()
+    assert page.locator(".poster-card").count()==79
+    page.locator("a[data-atlas-language]").click()
+    assert page.locator("html").get_attribute("lang")=="fr-CA"
+    assert "fiche=3" in page.url and "vue=affiche" in page.url and "bpm=120" in page.url
+    for folder in ("film","pilote"):
+        for file,language in (("index.html","fr-CA"),("index.en.html","en-CA")):
+            page.goto(base+"video/"+folder+"/"+file+"?t=12")
+            page.wait_for_function("document.querySelector('video').readyState>=1")
+            assert page.locator("html").get_attribute("lang")==language
+            assert set(page.locator("track").evaluate_all("(items)=>items.map(t=>t.srclang)"))=={"fr-CA","en-CA"}
+            page.wait_for_function("Math.abs(document.querySelector('video').currentTime-12)<1")
+            if folder=="film":
+                assert page.locator("option").count()==81
+            else:
+                page.wait_for_selector("#chapitres button")
+                assert page.locator("#chapitres button").count()==5
+            page.locator("a[data-language-control]").click()
+            page.wait_for_function("Math.abs(document.querySelector('video').currentTime-12)<1")
+    assert not errors,errors
     browser.close()
