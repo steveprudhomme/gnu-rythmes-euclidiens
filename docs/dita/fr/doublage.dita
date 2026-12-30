@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="doublage" xml:lang="fr-CA"><title>Doubler le film et le pilote en anglais</title><body>
+<p>Depuis la racine du dépôt, prépare les films français et conserve leurs dossiers de montage dans build/film et build/pilote. Installe Beautiful Soup 4 et les outils de production du chapitre précédent. Les exemples utilisent Piper pour Windows et le modèle vocal anglais Lessac medium.</p><ol>
+<li><p>Prépare les sous-titres et la liste des répliques anglaises.</p><codeblock>python scripts/english_film.py prepare</codeblock></li>
+<li><p>Génère les prises avec les chemins de ton exécutable Piper et de ton modèle.</p><codeblock>python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en</codeblock></li>
+<li><p>Assemble le film anglais.</p><codeblock>python scripts/english_film.py film</codeblock></li>
+<li><p>Assemble le pilote anglais.</p><codeblock>python scripts/english_film.py pilote</codeblock></li>
+<li><p>Reconstruis les lecteurs dans les deux langues.</p><codeblock>python scripts/english_players.py</codeblock></li>
+</ol>
+<p>Vérifie le résultat en ouvrant le motif 03 dans le film français. Choisis English. Le lecteur anglais reprend au même endroit et propose les sous-titres anglais et français. Si ffprobe est absent du PATH, indique son chemin avec --ffprobe à la commande de montage.</p></body></topic>

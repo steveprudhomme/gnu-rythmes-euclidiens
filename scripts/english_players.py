@@ -11,7 +11,13 @@ def publish(kind):
     enname='Pilot-02-03.en.mp4' if pilot else 'Rhythm-Atlas-80.en.mp4'
     french=dest/'index.html'
     original=BeautifulSoup(french.read_text(encoding='utf8'),'html.parser')
-    for tag in original.select('[data-language-control]'):tag.decompose()
+    for tag in original.select('[data-language-control]'):
+        if tag.name=='a' and isinstance(tag.previous_sibling,str) and tag.previous_sibling.strip()=='·':
+            tag.previous_sibling.extract()
+        tag.decompose()
+    home=original.main.find('a')
+    if isinstance(home.next_sibling,str) and home.next_sibling.strip(' ·\n')=='':
+        home.next_sibling.extract()
     chapters='reperes.tsv' if pilot else 'chapitres.tsv'
     raw=(dest/chapters).read_text(encoding='utf-8-sig').splitlines()
     rows=[line.split('\t') for line in raw[1:]]

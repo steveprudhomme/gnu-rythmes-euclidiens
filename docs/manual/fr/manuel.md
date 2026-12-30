@@ -182,6 +182,43 @@ Sous Windows, prépare le catalogue et les cahiers avant le film. Installe les p
 
 Résultat : dans le film, le clic accompagne les pieds à 60 BPM, puis la voix à 120 BPM. Le doigt actif suit chaque croche. Dans docs/manual/fr et docs/manual/en, ouvre manuel.pdf puis retrouve le même tutoriel dans manuel.md.
 
+## Doubler le film et le pilote en anglais
+
+Depuis la racine du dépôt, prépare les films français et conserve leurs dossiers de montage dans build/film et build/pilote. Installe Beautiful Soup 4 et les outils de production du chapitre précédent. Les exemples utilisent Piper pour Windows et le modèle vocal anglais Lessac medium.
+
+1. Prépare les sous-titres et la liste des répliques anglaises.
+
+   ```text
+   python scripts/english_film.py prepare
+   ```
+
+2. Génère les prises avec les chemins de ton exécutable Piper et de ton modèle.
+
+   ```text
+   python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en
+   ```
+
+3. Assemble le film anglais.
+
+   ```text
+   python scripts/english_film.py film
+   ```
+
+4. Assemble le pilote anglais.
+
+   ```text
+   python scripts/english_film.py pilote
+   ```
+
+5. Reconstruis les lecteurs dans les deux langues.
+
+   ```text
+   python scripts/english_players.py
+   ```
+
+
+Vérifie le résultat en ouvrant le motif 03 dans le film français. Choisis English. Le lecteur anglais reprend au même endroit et propose les sous-titres anglais et français. Si ffprobe est absent du PATH, indique son chemin avec --ffprobe à la commande de montage.
+
 ## Résoudre un problème
 
 Si le lecteur coupe le début à chaque reprise, utilise le MP4. Les quatre cycles y sont déjà enchaînés.

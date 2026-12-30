@@ -182,6 +182,43 @@ On Windows, build the catalogue and workbooks before assembling the film. Instal
 
 Result: in the film, the click accompanies the feet at 60 BPM and then the voice at 120 BPM. The active finger follows each eighth note. Open manuel.pdf in docs/manual/fr and docs/manual/en, then find the same tutorial in manuel.md.
 
+## Dub the film and pilot in English
+
+From the repository root, build the French films and keep their edit directories in build/film and build/pilote. Install Beautiful Soup 4 and the production tools from the preceding chapter. The examples use Piper for Windows and the Lessac medium English voice.
+
+1. Prepare the captions and English speech queue.
+
+   ```text
+   python scripts/english_film.py prepare
+   ```
+
+2. Generate the takes using the paths to your Piper executable and voice model.
+
+   ```text
+   python scripts/narrate_en.py build/tts-en/piper/piper.exe build/tts-en/lessac.onnx build/tts-en
+   ```
+
+3. Assemble the English feature.
+
+   ```text
+   python scripts/english_film.py film
+   ```
+
+4. Assemble the English pilot.
+
+   ```text
+   python scripts/english_film.py pilote
+   ```
+
+5. Rebuild both language editions of the players.
+
+   ```text
+   python scripts/english_players.py
+   ```
+
+
+Open pattern 03 in the French film and choose English. The English player opens at the same point and offers English and French captions. If ffprobe is outside your PATH, pass its path with --ffprobe to the film builder.
+
 ## Troubleshoot playback
 
 If your player cuts off the start on repeat, use the MP4. Its four cycles already play in sequence.

@@ -1,5 +1,11 @@
 # Historique / Changelog
 
+## 0.6.0 — 2026-12-30
+
+- Atlas, imprimés et animations de pratique en anglais. Le film et le pilote disposent d’un doublage anglais et de sous-titres dans les deux langues. Le changement de langue conserve la position de lecture.
+- English atlas, print editions and practice animations. The feature and pilot include English narration and French and English captions. Switching languages preserves the playhead position.
+
+
 ## 0.5.0 — 2026-12-29
 
 - 80 capsules et références dans chaque cahier. Historical notes and sources in both workbooks.

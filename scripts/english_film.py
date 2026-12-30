@@ -118,6 +118,7 @@ def render(kind):
     (work/'meta.txt').write_text(meta,encoding='utf8')
     output=dest/('Pilot-02-03.en.mp4' if pilot_mode else 'Rhythm-Atlas-80.en.mp4')
     subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(work/'list.txt'),'-i',str(work/'english.wav'),'-f','ffmetadata','-i',str(work/'meta.txt'),'-i',str(dest/'en_CA.vtt'),'-i',str(dest/('Pilote-02-03.fr_CA.vtt' if pilot_mode else 'fr_CA.vtt')),'-map','0:v','-map','1:a','-map','3:s','-map','4:s','-map_chapters','2','-map_metadata','2','-c:v','copy','-c:a','aac','-b:a','96k','-c:s','mov_text','-metadata:s:a:0','language=eng','-metadata:s:s:0','language=eng','-metadata:s:s:1','language=fra','-movflags','+faststart',str(output)],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-ss','1','-i',str(output),'-frames:v','1','-update','1',str(dest/'preview.en.jpg')],check=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','film','pilote']);p.add_argument('--ffprobe',default='ffprobe');args=p.parse_args();PROBE=args.ffprobe
     if args.action=='prepare':prepare()
